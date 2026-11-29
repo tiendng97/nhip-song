@@ -10222,7 +10222,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v519";
+const APP_BUILD="nhipsong-v520";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -10908,7 +10908,7 @@ function daHist(G,hp,d,met){met=met||'sets';const B1=met==='int'?gymBest1RM(G):n
   const V=P.map(([a,b])=>nS(a,b)),mx=Math.max(1,...V),[cs]=daRange(hp,d);
   const [r0,r1]=daRange(hp,d),cur=hp==="day"?dm(r0):hp==="week"?dm(r0)+'–'+dm(r1):hp==="month"?'Tháng '+(+r0.slice(5,7))+'/'+r0.slice(0,4):'Năm '+r0.slice(0,4),isNow=t>=r0&&t<=r1;
   return '<div class="dh"><div class="dh-nav"><button type="button" class="pg-nb" data-act="da-nav" data-v="-1" aria-label="Kỳ trước">‹</button><b>'+cur+'</b><button type="button" class="pg-nb" data-act="da-nav" data-v="1" aria-label="Kỳ sau"'+(isNow?' disabled':'')+'>›</button>'+(isNow?'<span class="dh-now">hiện tại</span>':'<button type="button" class="dh-back" data-act="da-nav" data-v="0">📍 Về hiện tại</button>')+'</div>'
-   +'<div class="dh-bars" title="Tổng mỗi kỳ">'+P.map(([a],i)=>'<button type="button" class="dh-b'+(a===cs?' on':'')+'" data-act="da-go" data-v="'+a+'"><span><i style="height:'+Math.round(V[i]/mx*100)+'%"></i></span><b>'+fmt(V[i])+'</b><small>'+lab(a)+'</small></button>').join('')+'</div><small class="dh-cap">'+'Tổng số set được tính (5–30 rep)'+' mỗi '+(hp==="day"?'buổi':hp==="week"?'tuần':hp==="month"?'tháng':'năm')+'</small></div>'}
+   +'<div class="dh-bars" title="Tổng mỗi kỳ">'+P.map(([a],i)=>'<button type="button" class="dh-b'+(a===cs?' on':'')+'" data-act="da-go" data-v="'+a+'"><span><i style="height:'+Math.round(V[i]/mx*100)+'%"></i></span><b>'+fmt(V[i])+'</b><small>'+lab(a)+'</small></button>').join('')+'</div><small class="dh-cap">'+'Tổng set được tính của tất cả các bài (5–30 rep, tập đến hết sức; chưa chia theo nhóm cơ) mỗi '+(hp==="day"?'buổi':hp==="week"?'tuần':hp==="month"?'tháng':'năm')+'</small></div>'}
 function gymDayAnalysis(G,d){if(ui.daRef)d=ui.daRef;const {L,dr,sx,dn}=ggData(G,d);const all=[];
   L.forEach(x=>{const dd=dn(x);const ts=dd?rvSets(dd):Array(+x.s||3).fill(0).map(()=>({r:+x.r||10,k:+x.k||0}));all.push({ex:x.ex,done:!!dd,plan:!dd,est:!dd||!!dd.tick,ts})});
   sx.concat(dr).forEach(i=>{const a=all.find(z=>z.ex===i.ex);if(a){if(a.plan){a.ts=rvSets(i);a.done=true;a.plan=false;a.est=!!i.tick}}else all.push({ex:i.ex,done:true,est:!!i.tick,ts:rvSets(i)})});

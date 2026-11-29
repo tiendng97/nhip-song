@@ -2887,6 +2887,13 @@ details.cover summary::-webkit-details-marker{display:none}
 .bd .bx-g{height:6px!important}.bd .bx-g i{opacity:.55}.bd .bx-g em{top:-4px!important;width:8px!important;height:14px!important;margin-left:-4px!important}
 .bd .bx-cb{height:10px!important;border-radius:5px}
 .bd .bd-tb{gap:6px;margin-top:8px}.bd .bd-tb button{font-size:12px!important;padding:7px 4px!important}
+.gt-tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.gt-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 7px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.gt-t .gt-ic{font-size:20px;line-height:1}.gt-t b{font-size:17px;line-height:1.1;white-space:nowrap}.gt-t b small{font-size:11px;color:var(--ink-2);font-weight:500}
+.gt-b{position:relative;width:86%;height:5px;border-radius:3px;background:rgba(127,127,127,.22);overflow:visible}.gt-b i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#e5533d}.gt-b em{position:absolute;top:-2px;width:2px;height:9px;margin-left:-1px;background:var(--ink-2)}
+.gt-t.ok .gt-b i,.gt-t.ok2 .gt-b i{background:#3fae7a}.gt-t.mid .gt-b i{background:#e0a020}
+.gt-s{font-size:10.5px;font-weight:700;color:#e5533d;white-space:nowrap}.gt-t.ok .gt-s,.gt-t.ok2 .gt-s{color:#3fae7a}.gt-t.mid .gt-s{color:#e0a020}.gt-t.ok{border-color:rgba(63,174,122,.55);background:rgba(63,174,122,.08)}
+.gt-n{font-size:10px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -10248,7 +10255,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v531";
+const APP_BUILD="nhipsong-v532";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -11495,13 +11502,17 @@ function gymGoalPanel(G,d){const g=goalTargets(G),per=["week","month","quarter",
     return '<div class="gl-row '+pace[2]+(ed?' ed':'')+'"><span class="gl-ic">'+ic+'</span><span class="gl-nm"><span class="gl-nt"><b>'+lb+'</b><small>'+(ok?'Đạt':pace[1]+(left?' · còn '+left+' '+u.replace('/6 nhóm','nhóm'):''))+'</small></span>'
      +(ed?'':'<span class="gl-bar"><i style="width:'+Math.round(p*100)+'%"></i>'+(k!=="mus"&&!ok&&t<=re?'<em style="left:'+Math.round(Math.min(1,fr)*100)+'%" title="Nhịp cần đạt hôm nay"></em>':'')+'</span>')+'</span>'
      +(ed?'<input class="gl-in" type="number" inputmode="decimal" min="0" data-gk="'+k+'" value="'+(+g[k]||0)+'" aria-label="Mục tiêu tuần '+lb+'"><small class="gl-u">'+(k==="mus"?'nhóm':u)+'/tuần</small>':'<b class="gl-v num">'+v+'<small>/'+tg+'</small></b><span class="gl-st" title="'+pace[1]+'">'+pace[0]+'</span>')+'</div>'}).join('');
+  /* v532: dang o vuong gon 1 hang — icon · so/muc tieu · thanh nho · trang thai ngan */
+  const tiles=GOAL_DEF.filter(([k])=>+g[k]>0).map(([k,ic,lb,u])=>{const tg=k==="mus"?+g[k]:f>2?Math.round(+g[k]*f):Math.round(+g[k]*f*10)/10,v=st[k],p=tg?Math.min(1,v/tg):0,exp=tg*fr,ok=v>=tg,
+     ps=ok?['ok','Đạt']:t>re?['bad','Không đạt']:k==="mus"?(v>=tg*.5?['mid','Đang tiến']:['bad','Thiếu']):v>=exp*.9?['ok2','Đúng nhịp']:['bad','Chậm'];
+     return '<div class="gt-t '+ps[0]+'" title="'+esc(lb)+': '+v+'/'+tg+' '+u.replace('/6 nhóm','nhóm')+' · '+ps[1]+'"><span class="gt-ic">'+ic+'</span><b class="num">'+v+'<small>/'+tg+'</small></b><span class="gt-b"><i style="width:'+Math.round(p*100)+'%"></i>'+(k!=="mus"&&!ok&&t<=re?'<em style="left:'+Math.round(Math.min(1,fr)*100)+'%"></em>':'')+'</span><small class="gt-s">'+ps[1]+'</small><small class="gt-n">'+esc(lb.replace('Nhóm cơ ≥10 hiệp','Nhóm cơ').replace('Phút vận động','Phút').replace('Buổi giãn cơ','Giãn cơ').replace('Chạy/đi bộ','Chạy km'))+'</small></div>'}).join('');
   // 8 tuần gần nhất: đạt mục tiêu buổi gym & km
   const W=[];{let a=glRange(per,t)[0];const A=[a];for(let i=0;i<7;i++){a=glRange(per,addDays(a,-1))[0];A.unshift(a)}A.forEach(ws=>{const we=glRange(per,ws)[1],s=goalStats(G,ws,we),ff=per==="week"?1:(diffDays(we,ws)+1)/7;W.push({ws,s,ff})})}
   const PN={week:"tuần",month:"tháng",quarter:"quý",year:"năm"}[per];
   let strk=0;for(let i=W.length-1;i>=0;i--){const w=W[i];if(w.s.gym>=+g.gym*w.ff&&+g.gym)strk++;else if(i===W.length-1)continue;else break}
   const hist='<div class="gl-hist"><div class="gl-hh"><b>8 '+PN+' gần nhất</b><small>🔥 chuỗi '+strk+' '+PN+' đạt Gym</small></div><div class="gl-hg">'+[["gym","🏋️"],["run","🏃"]].map(([k,ic])=>'<span class="gl-hl">'+ic+'</span>'+W.map(w=>{const tg=w.ff>2?Math.round((+g[k]||0)*w.ff):Math.round((+g[k]||0)*w.ff*10)/10,v=w.s[k],cur=w.ws===glRange(per,t)[0],c=!tg?'z':v>=tg?'ok':cur?'cur':v>=tg*.5?'mid':v>0?'low':'z';return '<i class="'+c+'" title="'+glLabel(per,w.ws)+': '+v+'/'+tg+'">'+(c==='ok'?'✓':'')+'</i>'}).join('')).join('')+'</div><div class="gl-hx"><span></span>'+W.map(w=>'<small>'+glLabel(per,w.ws)+'</small>').join('')+'</div></div>';
   const head='<div class="gl-top"><span class="da-seg">'+[["week","Tuần"],["month","Tháng"],["quarter","Quý"],["year","Năm"]].map(([k,l])=>'<button type="button" data-act="goal-per" data-v="'+k+'" aria-pressed="'+(per===k)+'">'+l+'</button>').join('')+'</span><small class="muted">'+rs.slice(8,10)+'/'+rs.slice(5,7)+' → '+re.slice(8,10)+'/'+re.slice(5,7)+(t>=rs&&t<=re?' · ngày '+el+'/'+days:'')+'</small><button type="button" class="btn sm'+(ed?' primary':'')+'" data-act="goal-edit">'+(ed?'💾 Lưu':'✎ Sửa')+'</button></div>';
-  const gb=gpBox(G),showG=ui.gpTab==="stat"||ed;return '<div class="gl2"><div class="gl2-a">'+gb+'</div>'+(showG?'<div class="gl gl2-b">'+head+'<div class="gl-rows">'+rows+'</div>'+(ed?'':hist)+'</div>'+(ed?'':'<div class="gl gl2-c"><div class="gl-hh"><b>💪 Nhóm cơ đã tập</b><small>Ngày / Tuần / Tháng / Năm</small></div>'+(()=>{try{return gymDayAnalysis(G,d||today())}catch(e){return ''}})()+'</div>'):'')+'</div>'}
+  const gb=gpBox(G),showG=ui.gpTab==="stat"||ed;return '<div class="gl2"><div class="gl2-a">'+gb+'</div>'+(showG?'<div class="gl gl2-b">'+head+(ed?'<div class="gl-rows">'+rows+'</div>':'<div class="gt-tl">'+tiles+'</div>')+(ed?'':hist)+'</div>'+(ed?'':'<div class="gl gl2-c"><div class="gl-hh"><b>💪 Nhóm cơ đã tập</b><small>Ngày / Tuần / Tháng / Năm</small></div>'+(()=>{try{return gymDayAnalysis(G,d||today())}catch(e){return ''}})()+'</div>'):'')+'</div>'}
 // ===== Gợi ý tuần: nhóm/cơ còn thiếu → bài nên tập (ưu tiên yêu thích) =====
 function gymWeekSuggest(G,d){const ws=gymWeekStart(d),we=addDays(ws,6),left=Math.max(1,diffDays(we,d)+1);
   const GS={},MS={},REC={};const add=(i,n,date)=>{const C=daContrib(i.ex,n,0,G.lib);Object.entries(C.grp).forEach(([g,o])=>{GS[g]=(GS[g]||0)+o.s;if(date<d&&date>=addDays(d,-2))REC[g]=(REC[g]||0)+o.s});Object.entries(C.mus).forEach(([m,o])=>{const k=musVN(m);MS[k]=Math.max(MS[k]||0,0)+o.s})};

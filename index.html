@@ -2866,6 +2866,27 @@ details.cover summary::-webkit-details-marker{display:none}
 .pz-ovi span{flex:1}
 .pz-ovi em{font-style:normal;color:var(--ink-3);font-size:11px}
 
+
+/* v528: Hinh the — gon, thang hang, phan cap chu ro: so chinh to, phu nho mo */
+.bd .bx-top{padding:8px 12px!important}.bd .bx-top b{font-size:13px}.bd .bx-top small{font-size:11px;color:var(--ink-2)}
+.bd .bx-strip{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.bd .bx-strip>div{padding:9px 4px 8px!important;gap:2px}
+.bd .bx-strip span{font-size:11px!important;color:var(--ink-2)}
+.bd .bx-strip b{font-size:21px!important;font-weight:800;line-height:1.1!important;letter-spacing:-.01em}
+.bd .bx-strip b u{font-size:11px!important;font-weight:500}
+.bd .bx-strip .bx-d{font-size:11px!important;font-weight:700}
+.bd .bx-strip .bx-t,.bd .bx-n .bx-t{font-size:10px!important;font-weight:500!important;color:var(--ink-2)!important;margin-top:0!important}
+.bd .bx-t{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}.bd .bx-n{min-width:0;overflow:hidden}.bd .bx-t.ok{color:#3fae7a!important}.bd .bx-t i{color:#e0a020!important}
+.bd .bx-h{padding:8px 0 4px!important}.bd .bx-h b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}.bd .bx-h small{font-size:10.5px;color:var(--ink-2)}
+.bd .bx-s .bx-v{display:none!important}.bd .bx-s .bx-r{grid-template-columns:20px minmax(0,1fr) 56px 72px!important;grid-template-areas:none!important;column-gap:8px!important;min-height:42px!important;padding:3px 0!important;row-gap:0!important}
+.bd .bx-ic{font-size:15px!important;align-self:center!important;padding:0!important}
+.bd .bx-n{font-size:13px!important;font-weight:600;line-height:1.25}
+.bd .bx-val{font-size:15px!important;font-weight:700;text-align:right}
+.bd .bx-val u{font-size:10px;text-decoration:none;color:var(--ink-2);font-weight:500;margin-left:1px}
+.bd .bx-z{display:block;font-size:11px!important;padding:3px 0!important;text-align:center}
+.bd .bx-g{height:6px!important}.bd .bx-g i{opacity:.55}.bd .bx-g em{top:-4px!important;width:8px!important;height:14px!important;margin-left:-4px!important}
+.bd .bx-cb{height:10px!important;border-radius:5px}
+.bd .bd-tb{gap:6px;margin-top:8px}.bd .bd-tb button{font-size:12px!important;padding:7px 4px!important}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -10227,7 +10248,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v527";
+const APP_BUILD="nhipsong-v528";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

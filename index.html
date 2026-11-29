@@ -2876,7 +2876,7 @@ details.cover summary::-webkit-details-marker{display:none}
 .bd .bx-strip b u{font-size:11px!important;font-weight:500}
 .bd .bx-strip .bx-d{font-size:11px!important;font-weight:700}
 .bd .bx-strip .bx-t,.bd .bx-n .bx-t{font-size:10px!important;font-weight:500!important;color:var(--ink-2)!important;margin-top:0!important}
-.bd .bx-t{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}.bd .bx-n{min-width:0;overflow:hidden}.bd .bx-t.ok{color:#3fae7a!important}.bd .bx-t i{color:#e0a020!important}
+.bd .bx-t{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}.bd .bx-n{min-width:0;overflow:hidden}.bd .bx-t.ok{color:#3fae7a!important}.bd .bx-t i{display:none!important}
 .bd .bx-h{padding:8px 0 4px!important}.bd .bx-h b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}.bd .bx-h small{font-size:10.5px;color:var(--ink-2)}
 .bd .bx-s .bx-v{display:none!important}.bd .bx-s .bx-r{grid-template-columns:20px minmax(0,1fr) 56px 72px!important;grid-template-areas:none!important;column-gap:8px!important;min-height:42px!important;padding:3px 0!important;row-gap:0!important}
 .bd .bx-ic{font-size:15px!important;align-self:center!important;padding:0!important}
@@ -10248,7 +10248,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v528";
+const APP_BUILD="nhipsong-v529";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

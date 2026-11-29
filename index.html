@@ -2879,6 +2879,15 @@ details.cover summary::-webkit-details-marker{display:none}
   <main id="main"><div class="wrap"><p class="muted">Đang tải…</p></div></main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Điều hướng"></nav>
+<script>
+/* v519: Safari iPhone (thanh dia chi o duoi, tu thu gon khi cuon) doi khi de thanh tab "lo lung" cach day man hinh.
+   Bu lech bang visualViewport — chi chay khi trinh duyet bao doi kich thuoc / cuon, khong hoi dinh ky. */
+(function(){var vv=window.visualViewport,tb=document.getElementById('tabbar');if(!vv||!tb)return;var raf=0;
+function fix(){raf=0;var lay=document.documentElement.clientHeight,d=Math.round(vv.offsetTop+vv.height-lay);
+ tb.style.transform=(d>1&&d<200)?'translateY('+d+'px)':''}
+function q(){if(!raf)raf=requestAnimationFrame(fix)}
+vv.addEventListener('resize',q);vv.addEventListener('scroll',q);window.addEventListener('scroll',q,{passive:true});window.addEventListener('orientationchange',q);q()})();
+</script>
 <div id="overlay"></div>
 <div class="toast" id="toast" hidden></div>
 
@@ -10213,7 +10222,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v518";
+const APP_BUILD="nhipsong-v519";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

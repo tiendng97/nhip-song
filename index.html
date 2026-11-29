@@ -2894,6 +2894,13 @@ details.cover summary::-webkit-details-marker{display:none}
 .gt-t.ok .gt-b i,.gt-t.ok2 .gt-b i{background:#3fae7a}.gt-t.mid .gt-b i{background:#e0a020}
 .gt-s{font-size:10.5px;font-weight:700;color:#e5533d;white-space:nowrap}.gt-t.ok .gt-s,.gt-t.ok2 .gt-s{color:#3fae7a}.gt-t.mid .gt-s{color:#e0a020}.gt-t.ok{border-color:rgba(63,174,122,.55);background:rgba(63,174,122,.08)}
 .gt-n{font-size:10px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gc2{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.gc2-r{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
+.gc2-h small{text-align:center;font-size:10.5px;color:var(--ink-2)}
+.gc2-l{display:flex;flex-direction:column;justify-content:center;line-height:1.2}.gc2-l b{font-size:10.5px;white-space:nowrap}.gc2-l small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.gc2-d{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px;padding:3px 0;border-radius:8px;background:rgba(127,127,127,.08);border:1px solid transparent}
+.gc2-d small{font-size:10.5px;color:var(--ink-2)}.gc2-d i{font-style:normal;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center}.gc2-d i u{text-decoration:none;font-size:9px;color:var(--ink-2)}
+.gc2-d.on{background:rgba(63,174,122,.16)}.gc2-d.now{border-color:#3fae7a}.gc2-d.now small{color:#3fae7a;font-weight:700}.gc2-d.fut{opacity:.45}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -10255,7 +10262,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v532";
+const APP_BUILD="nhipsong-v533";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -11127,7 +11134,7 @@ function goalTargets(G){const g=G.goals||(G.goals={});GOAL_DEF.forEach(([k,,,,d]
 function goalStats(G,rs,re){const S0=G.sessions.filter(x=>x.date>=rs&&x.date<=re),days=diffDays(re,rs)+1,wk=days/7;
   const gymD=new Set(S0.filter(x=>x.sport==="gym"&&((x.items||[]).some(i=>!gymIsStr(i.ex))||+x.minutes)).map(x=>x.date)),strD=new Set(S0.filter(x=>x.sport==="gym"&&(x.items||[]).some(i=>gymIsStr(i.ex))).map(x=>x.date));
   const km=S0.filter(x=>x.sport==="run").reduce((a,x)=>a+(+x.km||0),0),min=S0.reduce((a,x)=>a+(+x.minutes||0),0),GS={};
-  S0.filter(x=>x.sport==="gym").forEach(x=>(x.items||[]).forEach(i=>{const n=rvSets(i).length||+i.s||0,C=daContrib(i.ex,n,0,G.lib);Object.entries(C.grp).forEach(([g,o])=>GS[g]=(GS[g]||0)+o.s)}));
+  S0.filter(x=>x.sport==="gym").forEach(x=>(x.items||[]).forEach(i=>{const _t=rvSets(i),n=_t.length?nHQ(_t):(+i.s||0),C=daContrib(i.ex,n,0,G.lib);Object.entries(C.grp).forEach(([g,o])=>GS[g]=(GS[g]||0)+o.s)}));
   const mus=DA_GRP_L.concat(DA_GRP_R).filter(g=>(GS[g]||0)/wk>=10).length;
   return {gym:gymD.size,run:Math.round(km*10)/10,min:Math.round(min),mus,str:strD.size,GS,wk}}
 // ===== Hồ sơ mục tiêu cá nhân → khuyến nghị dựa trên nghiên cứu =====
@@ -11510,7 +11517,13 @@ function gymGoalPanel(G,d){const g=goalTargets(G),per=["week","month","quarter",
   const W=[];{let a=glRange(per,t)[0];const A=[a];for(let i=0;i<7;i++){a=glRange(per,addDays(a,-1))[0];A.unshift(a)}A.forEach(ws=>{const we=glRange(per,ws)[1],s=goalStats(G,ws,we),ff=per==="week"?1:(diffDays(we,ws)+1)/7;W.push({ws,s,ff})})}
   const PN={week:"tuần",month:"tháng",quarter:"quý",year:"năm"}[per];
   let strk=0;for(let i=W.length-1;i>=0;i--){const w=W[i];if(w.s.gym>=+g.gym*w.ff&&+g.gym)strk++;else if(i===W.length-1)continue;else break}
-  const hist='<div class="gl-hist"><div class="gl-hh"><b>8 '+PN+' gần nhất</b><small>🔥 chuỗi '+strk+' '+PN+' đạt Gym</small></div><div class="gl-hg">'+[["gym","🏋️"],["run","🏃"]].map(([k,ic])=>'<span class="gl-hl">'+ic+'</span>'+W.map(w=>{const tg=w.ff>2?Math.round((+g[k]||0)*w.ff):Math.round((+g[k]||0)*w.ff*10)/10,v=w.s[k],cur=w.ws===glRange(per,t)[0],c=!tg?'z':v>=tg?'ok':cur?'cur':v>=tg*.5?'mid':v>0?'low':'z';return '<i class="'+c+'" title="'+glLabel(per,w.ws)+': '+v+'/'+tg+'">'+(c==='ok'?'✓':'')+'</i>'}).join('')).join('')+'</div><div class="gl-hx"><span></span>'+W.map(w=>'<small>'+glLabel(per,w.ws)+'</small>').join('')+'</div></div>';
+  /* v533: lich 2 tuan (tuan truoc + tuan nay) — moi ngay hien bieu tuong buoi da tap */
+  const hist=(()=>{const w0=addDays(gymWeekStart(t),-7),DN=['T2','T3','T4','T5','T6','T7','CN'];
+    const cell=dd=>{const S=G.sessions.filter(x=>x.date===dd),gy=S.some(x=>x.sport==="gym"&&((x.items||[]).some(i=>!gymIsStr(i.ex))||+x.minutes&&!(x.items||[]).length)),sr=S.some(x=>x.sport==="gym"&&(x.items||[]).some(i=>gymIsStr(i.ex))),rk=S.filter(x=>x.sport==="run").reduce((q,x)=>q+(+x.km||0),0),rn=S.some(x=>x.sport==="run"),bm=S.some(x=>x.sport==="badminton");
+      const ic=(gy?'<i>🏋️</i>':'')+(rn?'<i>🏃'+(rk?'<u>'+(Math.round(rk*10)/10)+'</u>':'')+'</i>':'')+(sr?'<i>🧘</i>':'')+(bm?'<i>🏸</i>':'');
+      return '<div class="gc2-d'+(dd===t?' now':'')+(dd>t?' fut':'')+(ic?' on':'')+'"><small>'+(+dd.slice(8))+'</small>'+ic+'</div>'};
+    const row=(ws,lb)=>{const ds=[0,1,2,3,4,5,6].map(k=>addDays(ws,k)),sm=goalStats(G,ws,addDays(ws,6));return '<div class="gc2-r"><span class="gc2-l"><b>'+lb+'</b><small>🏋️'+sm.gym+' 🏃'+sm.run+'km</small></span>'+ds.map(cell).join('')+'</div>'};
+    return '<div class="gl-hist gc2"><div class="gc2-r gc2-h"><span></span>'+DN.map(x=>'<small>'+x+'</small>').join('')+'</div>'+row(w0,'Tuần trước')+row(gymWeekStart(t),'Tuần này')+'</div>'})();
   const head='<div class="gl-top"><span class="da-seg">'+[["week","Tuần"],["month","Tháng"],["quarter","Quý"],["year","Năm"]].map(([k,l])=>'<button type="button" data-act="goal-per" data-v="'+k+'" aria-pressed="'+(per===k)+'">'+l+'</button>').join('')+'</span><small class="muted">'+rs.slice(8,10)+'/'+rs.slice(5,7)+' → '+re.slice(8,10)+'/'+re.slice(5,7)+(t>=rs&&t<=re?' · ngày '+el+'/'+days:'')+'</small><button type="button" class="btn sm'+(ed?' primary':'')+'" data-act="goal-edit">'+(ed?'💾 Lưu':'✎ Sửa')+'</button></div>';
   const gb=gpBox(G),showG=ui.gpTab==="stat"||ed;return '<div class="gl2"><div class="gl2-a">'+gb+'</div>'+(showG?'<div class="gl gl2-b">'+head+(ed?'<div class="gl-rows">'+rows+'</div>':'<div class="gt-tl">'+tiles+'</div>')+(ed?'':hist)+'</div>'+(ed?'':'<div class="gl gl2-c"><div class="gl-hh"><b>💪 Nhóm cơ đã tập</b><small>Ngày / Tuần / Tháng / Năm</small></div>'+(()=>{try{return gymDayAnalysis(G,d||today())}catch(e){return ''}})()+'</div>'):'')+'</div>'}
 // ===== Gợi ý tuần: nhóm/cơ còn thiếu → bài nên tập (ưu tiên yêu thích) =====

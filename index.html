@@ -630,7 +630,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--jade);outline-of
 .db-ks{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .db-k{gap:1px;padding:5px 2px!important}.db-k>b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}.db-k>small{font-size:10px;white-space:nowrap;color:var(--ink-2)}
 .db-ctl{flex-wrap:wrap!important}.db-ctl>.da-seg{flex:1 1 auto}.db-ctl>.da-seg button{flex:1}.db-ctl .da-seg{flex:none}.db-ctl .da-seg button{padding:4px 8px!important;white-space:nowrap}
-.db-how{display:flex!important;align-items:center;gap:8px;background:rgba(127,127,127,.08)!important;border-radius:8px;padding:5px 8px!important;color:var(--ink)!important;font-size:12px!important}.db-how .db-dots{flex:1;letter-spacing:1px}.db-how>span:last-child{color:var(--ink-2)}
+.db-how{display:flex!important;align-items:center;gap:8px;background:rgba(127,127,127,.08)!important;border-radius:8px;padding:5px 8px!important;color:var(--ink)!important;font-size:12px!important}.db-hw{margin:6px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.45}.db-hw h5{margin:8px 0 2px;font-size:12.5px;color:var(--ink)}.db-hw h5:first-child{margin-top:0}.db-hw ul{margin:0;padding-left:16px;color:var(--ink-2)}.db-hw li b{color:var(--ink)}.db-hs{margin:8px 0 0;font-size:11px;color:var(--ink-2)}
+.db-how .db-dots{flex:1;letter-spacing:1px}.db-how>span:last-child{color:var(--ink-2)}
 .db-vl{border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink)!important;border-radius:999px;padding:1px 8px;cursor:pointer;z-index:3;top:-4px!important;font-size:10px!important}
 .db-col{justify-content:space-between!important}
 .db-c{display:grid!important;grid-template-rows:auto auto auto 1fr;gap:3px!important;flex:1 1 0;min-height:0}
@@ -10226,7 +10227,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v524";
+const APP_BUILD="nhipsong-v525";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -11076,7 +11077,15 @@ function gymDayAnalysis(G,d){if(ui.daRef)d=ui.daRef;const {L,dr,sx,dn}=ggData(G,
   const otBox=(hp!=="day"?(()=>{const gs=goalStats(G,rs,re),gg=goalTargets(G),f=Math.max(1,(diffDays(re,rs)+1)/7);return '<div class="tg-ot">'+[["gym","🏋️",""],["min","⏱","′"],["str","🧘",""],["run","🏃","km"]].filter(([k])=>+gg[k]).map(([k,ic,u])=>{const tg=Math.round(+gg[k]*f*10)/10,v=gs[k];return '<span class="'+(v>=tg?'ok':'')+'">'+ic+' <b>'+v+'</b>/'+tg+u+'</span>'}).join('')+'</div>'})():'');
   const ctl='<div class="db-ctl db-top">'+seg((noDay?[]:[["day","Ngày"]]).concat([["week","Tuần"],["month","Tháng"],["year","Năm"]]),hp,"da-hm")+''+'</div>';
   const board='<div class="db">'
-   +'<button type="button" class="db-how" data-act="da-sel" data-v="how"><span>ℹ️ Chú thích</span><span class="db-dots">'+(met==="int"&&hm==="week"||met==="sets"&&hm==="week"?'🟡 ✅ 🔴':'🟡 🟢 🟠 🔴')+'</span><span>›</span></button>'
+   +'<button type="button" class="db-how" data-act="da-how" aria-expanded="'+!!ui.daHow+'"><span>ℹ️ Chú thích & cách tính</span><span class="db-dots">✅ 🟢 ⚠️ 🔺</span><span>'+(ui.daHow?'▴':'▾')+'</span></button>'
+   +(ui.daHow?'<div class="db-hw">'
+     +'<h5>① 1 set được tính khi</h5><ul><li>Tập đến <b>hết sức</b>: không làm thêm được 1 rep đúng kỹ thuật (mặc định)</li><li>Số rep trong set: <b>5–30 rep</b></li><li>Dưới 5 rep (thiên về sức mạnh) hoặc trên 30 rep (tạ quá nhẹ): <b>không tính</b>, ghi dấu ✗</li><li>Bài giữ theo thời gian (không ghi rep): vẫn tính</li></ul>'
+     +'<h5>② Chia cho nhóm cơ</h5><ul><li><b>Cơ chính</b> của bài: 1 set</li><li><b>Cơ phụ</b> của bài: ½ set</li><li>Số của nhóm cơ = cộng các cơ trong nhóm (vd Vai = giữa + trước + sau)</li></ul>'
+     +'<h5>③ Mục tiêu mỗi nhóm cơ / tuần</h5><ul><li>✅ <b>12–20 set</b>: đạt</li><li>🟢 10–11 set: tối thiểu</li><li>⚠️ dưới 10 set: thiếu</li><li>🔺 trên 20 set: nhiều, thêm nữa không tăng cơ rõ, chỉ thêm mệt</li></ul>'
+     +'<h5>④ Tuần · Tháng · Năm</h5><ul><li><b>Tuần</b>: tổng set trong tuần chứa ngày đang chọn</li><li><b>Tháng / Năm</b>: trung bình mỗi tuần trong kỳ đó</li><li>Đổi kỳ: chạm ngày khác trên thanh lịch</li></ul>'
+     +'<h5>⑤ Màu trên hình người</h5><ul><li>Xám: chưa tập · Vàng: thiếu · Xanh: đạt · Cam/Đỏ: nhiều</li><li>Chạm 1 nhóm cơ để xem từng bài và từng set</li></ul>'
+     +'<h5>⑥ Ký hiệu</h5><ul><li>✗: set không tính</li><li>≈: chỉ tích "đã tập", số set lấy theo kế hoạch</li></ul>'
+     +'<p class="db-hs">Nguồn: Schoenfeld 2017 (≥10 set/tuần) · Baz-Valle 2022 (12–20 set/tuần) · Pelland 2024 (cơ phụ ½)</p></div>':'')
    +'<div class="db-board" id="db-board"><div class="db-col L">'+DA_GRP_L.map(g=>card(g,'L')).join('')+'</div><div id="da-body" class="da-fig">'+(ui._daImgHTML||'<div class="muted da-ld">Đang dựng mô hình…</div>')+'</div><div class="db-col R">'+DA_GRP_R.map(g=>card(g,'R')).join('')+'</div><svg class="db-svg" id="db-svg"></svg></div>'
    +bal+(tips.length?'<div class="da-tips">'+tips.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+'</div>';
   const nSs=G.sessions.filter(x=>x.sport==="gym"&&x.date>=rs&&x.date<=re&&(x.items||[]).length).length,dm=x=>x.slice(8,10)+'/'+x.slice(5,7);
@@ -12036,6 +12045,7 @@ document.addEventListener("click",e=>{
    case "pa-win":ui.paWin=el.dataset.v;render();break;
    case "pa-base":ui.paBase=el.dataset.v;render();break;
    case "da-met":ui.daMet=el.dataset.v;render();break;
+   case "da-how":ui.daHow=!ui.daHow;render();break;
    case "da-sub":{const k=el.dataset.k,g=el.dataset.g;const nk=ui.daSub===k?null:k;const b=document.querySelector('.db-c[data-g="'+g+'"]');if(b&&ui.daSel!=='g:'+g)b.click();ui.daGrp=g;ui.daSub=nk;daLines();break}
    case "da-sel":{ui.daSel=el.dataset.v;{const ng=String(el.dataset.v||'').startsWith('g:')?el.dataset.v.slice(2):null;if(ng!==ui.daGrp||!el.closest('.db-s'))ui.daSub=el.closest&&el.closest('.db-s')?ui.daSub:null;ui.daGrp=ng}daLines();const D=ui._daDet||{},b=document.getElementById('db-det');if(b){const v=ui.daSel;b.classList.toggle('on',!!(v&&D[v]));b.innerHTML=v&&D[v]?'<button type="button" class="icon-btn db-x" data-act="da-sel" data-v="">✕</button>'+D[v]:'<p class="muted db-hint">👆 Chạm để xem chi tiết</p>';document.querySelectorAll('[data-act=da-sel]').forEach(x=>x.classList.toggle('sel',x.dataset.v===v&&!!v));}break}
    case "da-hm":ui.daHM=el.dataset.v;render();break;

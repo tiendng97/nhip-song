@@ -2901,6 +2901,7 @@ details.cover summary::-webkit-details-marker{display:none}
 .gc2-d{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px;padding:3px 0;border-radius:8px;background:rgba(127,127,127,.08);border:1px solid transparent}
 .gc2-d small{font-size:10.5px;color:var(--ink-2)}.gc2-d i{font-style:normal;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center}.gc2-d i u{text-decoration:none;font-size:9px;color:var(--ink-2)}
 .gc2-d.on{background:rgba(63,174,122,.16)}.gc2-d.now{border-color:#3fae7a}.gc2-d.now small{color:#3fae7a;font-weight:700}.gc2-d.fut{opacity:.45}
+.pg-kx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 8px}.pg-kx span{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:5px 8px;text-align:center}.pg-kx b{color:var(--ink);font-size:13px}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -10262,7 +10263,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v533";
+const APP_BUILD="nhipsong-v534";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -11351,7 +11352,7 @@ function gpProg(G,p,B,R){const H=G.profileHist||[],S0=H[H.length-1],BB=BD(G).sli
     const st=Math.abs(need)<0.2?(Math.abs(mv)<0.5?["✅","Kịp","ok"]:["⚠️","Lệch","mid"]):pr<-0.05?["❌","Ngược","bad"]:pr>=tf*0.8||pr>=1?["✅","Kịp","ok"]:pr>0.02?["⚠️","Chậm","mid"]:["➖","Chưa đổi","mid"];
     return {key,ic,nm,u,a:r1(a),n:r1(n),mk:r1(mk),z:r1(z),pr,mkf:Math.abs(need)<0.05?1:(mk-a)/need,st,gap:r1(mk-n)}});
   const pc=Math.round(tf*100),bp=Math.round(M.reduce((a,m)=>a+Math.max(0,Math.min(1,m.pr)),0)/M.length*100),L=v=>Math.max(6,Math.min(94,v*100));
-  const head='<div class="pg-h"><b>GĐ '+(k+1)+'<small>/'+ST.length+'</small></b>'+(cs.ic?'<span class="pg-cn">'+cs.ic+' '+esc(cs.nm)+'</span>':'')+'<span class="pg-kp" title="Thời gian đã qua">⏳ '+pc+'%</span><span class="pg-kp" title="Cơ thể đã đạt">🎯 '+bp+'%</span></div>';
+  const head='<div class="pg-h"><b>GĐ '+(k+1)+'<small>/'+ST.length+'</small></b>'+(cs.ic?'<span class="pg-cn">'+cs.ic+' '+esc(cs.nm)+'</span>':'')+'</div><div class="pg-kx"><span title="Số ngày đã qua so với cả giai đoạn">⏳ Thời gian đã qua <b>'+pc+'%</b></span><span title="Trung bình mỡ, nạc, cân đã đi được bao nhiêu phần đường từ lúc bắt đầu đến mục tiêu giai đoạn">🎯 Cơ thể đã đi được <b>'+bp+'%</b> chặng</span></div>';
   const bar='<div class="pg-tl"><div class="pg-pl" style="left:'+L(tf)+'%">Hôm nay</div><div class="pg-sg">'+ST.map((x,i)=>{const l=pos(x.s),w=pos(x.e)-l;return '<span class="'+(i<k?'dn':i===k?'cur':'')+(ui.pgStg===i?' sel':'')+'" data-act="pg-stg" data-v="'+i+'" style="left:'+(l*100)+'%;width:calc('+(w*100)+'% - 2px)" title="'+esc(x.nm)+' '+dm(x.s)+'–'+dm(x.e)+'">'+(x.ic?x.ic:'')+(w>0.22?' '+esc(x.nm):x.ic?'':(i+1))+'</span>'}).join('')+'<b class="pg-pin" style="left:'+(tf*100)+'%"></b><input type="range" class="pg-rng" min="0" max="'+DD+'" step="1" value="'+(ui.pgDay?Math.max(0,Math.min(DD,diffDays(ui.pgDay,at))):Math.round(tf*DD))+'" aria-label="Kéo để xem ngày"></div><div class="pg-ax"><small>'+dm(at)+'</small><small>tuần '+Math.min(Wk,Math.floor(diffDays(t,at)/7)+1)+'/'+Wk+'</small><small>'+dm(TE)+'</small></div></div>';
   window.__pg={at,DD,ST,f0,w0,l0,t,BB,G};
   const X=v=>Math.round((0.08+Math.max(-0.08,Math.min(1.06,v))*0.84)*1000)/10;

@@ -2882,7 +2882,7 @@ details.cover summary::-webkit-details-marker{display:none}
 .bd .bx-ic{font-size:15px!important;align-self:center!important;padding:0!important}
 .bd .bx-n{font-size:13px!important;font-weight:600;line-height:1.25}
 .bd .bx-val{font-size:15px!important;font-weight:700;text-align:right}
-.bd .bx-val u{font-size:10px;text-decoration:none;color:var(--ink-2);font-weight:500;margin-left:1px}
+.bd .bx-val u{display:inline!important;font-size:10px;text-decoration:none;color:var(--ink-2);font-weight:500;margin-left:1px}
 .bd .bx-z{display:block;font-size:11px!important;padding:3px 0!important;text-align:center}
 .bd .bx-g{height:6px!important}.bd .bx-g i{opacity:.55}.bd .bx-g em{top:-4px!important;width:8px!important;height:14px!important;margin-left:-4px!important}
 .bd .bx-cb{height:10px!important;border-radius:5px}
@@ -10248,7 +10248,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v530";
+const APP_BUILD="nhipsong-v531";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -11455,7 +11455,7 @@ function gymBodyPanel(G){const L=BD(G),e=L[L.length-1],p=L.length>1?L[L.length-2
     const tk={"BMI":"bmi","Nội tạng":"visc","Mỡ %":"fat"}[nm]||nm,rk={"BMI":"bmi","Nội tạng":"visc","Mỡ %":"fat","Eo/cao":"c_waist","Eo/hông":"c_hip","FFMI":"lbm"}[nm]||"";return row(ic,nm+tgx(tk,v),'<span class="bx-g">'+lab.map((l,i)=>'<i style="left:'+P(ed[i])+'%;width:'+(P(ed[i+1])-P(ed[i]))+'%;background:'+col[i]+'"></i>').join('')+'<em style="left:'+P(v)+'%"></em></span>',v,'','<i class="bx-z" style="color:'+col[zi]+';background:'+col[zi]+'22">'+lab[zi]+'</i>','',src+' · mốc '+cut.join(' / ')).replace('<div class="bx-r"','<div class="bx-r cl" data-act="bd-go" data-v="'+rk+'"')}).join('')+'%LR%</div>';
   // 3) Thành phần + cân đối
   let sComp='';if(e.w&&(e.fatKg||e.fat)){const fk=e.fatKg||r1(e.w*e.fat/100),mk=e.mus?Math.min(e.mus,e.w-fk):0,bk=e.bone||0,S=[["Mỡ",fk,'#e0a020'],["Cơ",mk,'#3fae7a'],["Xương",bk,'#8a9690']].filter(x=>x[1]>0);
-    sComp=row("🧩","Cơ thể",'<span class="bx-cb">'+S.map(x=>'<i style="flex:'+x[1]+';background:'+x[2]+'" title="'+x[0]+' '+r1(x[1])+' kg">'+'</i>').join('')+'<i style="flex:'+Math.max(0,e.w-fk-mk-bk)+';background:rgba(127,127,127,.25)"></i></span>',e.w,'kg','<i class="bx-z" style="color:#3fae7a;background:#3fae7a22" title="Mỡ '+r1(fk)+' kg · Cơ '+r1(mk)+' kg · Xương '+r1(bk)+' kg">Cơ '+Math.round(mk/e.w*100)+'%</i>','bx-cp')}
+    sComp=row("🧩",'Cơ thể<small class="bx-t">(cân nặng)</small>','<span class="bx-cb">'+S.map(x=>'<i style="flex:'+x[1]+';background:'+x[2]+'" title="'+x[0]+' '+r1(x[1])+' kg">'+'</i>').join('')+'<i style="flex:'+Math.max(0,e.w-fk-mk-bk)+';background:rgba(127,127,127,.25)"></i></span>',e.w,'kg','<i class="bx-z" style="color:#3fae7a;background:#3fae7a22" title="Mỡ '+r1(fk)+' kg · Cơ '+r1(mk)+' kg · Xương '+r1(bk)+' kg">Cơ '+Math.round(mk/e.w*100)+'%</i>','bx-cp')}
   const LR=[["💪","Tay","armL","armR"],["🦵","Đùi","thighL","thighR"],["🦶","Bắp chân","calfL","calfR"]].filter(x=>c[x[2]]&&c[x[3]]);
   const lrRows=LR.filter(([ic,nm,a,b])=>Math.abs(c[a]-c[b])>=1).map(([ic,nm,a,b])=>{const d=r1(Math.abs(c[a]-c[b]));return row(ic,nm+' lệch','<span class="bx-lr2"><span>T <b>'+c[a]+'</b></span><span>P <b>'+c[b]+'</b></span></span>',d,'cm','<i class="bx-z" style="'+(d>=1.5?'color:#e5533d;background:#e5533d22':'color:#e0a020;background:#e0a02022')+'">'+(d>=1.5?'Lệch rõ':'Lệch nhẹ')+'</i>')}).join('');
   const sLR0=LR.length?'<div class="bx-s"><div class="bx-h"><b>↔️ Trái – phải</b><small>lệch ≥1 cm cần chú ý</small></div>'+LR.map(([ic,nm,a,b])=>{const d=r1(Math.abs(c[a]-c[b]));

@@ -678,10 +678,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--jade);outline-of
 .gg1.run{border-color:var(--line)!important}.gg1.foc{border-color:#5bc4a0!important;box-shadow:0 0 0 1px #5bc4a0;background:rgba(91,196,160,.08)}
 .sg{display:flex;flex-direction:column;gap:8px}.sg-top{font-size:12.5px;color:var(--ink-2)}.sg-top b{color:var(--ink)}
 .sg-r{border:1px solid var(--line);border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;gap:5px}.sg-r.rec{opacity:.7}
-.sg-h{display:grid;grid-template-columns:18px auto minmax(40px,1fr) auto auto;align-items:center;gap:6px}.sg-h .gico{width:18px;height:18px}.sg-h b{font-size:14px}
+.sg-h{cursor:pointer;display:grid;grid-template-columns:18px auto minmax(40px,1fr) auto auto 12px;align-items:center;gap:6px}.sg-h .gico{width:18px;height:18px}.sg-h b{font-size:14px}
 .sg-bar{height:6px;border-radius:3px;background:rgba(127,127,127,.18);overflow:hidden}.sg-bar i{display:block;height:100%;background:#e0b341;border-radius:3px}
 .sg-n{font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2)}.sg-need{font-size:12px;font-weight:800;color:#f0663f;white-space:nowrap}.sg-r.rec .sg-need{color:var(--ink-2)}
-.sg-m{font-size:11.5px;color:var(--ink-2)}
+.sg-m{font-size:11.5px;color:var(--ink-2)}.sg-cv{font-size:11px;color:var(--ink-3);text-align:center}
 .sg-l{display:flex;flex-direction:column;gap:4px}
 .sg-e{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;background:rgba(127,127,127,.07);border-radius:9px;padding:3px 4px}.sg-e.in{opacity:.6}
 .sg-e .gc-th.xs{width:40px!important;height:32px!important;border-radius:7px;overflow:hidden}.sg-e .gc-th.xs img{width:100%;height:100%;object-fit:cover}
@@ -10263,7 +10263,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v534";
+const APP_BUILD="nhipsong-v535";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -11542,9 +11542,9 @@ function gymWeekSuggest(G,d){const ws=gymWeekStart(d),we=addDays(ws,6),left=Math
   const ex=e=>{const L=gymExLast(G,e),f=gymFav(e),inT=today.includes(e),pm=[...new Set((gymExMus(e).p||[]).map(musVN))].slice(0,2).join('·');
     return '<div class="sg-e'+(inT?' in':'')+'">'+gcThumb(e,'xs')+'<div class="sg-en"><b>'+(f?'<i class="sg-f f'+f+'">♥'+f+'</i>':'')+esc(e)+'</b><small>'+esc(pm)+(L?' · lần trước '+(L.k?L.k+'kg×':'')+L.r:'')+'</small></div>'+(inT?'<span class="sg-ok">✓ hôm nay</span>':'<button type="button" class="sg-add" data-act="sug-add" data-d="'+d+'" data-v="'+esc(e)+'" title="Thêm vào buổi hôm nay">＋</button>')+'</div>'};
   const per=r=>Math.max(3,Math.min(10,Math.ceil(r.need/Math.min(left,2))));
-  const row=r=>'<div class="sg-r'+(r.rec?' rec':'')+'"><div class="sg-h">'+gymGrpIco(r.g)+'<b>'+esc(r.g)+'</b><span class="sg-bar"><i style="width:'+Math.min(100,r.v/T*100)+'%"></i></span><span class="sg-n">'+r.v+'/'+T+'</span><span class="sg-need">'+(r.rec?'🕒 hồi phục':'+'+r.need+' hiệp')+'</span></div>'
-    +(r.miss.length?'<div class="sg-m">⭕ '+r.miss.map(esc).join(' · ')+'</div>':'')
-    +'<div class="sg-l">'+r.pick.map(ex).join('')+'</div>'+(!r.rec?'<div class="sg-p">Hôm nay: <b>'+per(r)+' hiệp</b> ≈ '+Math.ceil(per(r)/3)+' bài × 3 hiệp</div>':'')+'</div>';
+  const row=r=>{const op=(ui.sgOpen||{})[r.g];return '<div class="sg-r'+(r.rec?' rec':'')+(op?' op':'')+'"><div class="sg-h" role="button" tabindex="0" data-act="sg-tg" data-v="'+esc(r.g)+'" aria-expanded="'+(op?'true':'false')+'">'+gymGrpIco(r.g)+'<b>'+esc(r.g)+'</b><span class="sg-bar"><i style="width:'+Math.min(100,r.v/T*100)+'%"></i></span><span class="sg-n">'+r.v+'/'+T+'</span><span class="sg-need">'+(r.rec?'🕒 hồi phục':'+'+r.need+' hiệp')+'</span><span class="sg-cv">'+(op?'▴':'▾')+'</span></div>'
+    +(!op?'</div>':(r.miss.length?'<div class="sg-m">⭕ '+r.miss.map(esc).join(' · ')+'</div>':'')
+    +'<div class="sg-l">'+r.pick.map(ex).join('')+'</div>'+(!r.rec?'<div class="sg-p">Hôm nay: <b>'+per(r)+' hiệp</b> ≈ '+Math.ceil(per(r)/3)+' bài × 3 hiệp</div>':'')+'</div>')};
   return '<div class="sg"><div class="sg-top">📆 '+ws.slice(8,10)+'/'+ws.slice(5,7)+'–'+we.slice(8,10)+'/'+we.slice(5,7)+' · còn <b>'+left+' ngày</b> · mục tiêu <b>≥10 hiệp/nhóm</b></div>'
    +(lack.length?lack.map(row).join(''):'<p class="sg-done">✅ Tuần này mọi nhóm đã đủ ≥10 hiệp.</p>')
    +(ok.length?'<div class="sg-okl">✅ Đủ: '+ok.map(r=>esc(r.g)+' '+r.v).join(' · ')+'</div>':'')
@@ -12095,6 +12095,7 @@ document.addEventListener("click",e=>{
    case "da-sub":{const k=el.dataset.k,g=el.dataset.g;const nk=ui.daSub===k?null:k;const b=document.querySelector('.db-c[data-g="'+g+'"]');if(b&&ui.daSel!=='g:'+g)b.click();ui.daGrp=g;ui.daSub=nk;daLines();break}
    case "da-sel":{ui.daSel=el.dataset.v;{const ng=String(el.dataset.v||'').startsWith('g:')?el.dataset.v.slice(2):null;if(ng!==ui.daGrp||!el.closest('.db-s'))ui.daSub=el.closest&&el.closest('.db-s')?ui.daSub:null;ui.daGrp=ng}daLines();const D=ui._daDet||{},b=document.getElementById('db-det');if(b){const v=ui.daSel;b.classList.toggle('on',!!(v&&D[v]));b.innerHTML=v&&D[v]?'<button type="button" class="icon-btn db-x" data-act="da-sel" data-v="">✕</button>'+D[v]:'<p class="muted db-hint">👆 Chạm để xem chi tiết</p>';document.querySelectorAll('[data-act=da-sel]').forEach(x=>x.classList.toggle('sel',x.dataset.v===v&&!!v));}break}
    case "da-hm":ui.daHM=el.dataset.v;render();break;
+   case "sg-tg":{ui.sgOpen=ui.sgOpen||{};ui.sgOpen[el.dataset.v]=!ui.sgOpen[el.dataset.v];render();break}
    case "sug-add":{const G=gymS(),d=el.dataset.d,e=el.dataset.v;G.dayAdd=G.dayAdd||{};if(!(G.dayAdd[d]||[]).includes(e))G.dayAdd[d]=(G.dayAdd[d]||[]).concat([e]);if(G.dayX&&G.dayX[d])G.dayX[d]=G.dayX[d].filter(x=>x!==e);persist("gym");toast("Đã thêm "+e+" vào buổi");render();break}
    case "gg-tick":{const G=gymS(),d=el.dataset.d,e=el.dataset.v;liveSeed(d);if(ui.gymDraft&&ui.gymDraft.length&&ui.gymDay&&ui.gymDay!==d){toast("Đang có buổi dở ngày khác — lưu trước");break}ui.gymDay=d;ui.gymSport="gym";if(ui.gymCalRun!=='day:'+d){ui.gymCalRun='day:'+d;ui.gymProg=null}const dr=ui.gymDraft=(ui.gymDraft||[]);const i=dr.findIndex(y=>y.ex===e);if(i>=0){dr.splice(i,1);liveDrop(e)}else{const x=gymDayList(G,d).find(y=>y.ex===e)||{};dr.push({ex:e,s:+x.s||3,r:+x.r||10,k:+x.k||0,tick:1,pt:x.pt?1:0})}ggSheet(d);render();break}
    case "gg-all":{const G=gymS(),d=el.dataset.d;liveSeed(d);if(ui.gymDraft&&ui.gymDraft.length&&ui.gymDay&&ui.gymDay!==d){toast("Đang có buổi dở ngày khác — lưu trước");break}const {L,dn}=ggData(G,d);ui.gymDay=d;ui.gymSport="gym";ui.gymCalRun='day:'+d;const dr=ui.gymDraft=(ui.gymDraft||[]);L.filter(x=>!dn(x)).forEach(x=>dr.push({ex:x.ex,s:+x.s||3,r:+x.r||10,k:+x.k||0,tick:1,pt:x.pt?1:0}));closeSheet();render();const b=document.querySelector('[data-act=gym-save]');if(b)b.click();break}

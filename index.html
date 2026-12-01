@@ -9689,7 +9689,7 @@ function gymAnim(id,host,poses,opt){
 // ---------- Kho bài tập mở rộng (free-exercise-db, public domain) ----------
 let GYM_EXDB=null,GYM_EXDB_P=null;
 let GYM_EXDB_BY={};
-function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=4").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
+function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=5").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
 // Gộp toàn bộ kho vào thư viện (một lần); về sau người dùng xoá bài nào thì không tự thêm lại
 function gymIsStr(ex){const x=GYM_EXDB_BY&&GYM_EXDB_BY[ex];if(x)return x.g==='Giãn cơ';const g=gymS().lib.find(y=>y.ex.includes(ex));return !!g&&g.g==='Giãn cơ'}
 function gymExdbMerge(){const G=gymS();if(!GYM_EXDB||(G.exdbMerged||0)>=2)return false;const v0=G.exdbMerged||0;let n=0;GYM_EXDB.forEach(x=>{if(v0>=1&&x.g!=='Giãn cơ')return;const name=x.vn||x.n;let grp=G.lib.find(g=>g.g===x.g);if(!grp){grp={g:x.g,ex:[]};G.lib.push(grp)}if(!grp.ex.includes(name)){grp.ex.push(name);n++}});G.exdbMerged=2;return true}
@@ -9699,7 +9699,7 @@ const GYM_BUILTIN={
  "Jumping Jack":{en:"Jumping Jack",eq:"Thân mình",lv:"Cơ bản",g:"Toàn thân",p:["Cơ delta giữa","Cơ bụng chân (trong)"],s:["Cơ mông nhỡ","Cơ khép dài"],ins:["Đứng thẳng, tay xuôi.","Bật nhảy dang chân rộng hơn vai, đồng thời vung tay lên đầu.","Bật về tư thế đầu, lặp lại nhịp nhàng."]},
  "Leo núi (Mountain Climber)":{en:"Mountain Climber",eq:"Thân mình",lv:"Cơ bản",g:"Toàn thân",p:["Cơ thẳng bụng","Cơ thắt lưng lớn"],s:["Cơ delta trước","Cơ thẳng đùi","Cơ chéo ngoài bụng"],ins:["Vào tư thế chống đẩy, tay dưới vai, người thẳng.","Kéo gối phải về ngực rồi đổi nhanh sang gối trái.","Giữ hông thấp, bụng siết suốt hiệp."]},
  "Nhảy dây":{en:"Jump Rope",eq:"Khác",lv:"Cơ bản",g:"Toàn thân",p:["Cơ bụng chân (trong)"],s:["Cơ delta giữa","Cơ cánh tay quay"],ins:["Cầm dây, khuỷu tay sát người, quay dây bằng cổ tay.","Bật nhẹ bằng mũi chân, vừa đủ để dây qua.","Thở đều; tính theo phút hoặc số lần."]},
- "Kéo xô máy tạ đĩa":{en:"Plate-loaded Lat Pulldown",eq:"Máy",lv:"Cơ bản",g:"Lưng",p:["Cơ lưng rộng","Cơ tròn lớn"],s:["Cơ nhị đầu (đầu dài)","Cơ cánh tay","Cơ trám","Cơ thang dưới"],ins:["Lắp tạ đĩa hai bên, chỉnh đệm đùi chặn sát đùi.","Ngồi, nắm hai tay cầm phía trên, ngực ưỡn nhẹ.","Kéo tay cầm xuống ngang cằm/ngực trên bằng cách kéo khuỷu xuống và ra sau, ép bả vai.","Trả lên chậm có kiểm soát, duỗi gần hết tay. Máy kéo từng bên độc lập nên có thể tập một tay."]}
+ "Kéo xô máy tạ đĩa":{id:"Leverage_High_Row",vt:"Iso-Lateral Pulldown / High Row: ngồi, đệm kẹp gối, tay cầm trên đầu kéo vòng xuống ngực",en:"Plate-loaded Lat Pulldown",eq:"Máy",lv:"Cơ bản",g:"Lưng",p:["Cơ lưng rộng","Cơ tròn lớn"],s:["Cơ nhị đầu (đầu dài)","Cơ cánh tay","Cơ trám","Cơ thang dưới"],ins:["Lắp tạ đĩa hai bên, chỉnh đệm đùi chặn sát đùi.","Ngồi, nắm hai tay cầm phía trên, ngực ưỡn nhẹ.","Kéo tay cầm xuống ngang cằm/ngực trên bằng cách kéo khuỷu xuống và ra sau, ép bả vai.","Trả lên chậm có kiểm soát, duỗi gần hết tay. Máy kéo từng bên độc lập nên có thể tập một tay."]}
 };
 function gymExx(name){const u=(gymS().exx||{})[name];if(u)return u;if(GYM_BUILTIN[name])return GYM_BUILTIN[name];const x=GYM_EXDB_BY[name];return x?{en:x.n,vt:x.vt,p:x.p,s:x.s,ins:x.ins,eq:x.eq,lv:x.lv,id:x.id}:null}
 // ảnh thật (free-exercise-db): 18 bài tích hợp sẵn ánh xạ sang bài tương ứng trong kho
@@ -9751,6 +9751,7 @@ function gymGuideCols(){const sh=document.querySelector("#overlay .sheet.gym-gui
   const g=document.createElement("div");g.className="gg-cols";g.append(c1,c2,c3);body.replaceWith(g);
   sh.classList.add("gg-wide");setTimeout(()=>window.dispatchEvent(new Event("resize")),60)}
 function gymGuideSheet(ex){
+  if(!GYM_EXDB&&!GYM_BUILTIN[ex]){gymExdbLoad().then(()=>{const sh=document.querySelector('#overlay .sheet.gym-guide');if(sh&&sh.dataset.ex===ex&&!sh.querySelector('.gym-photos')&&gymPhotoId(ex)){const h=sh.querySelector('.row');h&&h.insertAdjacentHTML('afterend',gymPhotos(ex))}}).catch(()=>{})}
   const st=gymIsStr(ex),g=st?null:gymGuideOf(ex),inf=GYM_EXINFO[ex]||{},m=gymExMus(ex);
   const tag=(x,sec)=>'<span class="gym-mtag'+(sec?' sec':'')+'" data-m="'+esc(x)+'">'+esc(musVN(x))+'<small>'+esc(x)+'</small></span>';
   const mus='<div class="gym-mtags">'+m.p.map(x=>tag(x)).join('')+m.s.map(x=>tag(x,1)).join('')+'</div>';
@@ -10332,7 +10333,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v542";
+const APP_BUILD="nhipsong-v543";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

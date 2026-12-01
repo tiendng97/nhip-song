@@ -1542,7 +1542,7 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gym-exchip[aria-pressed="true"]{background:#5fc4a0;color:#0b1a14;border-color:#5fc4a0}
 .gym-exdetail{flex:1 1 0;min-width:0;font-size:13px;display:flex;flex-direction:column;gap:4px}
 .gym-step-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent,#1f7a5a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-top:2px}
-.gym-photos{display:flex;gap:6px;margin:2px 0}.gym-photos figure{margin:0;flex:1 1 0;min-width:0;text-align:center}.gym-photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--bg2,#eee);display:block;cursor:zoom-in}
+.gym-en{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);font-family:inherit;margin-top:2px}.gym-mdiag{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.gym-mdiag figure{margin:0;background:rgba(127,127,127,.08);border-radius:10px;padding:4px}.gym-mdiag svg{width:100%;height:auto;display:block;color:var(--ink)}.gym-photos{display:flex;gap:6px;margin:2px 0}.gym-photos figure{margin:0;flex:1 1 0;min-width:0;text-align:center}.gym-photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--bg2,#eee);display:block;cursor:zoom-in}
 .gym-ph-anim figcaption .ph0{font-weight:700;color:var(--accent,#1f7a5a)}.gym-ph-anim.end figcaption .ph0{font-weight:400;color:inherit}.gym-ph-anim.end figcaption .ph1{font-weight:700;color:var(--accent,#1f7a5a)}.gym-photos figcaption{font-size:11px;color:var(--muted,#777);margin-top:2px}
 .gym-ph-anim>div{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden}.gym-ph-anim>div img{position:absolute;inset:0;aspect-ratio:auto;height:100%;cursor:default;transition:opacity .45s ease}.gym-ph-anim>div img.b{opacity:0}.gym-ph-anim.end>div img.b{opacity:1}
 .gym-photo-full{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.gym-photo-full .gym-ph-anim{margin:0}.gym-photo-full .gym-ph-anim>div img{object-fit:contain;background:#000}.gym-photo-cap{color:#ddd;font-size:13px}.gym-photo-full img{max-width:100%;max-height:100%;object-fit:contain}
@@ -9706,6 +9706,23 @@ function gymExx(name){const u=(gymS().exx||{})[name];if(u)return u;if(GYM_BUILTI
 // ảnh thật (free-exercise-db): 18 bài tích hợp sẵn ánh xạ sang bài tương ứng trong kho
 const GYM_PHOTO_MAP={"Squat":"Barbell Squat","Đạp chân":"Leg Press","Duỗi đùi":"Leg Extensions","Gập đùi":"Lying Leg Curls","Đẩy ngang":"Barbell Bench Press - Medium Grip","Đẩy nghiêng":"Barbell Incline Bench Press - Medium Grip","Bướm":"Dumbbell Flyes","Kéo xô trước":"Wide-Grip Lat Pulldown","Chèo tạ":"Bent Over Barbell Row","Đẩy vai":"Barbell Shoulder Press","Nâng ngang":"Side Lateral Raise","Cuốn tạ tay trước":"Dumbbell Bicep Curl","Duỗi tay sau":"Triceps Pushdown"};
 function gymPhotoId(name){const u=gymExx(name);if(u&&u.id)return u.id;const en=GYM_PHOTO_MAP[name];if(!en||!GYM_EXDB)return null;const x=GYM_EXDB.find(y=>y.n===en);return x?x.id:null}
+// sơ đồ máy tạ đĩa: nhìn trước (hướng tay cầm) + nhìn ngang (hướng kéo)
+function gymMachDiag(kind){const out=kind==="front",C="#e5533d",B="#2f7fd8",K="currentColor";
+  const grip=(x,y,s)=>out?'<line x1="'+x+'" y1="'+y+'" x2="'+(x+s*12)+'" y2="'+y+'" stroke="'+C+'" stroke-width="4" stroke-linecap="round"/>':'<line x1="'+x+'" y1="'+(y-6)+'" x2="'+(x-s*5)+'" y2="'+(y+6)+'" stroke="'+C+'" stroke-width="4" stroke-linecap="round"/>';
+  const front='<svg viewBox="0 0 120 120"><text x="60" y="10" text-anchor="middle" font-size="8" fill="'+K+'" opacity=".6">Nhìn trước — tay cầm</text>'
+   +'<circle cx="60" cy="44" r="7" fill="#e2bf9a"/><path d="M47 54h26l-3 34H50z" fill="#55575a"/><rect x="44" y="88" width="32" height="6" rx="2" fill="'+K+'" opacity=".35"/>'
+   +'<path d="M48 56 L'+(out?30:38)+' 26" stroke="#e2bf9a" stroke-width="5" stroke-linecap="round"/><path d="M72 56 L'+(out?90:82)+' 26" stroke="#e2bf9a" stroke-width="5" stroke-linecap="round"/>'
+   +grip(out?30:38,24,-1)+grip(out?90:82,24,1)
+   +'<text x="60" y="110" text-anchor="middle" font-size="8.5" font-weight="700" fill="'+C+'">'+(out?'← Tay cầm hướng ra →':'→ Tay cầm hướng vào ←')+'</text></svg>';
+  const side='<svg viewBox="0 0 120 120"><text x="60" y="10" text-anchor="middle" font-size="8" fill="'+K+'" opacity=".6">Nhìn ngang — hướng kéo</text>'
+   +'<rect x="70" y="80" width="26" height="5" rx="2" fill="'+K+'" opacity=".35"/><rect x="92" y="40" width="5" height="44" rx="2" fill="'+K+'" opacity=".25"/>'
+   +'<circle cx="80" cy="34" r="7" fill="#e2bf9a"/><path d="M76 42 L84 42 L86 80 L74 80Z" fill="#55575a"/>'
+   +(out?'<path d="M62 16 Q58 32 70 44" fill="none" stroke="'+B+'" stroke-width="2.2" marker-end="url(#ah'+kind+')"/><text x="6" y="30" font-size="8" fill="'+B+'" font-weight="700">thẳng xuống</text><text x="6" y="62" font-size="7" fill="'+K+'" opacity=".7">về cằm /</text><text x="6" y="71" font-size="7" fill="'+K+'" opacity=".7">ngực trên</text>'
+        :'<path d="M46 18 Q54 46 72 56" fill="none" stroke="'+B+'" stroke-width="2.2" marker-end="url(#ah'+kind+')"/><text x="6" y="30" font-size="8" fill="'+B+'" font-weight="700">chéo xuống,</text><text x="6" y="39" font-size="8" fill="'+B+'" font-weight="700">ra sau</text><text x="6" y="72" font-size="7" fill="'+K+'" opacity=".7">về bụng trên</text>')
+   +'<defs><marker id="ah'+kind+'" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+B+'"/></marker></defs>'
+   +'<text x="60" y="110" text-anchor="middle" font-size="8.5" font-weight="700" fill="'+B+'">'+(out?'Kéo dọc thân':'Kéo về phía bụng')+'</text></svg>';
+  return '<div class="gym-mdiag"><figure>'+front+'</figure><figure>'+side+'</figure></div>'}
+const GYM_MDIAG={"Kéo xô máy tạ đĩa":"front","Chèo cao máy tạ đĩa":"high"};
 function gymPhotos(name){const id=gymPhotoId(name);if(!id)return "";const u="./vendor/img/"+encodeURIComponent(id);const st=gymIsStr(name),self=st||!gymGuideOf(name);return '<div class="gym-photos"><figure class="gym-ph-anim'+(self?' self':'')+'"><div data-act="gym-photo-anim" data-v="'+esc(id)+'" style="cursor:zoom-in"><img src="'+u+'_0.webp" loading="lazy" alt="Tư thế bắt đầu"><img src="'+u+'_1.webp" loading="lazy" alt="Tư thế kết thúc" class="b"></div><figcaption><span class="ph0">Bắt đầu</span> ⇄ <span class="ph1">Kết thúc</span>'+(st?'':' · ảnh thật, đổi theo pha mô phỏng')+'</figcaption></figure></div>'}
 setInterval(()=>{document.querySelectorAll('.gym-ph-anim.self').forEach(f=>f.classList.toggle('end'))},1100);
 // ảnh thật đổi theo pha của mô phỏng (0<i<N-1 → tư thế kết thúc)
@@ -9775,7 +9792,7 @@ function gymGuideSheet(ex){
     +'<a class="btn sm" href="'+gymExLink(ex)+'" target="_blank" rel="noopener">▶ Xem video hướng dẫn</a>';
   }
   ["main","bad","good"].forEach(gymAnimStop);
-  $("#overlay").innerHTML='<div class="scrim" data-act="close-sheet"><div class="sheet wide gym-guide" role="dialog" aria-modal="true" aria-labelledby="gg-h" data-ex="'+esc(ex)+'"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="gg-h">'+esc(ex)+((gymExx(ex)||{}).vt?'<em class="gym-vt" style="font-weight:500">'+esc(gymExx(ex).vt)+'</em>':'')+'</h3>'+favBtn(ex,'fv-big')+'<button type="button" class="icon-btn" data-act="close-sheet" aria-label="Đóng">'+icon("x")+'</button></div>'+gymPhotos(ex)+'<div class="gym-g-body">'+body+'</div></div></div>';
+  $("#overlay").innerHTML='<div class="scrim" data-act="close-sheet"><div class="sheet wide gym-guide" role="dialog" aria-modal="true" aria-labelledby="gg-h" data-ex="'+esc(ex)+'"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="gg-h">'+esc(ex)+((gymExx(ex)||{}).en&&(gymExx(ex)||{}).en!==ex?'<small class="gym-en">🇬🇧 '+esc(gymExx(ex).en)+'</small>':'')+((gymExx(ex)||{}).vt?'<em class="gym-vt" style="font-weight:500">'+esc(gymExx(ex).vt)+'</em>':'')+'</h3>'+favBtn(ex,'fv-big')+'<button type="button" class="icon-btn" data-act="close-sheet" aria-label="Đóng">'+icon("x")+'</button></div>'+gymPhotos(ex)+(GYM_MDIAG[ex]?gymMachDiag(GYM_MDIAG[ex]):'')+'<div class="gym-g-body">'+body+'</div></div></div>';
   if(g){gymAnatMount(document.getElementById("gg-anat"),ex).then(()=>{});gymMoveMount(document.getElementById("gg-anim"),ex).then(()=>gymGuidePlay(ex,"all"))}
   gymGuideCols();
 }
@@ -10334,7 +10351,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v545";
+const APP_BUILD="nhipsong-v546";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

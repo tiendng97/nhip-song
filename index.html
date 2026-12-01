@@ -8916,7 +8916,7 @@ const GYM_EXINFO={
  "Nâng chân treo":{rec:"3 × 8–15",tip:"Treo xà, nâng chân có kiểm soát, cuộn xương chậu lên ở cuối tầm.",q:"hanging leg raise hướng dẫn"}
 };
 function gymExLink(ex){const i=GYM_EXINFO[ex];return "https://www.youtube.com/results?search_query="+encodeURIComponent(i?i.q:ex+" hướng dẫn tập")}
-const GYM_SYN={"Wide-Grip Lat Pulldown":"front lat pulldown kéo xô trước kéo cáp xô","Close-Grip Front Lat Pulldown":"kéo xô trước tay hẹp"};
+const GYM_SYN={"Leverage High Row":"high row iso-lateral pulldown iso lateral lat pulldown plate loaded pulldown machine pulldown kéo xô máy kéo xô tạ đĩa kéo máy tay cầm trên đầu hammer strength","Leverage Iso Row":"iso-lateral row plate loaded row chèo máy","Leverage Incline Chest Press":"iso-lateral incline press đẩy ngực dốc máy","Leverage Chest Press":"iso-lateral chest press đẩy ngực máy","Wide-Grip Lat Pulldown":"front lat pulldown kéo xô trước kéo cáp xô","Close-Grip Front Lat Pulldown":"kéo xô trước tay hẹp"};
 const GYM_ALIAS={"Kéo xô trước":["Kéo cáp","Front lat pulldown","Lat pulldown","Front pulldown","Wide-grip lat pulldown","Kéo xô","Kéo cáp xô","Kéo cáp trước ngực","Kéo xô rộng"],"Bướm":["Butterfly","Pec Deck","Pec Deck Fly","Machine Fly","Máy bướm","Ép ngực bướm","Ép bướm","Bướm máy"]};
 function gymExK(x){x=String(x||"").trim();const n=z=>String(z).trim().toLowerCase().normalize("NFC");for(const k in GYM_ALIAS)if(n(k)===n(x)||GYM_ALIAS[k].some(a=>n(a)===n(x)))return n(k);let m={};try{m=GYM_PHOTO_MAP}catch(e){}for(const k in m)if(n(m[k])===n(x))return n(k);return n(x)}
 function gymExSame(a,b){return a===b||gymExK(a)===gymExK(b)}
@@ -9689,7 +9689,7 @@ function gymAnim(id,host,poses,opt){
 // ---------- Kho bài tập mở rộng (free-exercise-db, public domain) ----------
 let GYM_EXDB=null,GYM_EXDB_P=null;
 let GYM_EXDB_BY={};
-function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=3").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
+function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=4").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
 // Gộp toàn bộ kho vào thư viện (một lần); về sau người dùng xoá bài nào thì không tự thêm lại
 function gymIsStr(ex){const x=GYM_EXDB_BY&&GYM_EXDB_BY[ex];if(x)return x.g==='Giãn cơ';const g=gymS().lib.find(y=>y.ex.includes(ex));return !!g&&g.g==='Giãn cơ'}
 function gymExdbMerge(){const G=gymS();if(!GYM_EXDB||(G.exdbMerged||0)>=2)return false;const v0=G.exdbMerged||0;let n=0;GYM_EXDB.forEach(x=>{if(v0>=1&&x.g!=='Giãn cơ')return;const name=x.vn||x.n;let grp=G.lib.find(g=>g.g===x.g);if(!grp){grp={g:x.g,ex:[]};G.lib.push(grp)}if(!grp.ex.includes(name)){grp.ex.push(name);n++}});G.exdbMerged=2;return true}
@@ -10332,7 +10332,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v541";
+const APP_BUILD="nhipsong-v542";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

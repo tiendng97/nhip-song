@@ -29,7 +29,7 @@ function labelSprite(txt,col,size){
     const tex=new T.CanvasTexture(c);tex.anisotropy=4;
     LBC[key]={tex,r:c.width/c.height};
   }
-  const L=LBC[key],s=(size||.72)*.056;
+  const L=LBC[key],s=(size||.72)*.072;
   const sp=new T.Sprite(new T.SpriteMaterial({map:L.tex,transparent:true,depthTest:false,depthWrite:false,sizeAttenuation:false}));
   sp.scale.set(L.r*s,s,1);sp.renderOrder=20;sp.userData.lbl=1;
   return sp;
@@ -154,13 +154,14 @@ export async function mount(host,opt){
     ['exon3',9.0,3.0,PAL.exon,'Exon 3'],
     ['polya',12.4,2.6,PAL.poly,'polyA']
   ];
-  const regions={},TRK_Y=-2.3;
+  const regions={},regLbl={},TRK_Y=-2.3;
+  const SPL_OFF={exon2:-2.2,intron2:-2.2,exon3:-4.4,polya:-4.4};
   RG.forEach((r,i)=>{
     const thin=/^intron/.test(r[0]);
     const m=new T.Mesh(new T.BoxGeometry(r[2],thin?.5:1.25,.7),MAT(r[3]));
     m.position.set(r[1],TRK_Y,0);m.userData.pid=r[0];
     regions[r[0]]=m;gene.add(m);
-    const s=labelSprite(r[4],r[3],.62);s.position.set(r[1],i%2?-4.6:-3.4,0);gene.add(s);
+    const s=labelSprite(r[4],r[3],.62);s.position.set(r[1],i%2?-4.6:-3.4,0);gene.add(s);regLbl[r[0]]=s;
   });
   // nối hai đầu dải bằng đường mảnh cho liền mạch
   const trkLine=new T.Mesh(new T.BoxGeometry(27.8,.12,.2),MAT(0xaab6c6));
@@ -228,11 +229,50 @@ export async function mount(host,opt){
   }
   const mirL=labelSprite('RNA điều hoà (microRNA)',0xe04fb0,.56);mirL.position.set(1,6.9,1.4);mirL.visible=false;gene.add(mirL);
 
+
+  /* ---- mức 3: dịch mã thành protein ---- */
+  const tran=new T.Group();tran.visible=false;tran.scale.setScalar(.72);root.add(tran);
+  const TX0=-9,TX1=9,NAA=13;
+  {const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new T.Vector3(TX0-1.4+t*(TX1-TX0+2.8),2.6,0));}
+   const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),80,.2,8,false),MAT(PAL.mrna));
+   m.userData.pid='mrna';tran.add(m);}
+  const codons=[],CCOL=[0x4a86e8,0x3fae7a,0xf0a93a,0xa86ed6];
+  for(let i=0;i<NAA;i++){const c=new T.Mesh(new T.BoxGeometry(1.0,.64,.64),MAT(CCOL[i%4]));
+    c.position.set(TX0+i*1.5,2.6,0);c.userData.pid='codon';tran.add(c);codons.push(c);}
+  const mrnaTL=labelSprite('mRNA trưởng thành',PAL.mrna,.64);
+  mrnaTL.position.set(-5.5,5.4,0);tran.add(mrnaTL);
+  const codL=labelSprite('1 codon = 3 base = 1 axit amin',0x4a86e8,.56);
+  codL.position.set(4.5,5.4,0);tran.add(codL);
+  const ribo=new T.Group();
+  const rb1=new T.Mesh(new T.SphereGeometry(1.75,20,16),MAT(0x8e7cc3));rb1.scale.set(1.1,.78,1);rb1.position.y=.85;ribo.add(rb1);
+  const rb2=new T.Mesh(new T.SphereGeometry(1.2,18,14),MAT(0xb9aee0));rb2.scale.set(1.1,.7,1);rb2.position.y=3.0;ribo.add(rb2);
+  ribo.traverse(o=>{if(o.isMesh)o.userData.pid='ribo'});
+  ribo.position.x=TX0;tran.add(ribo);
+  const riboL=labelSprite('Ribosome',0x8e7cc3,.62);riboL.position.set(0,-3.3,0);ribo.add(riboL);
+  const trna=new T.Group();
+  const tb=new T.Mesh(new T.ConeGeometry(.62,1.7,4),MAT(0x2fa8a0));tb.rotation.x=Math.PI;trna.add(tb);
+  const taa=new T.Mesh(new T.SphereGeometry(.46,12,10),MAT(0xe0a63f));taa.position.y=1.15;trna.add(taa);
+  trna.traverse(o=>{if(o.isMesh)o.userData.pid='trna'});
+  trna.visible=false;tran.add(trna);
+  const trnaL=labelSprite('tRNA mang axit amin',0x2fa8a0,.58);trnaL.position.set(6,-6.2,0);trnaL.visible=false;tran.add(trnaL);
+  const aas=[],aaGeo=new T.SphereGeometry(.64,14,12);
+  const AACOL=[0xe0a63f,0x4a86e8,0x3fae7a,0xd6418c,0xa86ed6];
+  function aaHome(i){return new T.Vector3(TX0+i*1.5,-2.5+Math.sin(i*.9)*.8,Math.cos(i*.7)*.6)}
+  function aaFold(i){const g=Math.PI*(3-Math.sqrt(5)),y=1-(i/(NAA-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),a=g*i;
+    return new T.Vector3(TX1-1.5+1.75*r*Math.cos(a),-1.2+1.75*y,1.75*r*Math.sin(a))}
+  for(let i=0;i<NAA;i++){const m=new T.Mesh(aaGeo,MAT(AACOL[i%5]));m.userData.pid='poly';m.visible=false;tran.add(m);aas.push(m);}
+  const polyL=labelSprite('Chuỗi polypeptide',0xd6418c,.62);
+  polyL.position.set(-6,-6.2,0);polyL.visible=false;tran.add(polyL);
+  const protL=labelSprite('Protein đã gấp',PAL.prot,.64);
+  protL.position.set(TX1-1.5,-5.6,0);protL.visible=false;tran.add(protL);
+  let trT=0,foldT=0,holdT=0;
+
   /* ---- trạng thái ---- */
   const st={open:1,methyl:0,acetyl:1,tf:1,damage:0,tx:1,mir:0},tg=Object.assign({},st);
   let level='chrom',spin=.0022,t0=performance.now(),raf=0,dead=false;
-  let polT=0,proteins=[],hiK='';
+  let polT=0,proteins=[],hiK='',spl=0,splT=0;
   function focus(k){hiK=k||''}
+  function splice(v){splT=v?1:0}
   const protGeo=new T.SphereGeometry(.42,12,10),protMat=MAT(PAL.prot,{emissive:PAL.prot,emissiveIntensity:.25});
 
   function rate(){return clamp(st.open*.42+st.tf*.42+st.acetyl*.16-st.methyl*.62-st.damage*.3,.04,1)}
@@ -244,8 +284,10 @@ export async function mount(host,opt){
     return Math.max(dv,hw/Math.tan(hf))*1.06;
   }
   function setLevel(L){
-    level=L;chrom.visible=(L==='chrom');gene.visible=(L==='gene');
+    level=L;chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');
+    if(L!=='gene')splT=0;
     if(L==='gene'){root.rotation.y=0;spin=0;camT.d=fit(11.6,5.0);camT.y=.1}
+    else if(L==='tran'){root.rotation.y=0;spin=0;camT.d=fit(9.8,4.8);camT.y=.2;trT=0;foldT=0;holdT=0}
     else{spin=.0022;camT.d=fit(13.5,4.8);camT.y=1.4}
     if(opt.onLevel)opt.onLevel(L);
   }
@@ -278,7 +320,7 @@ export async function mount(host,opt){
     const r=ren.domElement.getBoundingClientRect();
     v2.x=((e.clientX-r.left)/r.width)*2-1;v2.y=-((e.clientY-r.top)/r.height)*2+1;
     ray.setFromCamera(v2,cam);
-    const hit=ray.intersectObjects([level==='chrom'?chrom:gene],true)
+    const hit=ray.intersectObjects([level==='chrom'?chrom:level==='tran'?tran:gene],true)
       .filter(h=>h.object.visible&&h.object.userData.pid)[0];
     opt.onPick(hit?hit.object.userData.pid:'');
   }
@@ -316,16 +358,46 @@ export async function mount(host,opt){
     proteins=proteins.filter(p=>{p.t+=dt;p.m.position.y+=dt*1.5;p.m.position.x+=dt*.7;
       p.m.material.opacity=1;p.m.scale.setScalar(1+p.t*.25);
       if(p.t>2.2){gene.remove(p.m);return false}return true});
+    if(level==='tran'){
+      const sp=.055+ .09*R;
+      if(foldT<=0){trT=Math.min(1,trT+dt*sp);}
+      ribo.position.x=TX0+trT*(TX1-TX0);
+      ribo.position.y=.1*Math.sin(now/260);
+      const shown=Math.floor(trT*NAA+.001);
+      aas.forEach((m,i)=>{m.visible=i<shown||foldT>0&&i<NAA;
+        if(!m.visible)return;
+        const h=aaHome(i);
+        if(foldT>0){const f=aaFold(i),k=Math.min(1,foldT);m.position.lerpVectors(h,f,k*k*(3-2*k));}
+        else m.position.copy(h);});
+      polyL.visible=shown>2&&foldT<=0;
+      codons.forEach((c,i)=>{const done=i<shown;c.material.emissiveIntensity=i===shown?.4+.3*Math.sin(now/180):0;
+        c.material.emissive.setHex(CCOL[i%4]);c.scale.setScalar(i===shown?1.25:1);
+        c.material.opacity=1;c.position.y=2.6+(done?0:0);});
+      const ph=(trT*NAA)%1;
+      trna.visible=foldT<=0&&trT<1;trnaL.visible=trna.visible&&trT<.35;
+      if(trna.visible){const u=ph<.5?ph/.5:1-(ph-.5)/.5;
+        trna.position.set(ribo.position.x+1.1+(1-u)*2.4,5.4-u*1.5,(1-u)*2.2);
+        taa.material.color.setHex(AACOL[Math.floor(trT*NAA)%5]);}
+      if(trT>=1){foldT+=dt*.85;protL.visible=foldT>.55;
+        if(foldT>=1){holdT+=dt;if(holdT>2.2){trT=0;foldT=0;holdT=0;protL.visible=false;aas.forEach(m=>m.visible=false)}}}
+      else protL.visible=false;
+    }
     const mOn=level==='gene'&&st.mir>.12&&st.tx>.3;
     mirs.forEach((m,i)=>{const on=mOn&&(i+1)/mirs.length<=st.mir*1.05+.2;m.visible=on;
       if(on){const t=((now/2600)+i*.25)%1,x=-4.6+t*17*Math.min(1,polT+.2);
         m.position.set(x,1.6+Math.sin(t*9)*.55+.45,.9+Math.sin(t*6)*.5+.35);}});
     mirL.visible=mOn&&st.mir>.25;
+    spl=lerp(spl,splT,Math.min(1,dt*2.2));
+    RG.forEach(r=>{const off=(SPL_OFF[r[0]]||0)*spl,thin=/^intron/.test(r[0]);
+      regions[r[0]].position.x=r[1]+off;regLbl[r[0]].position.x=r[1]+off;
+      if(thin){regions[r[0]].scale.x=Math.max(.02,1-spl);regLbl[r[0]].visible=spl<.45}
+      });
+    trkLine.scale.x=1-.16*spl;
     RG.forEach(r=>{const m=regions[r[0]],
       on=hiK&&(hiK===r[0]||(hiK==='exon'&&/^exon/.test(r[0]))||(hiK==='intron'&&/^intron/.test(r[0])));
       m.material.emissive.setHex(r[3]);
       m.material.emissiveIntensity=on?.3+.3*Math.sin(now/230):0;
-      m.scale.set(1,on?1.3:1,on?1.3:1);});
+      m.scale.set(/^intron/.test(r[0])?Math.max(.02,1-spl):1,on?1.3:1,on?1.3:1);});
     dmg.visible=st.damage>.12;
     if(dmg.visible){dmg.scale.setScalar(1+.14*Math.sin(now/180));dmg.rotation.x=now/900;}
     // quay chậm khi không kéo
@@ -352,7 +424,7 @@ export async function mount(host,opt){
     getState(){return Object.assign({},st)},
     rate,
     reset(){Object.assign(tg,{open:.8,methyl:.25,acetyl:.7,tf:.85,damage:.05,tx:1,mir:.1})},
-    focus,
+    focus,splice,
     spin(v){spin=v?.0022:0},
     resize,
     dispose(){dead=true;cancelAnimationFrame(raf);ro&&ro.disconnect();

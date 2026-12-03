@@ -1557,27 +1557,40 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-e-go{flex:none;font-size:15px;color:var(--ink-3,#7A8A84)}
 
 .gn-full{position:fixed;inset:0;z-index:1300;background:var(--surface);display:flex;flex-direction:column}
-.gn-stage{position:relative;flex:1 1 38%;min-height:232px;background:radial-gradient(120% 90% at 50% 20%,rgba(91,141,239,.12),transparent 70%)}
+.gn-stage{position:relative;flex:1 1 42%;min-height:250px;background:radial-gradient(120% 90% at 50% 20%,rgba(91,141,239,.12),transparent 70%)}
 .gn-host{position:absolute;inset:0}
 .gn-host canvas{width:100%!important;height:100%!important;display:block}
 .gn-ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12.5px;padding:16px}
 .gn-x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font-size:16px;cursor:pointer;z-index:3}
-.gn-lvs{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;display:flex;gap:6px;z-index:3}
-.gn-lvs button{height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
-.gn-lvs button:last-child{width:38px;padding:0;font-size:16px}
+.gn-lvs{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:58px;display:flex;gap:5px;z-index:3;overflow:hidden}
+.gn-lvs button{height:38px;padding:0 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .gn-lvs button[aria-pressed="true"]{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
-.gn-meter{position:absolute;left:12px;bottom:30px;z-index:3;display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-.gn-meter span{font-size:11px;color:var(--ink-3,#7A8A84)}
-.gn-meter b{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
-.gn-mbar{grid-column:1/3;height:6px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden}
+.gn-bar{flex:none;display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.gn-meter{flex:none;width:104px;display:grid;grid-template-columns:auto auto;gap:2px 6px;align-items:center}
+.gn-meter span{font-size:10px;color:var(--ink-3,#7A8A84)}
+.gn-meter b{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.gn-mbar{grid-column:1/3;height:5px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden}
 .gn-mbar i{display:block;height:100%;width:3%;border-radius:3px;background:#2f9e6f;transition:width .25s linear,background .4s}
-.gn-tip{position:absolute;left:12px;right:12px;bottom:10px;z-index:3;font-size:10.5px;text-align:center}
 
-.gn-panel{flex:1 1 62%;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--surface)}
-.gn-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);flex:none}
+.gn-run{position:absolute;top:calc(54px + env(safe-area-inset-top,0px));left:12px;display:flex;gap:6px;z-index:3}
+.gn-run button{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.gn-run button:last-child{width:32px;padding:0;font-size:15px}
+.gn-cap{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.4;color:var(--ink-3,#7A8A84)}
+.gn-sc{display:flex;flex-direction:column}
+.gn-sr{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.gn-sr i{font-style:normal;font-size:17px;flex:none;width:22px;text-align:center}
+.gn-st{flex:1 1 auto;min-width:0}
+.gn-st b{display:block;font-size:12.5px}
+.gn-st span{display:block;font-size:10.5px;line-height:1.4;color:var(--ink-3,#7A8A84);margin-top:1px}
+.gn-sr em{flex:none;font-style:normal;font-size:10px;text-align:right;color:var(--ink-3,#7A8A84);max-width:96px;line-height:1.3}
+.gn-sa{text-align:center;font-size:12px;color:var(--ink-3,#7A8A84);line-height:1.3}
+.gn-tabs{grid-template-columns:repeat(5,1fr)}
+.gn-panel{flex:1 1 58%;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--surface)}
+.gn-tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);flex:none}
 .gn-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:none;border-right:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:10.5px;cursor:pointer}
 .gn-tabs button:last-child{border-right:none}
-.gn-tabs button i{font-style:normal;font-size:16px;line-height:1}
+.gn-tabs button i{font-style:normal;font-size:15px;line-height:1}
+.gn-tabs button span{font-size:9.5px;text-align:center;line-height:1.15}
 .gn-tabs button[aria-pressed="true"]{background:rgba(47,111,208,.12);color:#2f6fd0;font-weight:600}
 .gn-body{flex:1 1 0;min-height:0;overflow:auto;padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px))}
 
@@ -6519,12 +6532,32 @@ const GN_PART={
   li:["Enzym sửa chữa (trong đó có PARP1 và các sirtuin) phải rời bỏ công việc giữ dấu biểu sinh để đi sửa",
       "Sửa xong, dấu biểu sinh thường không được đặt lại y như cũ → đây là trôi dạt biểu sinh (epigenetic drift)",
       "Theo giả thuyết mất thông tin (information theory of aging), chính sự trôi dạt này là lão hoá, chứ không phải đột biến trình tự"]},
+ codon:{ic:"🔤",t:"Codon",k:"Bộ ba base",
+  b:"Trên mRNA, cứ 3 base liền nhau là một codon, và mỗi codon ứng với đúng một axit amin. Đây là bảng mã di truyền, giống nhau ở gần như mọi sinh vật.",
+  li:["64 codon cho 20 axit amin, nên nhiều codon cùng chỉ một axit amin",
+      "AUG vừa là codon bắt đầu vừa là axit amin methionine",
+      "UAA, UAG, UGA là codon kết thúc — ribosome dừng tại đó"]},
+ ribo:{ic:"🏭",t:"Ribosome",k:"Máy dịch mã",
+  b:"Cỗ máy gồm hai tiểu phần, kẹp lấy mRNA rồi trượt dọc theo nó. Mỗi lần trượt một codon, nó nhận một axit amin và nối vào chuỗi đang dài ra.",
+  li:["Tiểu phần lớn và tiểu phần nhỏ chỉ ghép lại khi bắt đầu dịch mã",
+      "Nhiều ribosome có thể cùng chạy trên một sợi mRNA (gọi là polysome)",
+      "Tốc độ khoảng 3–6 axit amin mỗi giây ở người"]},
+ trna:{ic:"🛵",t:"tRNA",k:"Xe chở axit amin",
+  b:"tRNA (transfer RNA — RNA vận chuyển) một đầu đọc codon trên mRNA, đầu kia mang sẵn đúng axit amin tương ứng.",
+  li:["Mỗi loại tRNA chỉ nhận một loại axit amin",
+      "Đầu đọc gọi là anticodon, ghép cặp với codon theo đúng quy tắc A–U, G–C",
+      "Nếu thiếu axit amin nào đó trong bữa ăn thì chuỗi dừng lại ở đúng chỗ cần nó"]},
+ poly:{ic:"⛓️",t:"Chuỗi polypeptide",k:"Protein chưa gấp",
+  b:"Các axit amin nối nhau thành một chuỗi thẳng theo đúng thứ tự codon. Lúc này chuỗi chưa làm việc được.",
+  li:["Thứ tự axit amin là cấu trúc bậc một của protein",
+      "Chuỗi vừa ra khỏi ribosome đã bắt đầu tự gấp lại",
+      "Gấp sai thì protein bị bỏ đi; tích tụ protein gấp sai là một dấu hiệu lão hoá"]},
  protein:{ic:"🧱",t:"Protein",k:"Sản phẩm cuối",
   b:"Chuỗi axit amin do ribosome lắp theo mRNA, sau đó gấp lại thành hình dạng làm việc được: enzym, thụ thể, kênh vận chuyển, khung tế bào.",
   li:["Thay đổi lượng protein chính là thay đổi chức năng tế bào",
       "Đây là điểm cuối của toàn bộ chuỗi: dấu biểu sinh → mRNA → protein → chức năng"]}
 };
-const GN_PORD=["chrom","dna","histone","wrap","tail","mark","enhancer","promoter","tss","exon","intron","polya","methyl","tf","pol","mrna","mir","damage","protein"];
+const GN_PORD=["chrom","dna","histone","wrap","tail","mark","enhancer","promoter","tss","exon","intron","polya","methyl","tf","pol","mrna","codon","ribo","trna","poly","mir","damage","protein"];
 function gnNorm(p){if(!p)return"";if(/^exon/.test(p))return"exon";if(/^intron/.test(p))return"intron";if(p==="polya")return"polya";return GN_PART[p]?p:""}
 
 const GN_L={
@@ -6664,12 +6697,27 @@ const GN_FUNC=[["🔥","Chuyển hoá","Dùng đường và chất béo, tạo n
  ["🛡️","Miễn dịch","Nhận diện mầm bệnh và tế bào lỗi."],
  ["⏳","Lão hoá sinh học","Tuổi đo bằng đồng hồ biểu sinh, có thể khác tuổi khai sinh."]];
 
+const GN_SCALE=[
+ ["🧍","Cơ thể","~1,7 m","Khoảng 37 nghìn tỷ tế bào, mọi tế bào đều mang cùng một bộ gen."],
+ ["🫀","Cơ quan & mô","cm — dm","Nhiều loại tế bào cùng làm một nhiệm vụ. Mỗi loại bật một bộ gen khác nhau."],
+ ["🔵","Tế bào","10–100 µm (micromet)","Đơn vị sống nhỏ nhất. Tế bào gan và tế bào cơ khác nhau không phải vì gen khác, mà vì gen nào được bật khác."],
+ ["⚪","Nhân tế bào","~6 µm","Chứa toàn bộ 46 nhiễm sắc thể."],
+ ["✖️","Nhiễm sắc thể","~700–1400 nm khi co xoắn","46 cái: 23 nhận từ bố, 23 từ mẹ."],
+ ["🧶","Sợi chromatin","đường kính ~30 nm (nanomet)","Chuỗi nucleosome cuộn lại. Mở hay đóng ở đây quyết định gen bật hay tắt."],
+ ["⚫","Nucleosome","~11 nm","147 cặp base quấn quanh lõi 8 protein histone."],
+ ["🧬","DNA xoắn kép","ngang 2 nm, mỗi vòng xoắn 3,4 nm","Trải thẳng toàn bộ bộ gen của một tế bào dài khoảng 2 mét."],
+ ["🔡","Cặp base","0,34 nm","A ghép T, G ghép C. 3 tỷ cặp base là toàn bộ chữ viết của một người."]
+];
 function gnEntry(){return '<button type="button" class="gn-entry" data-act="gn-open"><span class="gn-e-ic">🧬</span><span class="gn-e-tx"><b>Mô hình 3D: gen &amp; biểu sinh</b><i>Xoay, chạm từng thành phần · thử 7 yếu tố bên ngoài tác động lên gen</i></span><span class="gn-e-go">⤢</span></button>'}
 function gnChip(k){const L=GN_L[k];return '<button type="button" class="gn-chip '+L.c+'" data-act="gn-l" data-v="'+k+'">'+L.ic+' '+k+'</button>'}
 function gnTile(ic,lb,act,v,on){return '<button type="button" class="gn-tile'+(on?" on":"")+'" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(!!on)+'"><i>'+ic+'</i><span>'+esc(lb)+'</span></button>'}
 
 function gnBody(){
   const G=ui.gn,T=G.tab;
+  if(T==="s"){
+    return '<div class="gn-sc">'+GN_SCALE.map((r,i)=>'<div class="gn-sr"><i>'+r[0]+'</i><div class="gn-st"><b>'+esc(r[1])+'</b><span>'+esc(r[3])+'</span></div><em>'+esc(r[2])+'</em></div>'+(i<GN_SCALE.length-1?'<div class="gn-sa">↓</div>':'')).join("")+'</div>'
+     +'<div class="gn-sum"><b>Một gen nằm ở đâu</b><ol><li>Gen là một đoạn trên sợi DNA, trung bình 10–100 nghìn cặp base</li><li>Người có khoảng 20 000 gen mã hoá protein</li><li>Toàn bộ exon chỉ chiếm 1–2% DNA, phần còn lại phần lớn là vùng điều hoà</li></ol></div>';
+  }
   if(T==="f"){
     const row='<div class="gn-row">'+GN_F.map(f=>gnTile(f.ic,f.t,"gn-f",f.id,G.f===f.id)).join("")+'</div>';
     const f=GN_F.find(x=>x.id===G.f);
@@ -6728,24 +6776,53 @@ async function gnMount(){
 }
 function gnOpen(){
   document.querySelectorAll(".gn-full").forEach(x=>x.remove());
-  ui.gn={tab:"f",f:"",l:"",p:"",mode:"g",lv:"chrom"};
+  ui.gn={tab:"s",f:"",l:"",p:"",mode:"g",lv:"chrom"};ui.gnRun=0;
   const d=document.createElement("div");d.className="gn-full";
   d.innerHTML='<div class="gn-stage"><div class="gn-host" id="gn-host"><div class="gn-ld muted">Đang dựng mô hình 3D…</div></div>'
    +'<button type="button" class="gn-x" data-act="gn-close" aria-label="Đóng">✕</button>'
-   +'<div class="gn-lvs"><button type="button" data-act="gn-lv" data-v="chrom" aria-pressed="true">🧶 Nhiễm sắc chất</button>'
-   +'<button type="button" data-act="gn-lv" data-v="gene" aria-pressed="false">🧬 Một gen</button>'
+   +'<div class="gn-lvs"><button type="button" data-act="gn-lv" data-v="chrom" aria-pressed="true">🧶 Chromatin</button>'
+   +'<button type="button" data-act="gn-lv" data-v="gene" aria-pressed="false">🧬 Gen</button>'
+   +'<button type="button" data-act="gn-lv" data-v="tran" aria-pressed="false">🏭 Protein</button></div>'
+   +'<div class="gn-run"><button type="button" data-act="gn-play" id="gn-play">▶ Chạy cả quá trình</button>'
    +'<button type="button" data-act="gn-rs" aria-label="Về mức bình thường">⟲</button></div>'
-   +'<div class="gn-meter"><span>Mức biểu hiện gen</span><b id="gn-mv">—</b><div class="gn-mbar"><i id="gn-mb"></i></div></div>'
-   +'<div class="gn-tip muted">Kéo xoay · 2 ngón phóng to · chạm để xem giải thích</div></div>'
-   +'<div class="gn-panel"><div class="gn-tabs">'
-   +[["f","🌱","Yếu tố ngoài"],["l","🔧","Lớp điều hoà"],["p","🧩","Thành phần"],["o","➡️","Hệ quả"]]
+   +'</div>'
+   +'<div class="gn-panel"><div class="gn-bar"><div class="gn-cap" id="gn-cap">Kéo xoay · 2 ngón phóng to · chạm một thành phần để xem giải thích</div>'
+   +'<div class="gn-meter"><span>Biểu hiện gen</span><b id="gn-mv">—</b><div class="gn-mbar"><i id="gn-mb"></i></div></div></div><div class="gn-tabs">'
+   +[["s","🪜","Tầng cấu trúc"],["f","🌱","Yếu tố ngoài"],["l","🔧","Lớp điều hoà"],["p","🧩","Thành phần"],["o","➡️","Hệ quả"]]
      .map(t=>'<button type="button" data-act="gn-tab" data-v="'+t[0]+'" aria-pressed="'+(t[0]==="f")+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>').join("")
    +'</div><div class="gn-body" id="gn-body"></div></div>';
   document.body.appendChild(d);
   document.body.style.overflow="hidden";
   gnSync();gnMount();
 }
-function gnClose(){try{ui._gn&&ui._gn.dispose()}catch(e){}ui._gn=null;
+const GN_SEQ=[
+ ["chrom",{open:.28,acetyl:.18,methyl:.72,tf:.3,damage:.1,mir:.1,tx:1},"1/8 · Gen đang im lặng: chromatin đóng chặt, promoter bị methyl hoá",3200],
+ ["chrom",{open:1,acetyl:.95,methyl:.14,tf:.5},"2/8 · Tín hiệu từ bên ngoài: đuôi histone được gắn acetyl, chromatin mở ra",3600],
+ ["gene",{tf:1,tx:0},"3/8 · Yếu tố phiên mã bám enhancer và promoter, kéo RNA polymerase tới",3600],
+ ["gene",{tx:1},"4/8 · Phiên mã: RNA polymerase chạy dọc gen, mRNA mọc dần phía sau",6000],
+ ["gene","spl","5/8 · Chế biến mRNA: cắt bỏ intron, nối các exon lại với nhau, gắn mũ đầu và đuôi polyA",4500],
+ ["tran",null,"6/8 · mRNA ra khỏi nhân, ribosome kẹp vào đầu mRNA",3000],
+ ["tran",null,"7/8 · Dịch mã: mỗi codon 3 base, tRNA chở đúng axit amin tới nối vào chuỗi",9000],
+ ["tran",null,"8/8 · Chuỗi polypeptide gấp lại thành protein hoàn chỉnh rồi đi làm việc",7000],
+ [null,null,"Xong · Lượng protein này quyết định chức năng tế bào — xem tab ➡️ Hệ quả",0]
+];
+function gnStop(){if(ui._gnT){clearTimeout(ui._gnT);ui._gnT=0}ui.gnRun=0;
+  const b=document.getElementById("gn-play");if(b)b.textContent="▶ Chạy cả quá trình";
+  const c=document.getElementById("gn-cap");if(c)c.textContent="Kéo xoay · 2 ngón phóng to · chạm một thành phần để xem giải thích"}
+function gnStep(i){
+  const c=document.getElementById("gn-cap");if(!c){gnStop();return}
+  const st=GN_SEQ[i];if(!st){gnStop();return}
+  if(st[0]&&ui._gn){ui.gn.lv=st[0];ui._gn.setLevel(st[0])}
+  if(st[1]==="spl"){if(ui._gn)ui._gn.splice(1)}else{if(ui._gn)ui._gn.splice(0);if(st[1])gnApply(st[1])}
+  c.textContent=st[2];
+  const d=document.querySelector(".gn-full");
+  if(d)d.querySelectorAll("[data-act='gn-lv']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===ui.gn.lv)));
+  if(st[3])ui._gnT=setTimeout(()=>gnStep(i+1),st[3]);else{ui.gnRun=0;const b=document.getElementById("gn-play");if(b)b.textContent="▶ Chạy lại"}
+}
+function gnPlay(){if(ui.gnRun){gnStop();return}
+  ui.gnRun=1;const b=document.getElementById("gn-play");if(b)b.textContent="⏹ Dừng";
+  ui.gn.f="";ui.gn.l="";gnSync();gnStep(0)}
+function gnClose(){gnStop();try{ui._gn&&ui._gn.dispose()}catch(e){}ui._gn=null;
   document.querySelectorAll(".gn-full").forEach(x=>x.remove());document.body.style.overflow=""}
 
 const EM_F=[["emb","🧬","Phôi học & IVF",["his","ind","oo","sp","fert","cult","sel","cryo","et","qc","child"]],["sleep","😴","Giấc ngủ",["sl_dur","sl_ins"]],["move","🏃","Vận động",["mv_gl","mv_aer","mv_vig","mv_str","mv_mood"]],["food","🥗","Dinh dưỡng",["nu_if","nu_pat","nu_wt"]],["mind","🧠","Tâm lý & hạnh phúc",["ps_att","ps_inc"]],["fin","💰","Tài chính & đầu tư",["fi_beh","fi_sav"]],["learn","📖","Học & ghi nhớ",["le_tech","le_ai"]],["work","🏥","Làm việc & an toàn",["wk_team","wk_safe","wk_ai"]],["age","⏳","Lão hoá & tuổi thọ",["ag_rep","ag_clk","ag_life"]]];
@@ -10810,7 +10887,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v559";
+const APP_BUILD="nhipsong-v560";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -12942,8 +13019,9 @@ document.addEventListener("click",e=>{
    case "agb-go":{const x=emAll().find(y=>y.a[0]===el.dataset.v);if(x){ui.emS=x.g;ui.emA=el.dataset.v}render();break}
    case "gn-open":gnOpen();break;
    case "gn-close":gnClose();break;
-   case "gn-rs":{if(ui._gn)ui._gn.reset();if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
-   case "gn-lv":{ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);gnSync();break}
+   case "gn-play":gnPlay();break;
+   case "gn-rs":{gnStop();if(ui._gn)ui._gn.reset();if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
+   case "gn-lv":{gnStop();if(ui._gn)ui._gn.splice(0);ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);gnSync();break}
    case "gn-tab":{ui.gn.tab=el.dataset.v;gnSync();break}
    case "gn-f":{const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";const f=GN_F.find(x=>x.id===ui.gn.f);if(f){gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);if(ui._gn)ui._gn.setLevel(ui.gn.lv="gene")}else if(ui._gn)ui._gn.reset();gnSync();break}
    case "gn-fm":{ui.gn.mode=el.dataset.v;const f=GN_F.find(x=>x.id===ui.gn.f);if(f)gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);gnSync();break}

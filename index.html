@@ -1563,7 +1563,7 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12.5px;padding:16px}
 .gn-x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font-size:16px;cursor:pointer;z-index:3}
 .gn-lvs{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:58px;display:flex;gap:5px;z-index:3;overflow:hidden}
-.gn-lvs button{height:38px;padding:0 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.gn-lvs button{width:38px;height:38px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:17px;line-height:1;cursor:pointer}
 .gn-lvs button[aria-pressed="true"]{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
 .gn-bar{flex:none;display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid var(--line)}
 .gn-meter{flex:none;width:104px;display:grid;grid-template-columns:auto auto;gap:2px 6px;align-items:center}
@@ -1575,6 +1575,10 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-run{position:absolute;top:calc(54px + env(safe-area-inset-top,0px));left:12px;display:flex;gap:6px;z-index:3}
 .gn-run button{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .gn-run button:last-child{width:32px;padding:0;font-size:15px}
+.gn-pk{position:absolute;top:calc(54px + env(safe-area-inset-top,0px));left:12px;right:12px;justify-content:space-between;display:flex;align-items:center;gap:4px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:2px 4px}
+.gn-pk[hidden]{display:none}
+.gn-pk button{width:26px;height:26px;border:none;background:transparent;color:inherit;font-size:15px;line-height:1;cursor:pointer;border-radius:6px}
+.gn-pk b{font-size:11px;font-weight:600;white-space:nowrap;flex:1 1 auto;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .gn-cap{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.4;color:var(--ink-3,#7A8A84)}
 .gn-sc{display:flex;flex-direction:column}
 .gn-sr{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
@@ -6708,6 +6712,19 @@ const GN_SCALE=[
  ["🧬","DNA xoắn kép","ngang 2 nm, mỗi vòng xoắn 3,4 nm","Trải thẳng toàn bộ bộ gen của một tế bào dài khoảng 2 mét."],
  ["🔡","Cặp base","0,34 nm","A ghép T, G ghép C. 3 tỷ cặp base là toàn bộ chữ viết của một người."]
 ];
+const GN_LV=[["pack","📦","Cuộn gói: DNA → nhiễm sắc thể"],["chrom","🧶","Nhiễm sắc chất: DNA quấn quanh histone"],
+ ["gene","🧬","Cấu trúc một gen và các lớp điều hoà"],["tran","🏭","Dịch mã: mRNA → protein"]];
+const GN_LVT={pack:"5 bậc cuộn gói, từ sợi DNA tới nhiễm sắc thể nhìn được dưới kính hiển vi",
+ chrom:"DNA quấn quanh lõi histone thành chuỗi nucleosome — mở hay đóng quyết định gen bật hay tắt",
+ gene:"Một gen trải thẳng: vùng điều hoà và vùng mã hoá, cùng bộ máy phiên mã",
+ tran:"mRNA ra khỏi nhân, ribosome dịch mã thành chuỗi axit amin rồi gấp thành protein"};
+const GN_PK=[
+ ["DNA xoắn kép","rộng 2 nm","Hai mạch xoắn vào nhau; mỗi bậc thang là một cặp base. Trải thẳng cả bộ gen dài khoảng 2 mét."],
+ ["Nucleosome","~11 nm","147 cặp base quấn 1,7 vòng quanh lõi 8 protein histone. Đây là bước rút gọn đầu tiên, khoảng 6 lần."],
+ ["Sợi chromatin 30 nm","đường kính ~30 nm","Chuỗi nucleosome cuộn tiếp thành sợi dày hơn. Sợi này thưa hay đặc chính là chỗ quyết định gen bật hay tắt."],
+ ["Vòng gập","~300 nm","Sợi 30 nm gập thành từng vòng gắn vào một khung protein chạy dọc giữa."],
+ ["Nhiễm sắc thể","~700–1400 nm khi co xoắn","Các vòng xoắn chặt lại thành hình thấy được dưới kính hiển vi. Người có 46 cái, mỗi cái gồm 2 nhiễm sắc tử chị em dính nhau ở tâm động."]
+];
 function gnEntry(){return '<button type="button" class="gn-entry" data-act="gn-open"><span class="gn-e-ic">🧬</span><span class="gn-e-tx"><b>Mô hình 3D: gen &amp; biểu sinh</b><i>Xoay, chạm từng thành phần · thử 7 yếu tố bên ngoài tác động lên gen</i></span><span class="gn-e-go">⤢</span></button>'}
 function gnChip(k){const L=GN_L[k];return '<button type="button" class="gn-chip '+L.c+'" data-act="gn-l" data-v="'+k+'">'+L.ic+' '+k+'</button>'}
 function gnTile(ic,lb,act,v,on){return '<button type="button" class="gn-tile'+(on?" on":"")+'" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(!!on)+'"><i>'+ic+'</i><span>'+esc(lb)+'</span></button>'}
@@ -6757,6 +6774,8 @@ function gnSync(){
   const b=d.querySelector("#gn-body");if(b)b.innerHTML=gnBody();
   d.querySelectorAll("[data-act='gn-tab']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===ui.gn.tab)));
   d.querySelectorAll("[data-act='gn-lv']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===(ui.gn.lv||"chrom"))));
+  const pk=d.querySelector("#gn-pk");if(pk)pk.hidden=ui.gn.lv!=="pack";
+  const rn=d.querySelector(".gn-run");if(rn)rn.style.display=ui.gn.lv==="pack"?"none":"flex";
 }
 function gnApply(s){const a=ui._gn;if(a&&s)a.setState(s)}
 async function gnMount(){
@@ -6766,6 +6785,10 @@ async function gnMount(){
     if(!document.getElementById("gn-host"))return;
     host.innerHTML="";
     ui._gn=await M.mount(host,{
+      onPack:i=>{const t=document.getElementById("gn-pkt"),c=document.getElementById("gn-cap");
+        const r=GN_PK[i];if(!r)return;ui.gn.pk=i;
+        if(t)t.textContent=(i+1)+"/"+GN_PK.length+" · "+r[0]+" · "+r[1];
+        if(c&&ui.gn.lv==="pack"&&!ui.gnRun)c.textContent=r[2];},
       onPick:p=>{const k=gnNorm(p);if(!k)return;ui.gn.p=k;ui.gn.tab="p";if(ui._gn)ui._gn.focus(p);gnSync()},
       onTick:r=>{const v=document.getElementById("gn-mv"),bar=document.getElementById("gn-mb");
         if(v)v.textContent=Math.round(r*100)+"%";
@@ -6780,11 +6803,10 @@ function gnOpen(){
   const d=document.createElement("div");d.className="gn-full";
   d.innerHTML='<div class="gn-stage"><div class="gn-host" id="gn-host"><div class="gn-ld muted">Đang dựng mô hình 3D…</div></div>'
    +'<button type="button" class="gn-x" data-act="gn-close" aria-label="Đóng">✕</button>'
-   +'<div class="gn-lvs"><button type="button" data-act="gn-lv" data-v="chrom" aria-pressed="true">🧶 Chromatin</button>'
-   +'<button type="button" data-act="gn-lv" data-v="gene" aria-pressed="false">🧬 Gen</button>'
-   +'<button type="button" data-act="gn-lv" data-v="tran" aria-pressed="false">🏭 Protein</button></div>'
+   +'<div class="gn-lvs">'+GN_LV.map(v=>'<button type="button" data-act="gn-lv" data-v="'+v[0]+'" aria-pressed="'+(v[0]==="chrom")+'" aria-label="'+v[2]+'" title="'+v[2]+'">'+v[1]+'</button>').join("")+'</div>'
    +'<div class="gn-run"><button type="button" data-act="gn-play" id="gn-play">▶ Chạy cả quá trình</button>'
    +'<button type="button" data-act="gn-rs" aria-label="Về mức bình thường">⟲</button></div>'
+   +'<div class="gn-pk" id="gn-pk" hidden><button type="button" data-act="gn-pk" data-v="-1" aria-label="Bậc trước">‹</button><b id="gn-pkt"></b><button type="button" data-act="gn-pk" data-v="1" aria-label="Bậc sau">›</button></div>'
    +'</div>'
    +'<div class="gn-panel"><div class="gn-bar"><div class="gn-cap" id="gn-cap">Kéo xoay · 2 ngón phóng to · chạm một thành phần để xem giải thích</div>'
    +'<div class="gn-meter"><span>Biểu hiện gen</span><b id="gn-mv">—</b><div class="gn-mbar"><i id="gn-mb"></i></div></div></div><div class="gn-tabs">'
@@ -10887,7 +10909,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v560";
+const APP_BUILD="nhipsong-v561";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -13021,11 +13043,12 @@ document.addEventListener("click",e=>{
    case "gn-close":gnClose();break;
    case "gn-play":gnPlay();break;
    case "gn-rs":{gnStop();if(ui._gn)ui._gn.reset();if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
-   case "gn-lv":{gnStop();if(ui._gn)ui._gn.splice(0);ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);gnSync();break}
+   case "gn-lv":{gnStop();if(ui._gn)ui._gn.splice(0);ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
    case "gn-tab":{ui.gn.tab=el.dataset.v;gnSync();break}
    case "gn-f":{const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";const f=GN_F.find(x=>x.id===ui.gn.f);if(f){gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);if(ui._gn)ui._gn.setLevel(ui.gn.lv="gene")}else if(ui._gn)ui._gn.reset();gnSync();break}
    case "gn-fm":{ui.gn.mode=el.dataset.v;const f=GN_F.find(x=>x.id===ui.gn.f);if(f)gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);gnSync();break}
    case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
+   case "gn-pk":{if(ui._gn)ui._gn.packStep((ui.gn.pk||0)+(+el.dataset.v),1);break}
    case "gn-p":{const v=el.dataset.v;ui.gn.p=ui.gn.p===v?"":v;if(ui._gn)ui._gn.focus(ui.gn.p);gnSync();break}
    case "em-f":ui.emF=el.dataset.v;ui.emS="";ui.emC="";ui.emA="";render();break;
    case "em-s":ui.emS=el.dataset.v;ui.emC="";ui.emA="";render();break;

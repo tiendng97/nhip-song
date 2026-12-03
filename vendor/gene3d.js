@@ -475,7 +475,7 @@ export async function mount(host,opt){
     cam.lookAt(0,camY*.25,0);
     ren.autoClear=false;ren.setScissorTest(false);ren.clear();
     ren.render(scene,cam);
-    const insOK=level==='pack'&&pkI>0&&pkMix>=1;
+    const insOK=level==='pack'&&pkI>0&&pkMix>=.55;
     if(insOK){
       const g=PK[pkI-1];g.visible=true;g.position.set(0,-220,0);g.scale.setScalar(1);
       g.traverse(o=>{if(o.userData.lbl){o.userData._v=o.visible;o.visible=false}});

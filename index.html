@@ -1587,6 +1587,10 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-cap{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.4;color:var(--ink-3,#7A8A84)}
 .gn-sv{width:100%;height:auto;display:block}
 .gn-fig{margin:0 0 9px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(127,127,127,.04)}
+.gn-im{margin:0}
+.gn-im img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.gn-im figcaption{margin-top:5px;font-size:10px;line-height:1.4;color:var(--ink-3,#7A8A84)}
+.gn-im figcaption a{color:inherit}
 .gn-sd{border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;padding:9px 10px;margin-top:-1px}
 .gn-sx{flex:none;font-size:11px;color:var(--ink-3,#7A8A84)}
 .gn-sr.on{border-radius:10px 10px 0 0;background:rgba(47,111,208,.07);border-color:rgba(47,111,208,.35)}
@@ -6515,7 +6519,34 @@ function svTrack(hl,add){
     +svT(48,110,"vùng điều hoà",GNC.pro,7)+svT(139,110,"vùng mã hoá",GNC.exon,7);
   return SVW(b+(add||""),"0 0 200 118");
 }
+const GN_IMG={
+ chrom:["Epigenetic mechanisms.jpg","NIH – Viện Y tế Quốc gia Mỹ","phạm vi công cộng","Cơ chế biểu sinh: methyl hoá DNA và biến đổi đuôi histone"],
+ mark:["Epigenetic mechanisms.jpg","NIH – Viện Y tế Quốc gia Mỹ","phạm vi công cộng","Dấu hoá học trên đuôi histone"],
+ tail:["Epigenetic mechanisms.jpg","NIH – Viện Y tế Quốc gia Mỹ","phạm vi công cộng","Đuôi histone và các yếu tố biểu sinh bám vào"],
+ core:["Nucleosome structure.png","Richard Wheeler (Zephyris)","CC BY-SA 3.0","Cấu trúc nucleosome: lõi 8 histone"],
+ wrap:["Nucleosome structure.png","Richard Wheeler (Zephyris)","CC BY-SA 3.0","DNA quấn quanh lõi histone"],
+ enh:["Gene structure eukaryote 2 annotated.svg","Thomas Shafee","CC BY 4.0","Cấu trúc một gen ở sinh vật nhân thực"],
+ pro:["Gene structure eukaryote 2 annotated.svg","Thomas Shafee","CC BY 4.0","Promoter trong cấu trúc gen"],
+ tss:["Gene structure eukaryote 2 annotated.svg","Thomas Shafee","CC BY 4.0","Điểm bắt đầu phiên mã trong cấu trúc gen"],
+ exon:["Gene structure eukaryote 2 annotated.svg","Thomas Shafee","CC BY 4.0","Exon trong cấu trúc gen"],
+ intron:["Gene structure eukaryote 2 annotated.svg","Thomas Shafee","CC BY 4.0","Intron trong cấu trúc gen"],
+ pa:["Gene structure eukaryote 2 annotated.svg","Thomas Shafee","CC BY 4.0","Vùng kết thúc và đuôi polyA"],
+ ribo:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","Ribosome dịch mã mRNA thành chuỗi axit amin"],
+ codon:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","Codon trên mRNA được ribosome đọc"],
+ trna:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","tRNA chở axit amin tới ribosome"],
+ poly:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","Chuỗi polypeptide dài dần"],
+ prot:["Protein synthesis.svg","Kelvinsong","CC BY 3.0","Từ mRNA tới protein hoàn chỉnh"]
+};
+let GN_FID=0;
 function gnFig(k){
+  const im=GN_IMG[k];if(!im)return gnSvg(k);
+  const id="gnim"+(++GN_FID),f=encodeURIComponent(im[0]);
+  return '<div class="gn-im" id="'+id+'">'
+   +'<img loading="lazy" alt="'+esc(im[3])+'" referrerpolicy="no-referrer" src="https://en.wikipedia.org/wiki/Special:FilePath/'+f+'?width=900" onerror="gnImFail(\''+id+'\',\''+k+'\')">'
+   +'<figcaption>'+esc(im[3])+' · Nguồn: '+esc(im[1])+' · '+esc(im[2])+' · <a href="https://en.wikipedia.org/wiki/File:'+f+'" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></div>';
+}
+window.gnImFail=function(id,k){const d=document.getElementById(id);if(d)d.outerHTML=gnSvg(k)};
+function gnSvg(k){
   switch(k){
    case "dna":return SVW(svHelix(10,190,52,22,3.2,3.2)+svT(100,100,"Mỗi bậc thang là một cặp base: A–T, G–C"));
    case "chrom":return SVW(
@@ -11163,7 +11194,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v564";
+const APP_BUILD="nhipsong-v565";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

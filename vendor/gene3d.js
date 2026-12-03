@@ -268,61 +268,169 @@ export async function mount(host,opt){
   let trT=0,foldT=0,holdT=0;
 
 
-  /* ---- mức 0: cuộn gói DNA → nhiễm sắc thể ---- */
-  const pack=new T.Group();pack.visible=false;root.add(pack);
-  const PK=[];
-  function pkAdd(g){g.visible=false;pack.add(g);PK.push(g);return g}
-  // 1. DNA xoắn kép
+  /* ---- mức 0: cuộn gói DNA → nhiễm sắc thể (chi tiết) ---- */
+  const pack=new T.Group();pack.visible=false;pack.position.y=-2.0;root.add(pack);
+  const PK=[],PKA=[];
+  function pkAdd(g,an){g.visible=false;pack.add(g);PK.push(g);PKA.push(an||null);return g}
+  const MP={phos:0xef8a3c,sugar:0xb9cf3f,A:0x3fae7a,T:0xe5533d,G:0x4a86e8,C:0xf0a93a,
+   hb:0x97a3b2,h3:0x4a86e8,h4:0x3fae7a,h2a:0xe8c547,h2b:0xef8a3c,h1:0xd6418c,
+   scaf:0x7d8a99,cen:0x9fb0dd,tel:0xffd166,arm:0x6f86c9};
+  function leader(g,a,b,c){const d=new T.Vector3().subVectors(b,a),L=d.length();
+    const m=new T.Mesh(new T.CylinderGeometry(.045,.045,L,5),MAT(c,{emissive:c,emissiveIntensity:.2}));
+    m.position.copy(a).addScaledVector(d,.5);
+    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(m)}
+  function lb(g,txt,col,x,y,z,sz){const s=labelSprite(txt,col,sz||.56);s.position.set(x,y,z||0);g.add(s);return s}
+
+  /* ===== 1. DNA xoắn kép ===== */
+  {const g=new T.Group(),N=23,R=2.5,LEN=18.5,TURN=2.0;
+   const pg=new T.SphereGeometry(.3,12,10),sg=new T.CylinderGeometry(.36,.36,.26,5),
+     bg=new T.CylinderGeometry(.28,.28,1,6),hg=new T.CylinderGeometry(.07,.07,1,5);
+   const sp=[[],[]];
+   for(let i=0;i<N;i++){
+     const t=i/(N-1),x=-LEN/2+t*LEN,a=t*TURN*Math.PI*2,isP=i%2===0;
+     for(let s=0;s<2;s++){
+       const aa=a+s*Math.PI;
+       const P=new T.Vector3(x,R*Math.cos(aa),R*Math.sin(aa));
+       const m=new T.Mesh(isP?pg:sg,MAT(isP?MP.phos:MP.sugar));
+       m.position.copy(P);
+       if(!isP)m.rotation.x=aa;
+       m.userData.pid=isP?'phos':'sugar';g.add(m);sp[s].push(P);
+     }
+     if(i%2===1){
+       const gc=(i%4===1),pair=gc?['G','C']:['A','T'],nb=gc?3:2;
+       const r1=R*.8,r0=.22,mid=(r1+r0)/2,len=r1-r0;
+       for(let s=0;s<2;s++){
+         const aa=a+s*Math.PI;
+         const b=new T.Mesh(bg,MAT(MP[pair[s]]));
+         b.position.set(x,mid*Math.cos(aa),mid*Math.sin(aa));
+         b.rotation.x=aa;b.scale.y=len;b.userData.pid='base';g.add(b);
+       }
+       for(let k=0;k<nb;k++){
+         const h=new T.Mesh(hg,MAT(MP.hb));
+         h.position.set(x+(k-(nb-1)/2)*.24,0,0);
+         h.rotation.x=a;h.scale.y=r0*2.1;h.userData.pid='hbond';g.add(h);
+       }
+     }
+   }
+   sp.forEach(arr=>arr.forEach((P,i)=>{if(i)leader(g,arr[i-1],P,0xaab6c6)}));
+   lb(g,"Gốc phosphate",MP.phos,-6.4,5.1);
+   lb(g,"Đường deoxyribose",MP.sugar,-6.4,-5.1);
+   lb(g,"Cặp A–T · 2 liên kết hydro",MP.A,4.6,6.3,0,.52);
+   lb(g,"Cặp G–C · 3 liên kết hydro",MP.G,4.6,-6.3,0,.52);
+   lb(g,"Khung đường–phosphate luân phiên",MP.phos,-1.5,7.4,0,.5);
+   pkAdd(g,null);}
+
+  /* ===== 2. Nucleosome ===== */
+  {const g=new T.Group(),CR=1.15,WR=2.45;
+   const HK=["h3","h4","h2a","h2b"];
+   for(let layer=0;layer<2;layer++)for(let k=0;k<4;k++){
+     const kind=HK[k],a=(k/4)*Math.PI*2+(layer?Math.PI/4:0);
+     const m=new T.Mesh(new T.SphereGeometry(.98,16,12),MAT(MP[kind]));
+     m.position.set(CR*Math.cos(a),layer?.52:-.52,CR*Math.sin(a));
+     m.scale.set(1,.9,1);m.userData.pid=kind;g.add(m);
+     const tv=new T.Vector3(Math.cos(a)*2.4,(layer?1:-1)*1.5,Math.sin(a)*2.4);
+     const tip=new T.Vector3().copy(tv).multiplyScalar(1.55);
+     leader(g,new T.Vector3(CR*Math.cos(a),layer?.52:-.52,CR*Math.sin(a)),tv,MP[kind]);
+     const tl=new T.Mesh(new T.SphereGeometry(.2,10,8),MAT(0x3fae7a,{emissive:0x3fae7a,emissiveIntensity:.3}));
+     tl.position.copy(tip);tl.userData.pid='tail';g.add(tl);
+     leader(g,tv,tip,0xc3b9e0);
+   }
+   const wp=[];for(let i=0;i<110;i++){const t=i/109,a=t*1.72*Math.PI*2-Math.PI*.36;
+     wp.push(new T.Vector3(WR*Math.cos(a),-.95+t*1.9,WR*Math.sin(a)));}
+   const wrapM=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(wp),110,.26,8,false),MAT(0x5b8def));
+   wrapM.userData.pid='wrap';g.add(wrapM);
+   const h1=new T.Mesh(new T.SphereGeometry(.72,14,12),MAT(MP.h1));
+   h1.position.set(-2.1,-1.5,1.5);h1.userData.pid='h1';g.add(h1);
+   [-1,1].forEach(d=>{const t=dnaStraight(4.6,.44,1.3,.17,MAT(0x8fc0ff),MAT(0x8fc0ff),MAT(0xbdd4f2));
+     t.position.set(d*5.3,d*1.5,d*1.2);t.rotation.z=d*.2;t.traverse(o=>{if(o.isMesh)o.userData.pid='linker'});g.add(t)});
+   [["h3",-4.4,3.0,0],["h4",4.4,3.0,1],["h2a",-4.4,-3.0,2],["h2b",4.4,-3.0,3]].forEach(d=>{
+     const a=(d[3]/4)*Math.PI*2;
+     leader(g,new T.Vector3(CR*Math.cos(a),0,CR*Math.sin(a)),new T.Vector3(d[1],d[2],0),MP[d[0]]);
+     lb(g,d[0].toUpperCase(),MP[d[0]],d[1]*1.22,d[2]*1.22,0,.5);});
+   lb(g,"H1 kẹp chỗ DNA ra vào",MP.h1,-4.6,-5.6,0,.5);
+   lb(g,"DNA 147 cặp base, quấn 1,7 vòng",0x5b8def,-.5,6.6,0,.52);
+   lb(g,"Đuôi histone",0xc3b9e0,5.4,5.3,0,.5);
+   pkAdd(g,new T.Vector3(WR,.6,.6));}
+
+  /* ===== 3. Sợi chromatin 30 nm ===== */
+  {const g=new T.Group(),NN3=20,SR=3.1,ps=[];
+   for(let i=0;i<NN3;i++){
+     const t=i/(NN3-1),a=t*3.2*Math.PI*2,x=-6.6+t*13.2,
+       y=SR*Math.cos(a),z=SR*Math.sin(a);
+     const n=new T.Group();
+     const core=new T.Mesh(new T.CylinderGeometry(.62,.62,.7,16),MAT(0x9b8ec4));
+     core.rotation.x=Math.PI/2;core.userData.pid='nucleo';n.add(core);
+     const wp=[];for(let j=0;j<30;j++){const u=j/29,b=u*1.7*Math.PI*2;
+       wp.push(new T.Vector3(.76*Math.cos(b),.76*Math.sin(b),-.38+u*.76));}
+     const wm=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(wp),34,.13,6,false),MAT(0x5b8def));
+     wm.userData.pid='wrap';n.add(wm);
+     n.position.set(x,y,z);
+     n.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(0,Math.cos(a),Math.sin(a)));
+     g.add(n);ps.push(new T.Vector3(x,y,z));
+   }
+   const lk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ps),240,.13,6,false),MAT(0x8fc0ff));
+   lk.userData.pid='linker';g.add(lk);
+   lb(g,"6 nucleosome mỗi vòng xoắn",0x9b8ec4,-1.2,5.9,0,.52);
+   lb(g,"DNA nối giữa hai hạt",0x8fc0ff,-1.2,-5.6,0,.52);
+   lb(g,"đường kính ~30 nm",0x7d8a99,8.0,2.0,0,.5);
+   pkAdd(g,new T.Vector3(ps[12].x,ps[12].y,ps[12].z));}
+
+  /* ===== 4. Vòng gập quanh khung protein ===== */
+  {const g=new T.Group(),K=7;
+   const ax=new T.Mesh(new T.CylinderGeometry(.26,.26,13.4,10),MAT(MP.scaf));
+   ax.rotation.z=Math.PI/2;ax.userData.pid='scaffold';g.add(ax);
+   for(let k=0;k<K;k++){
+     const rot=k*1.2,x0=-5.8+k*(11.6/(K-1)),pts=[];
+     for(let i=0;i<=170;i++){
+       const u=i/170,th=u*Math.PI*2;
+       const px=x0+1.35*Math.sin(th),py=1.5*(1-Math.cos(th));
+       const co=.4,ca=u*18*Math.PI*2;
+       const qx=px+co*Math.cos(ca),qy=py,qz=co*Math.sin(ca);
+       const cr=Math.cos(rot),sr=Math.sin(rot);
+       pts.push(new T.Vector3(qx,qy*cr-qz*sr,qy*sr+qz*cr));
+     }
+     const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),220,.13,5,false),MAT(0x9b8ec4));
+     m.userData.pid='loop';g.add(m);
+     const cd=new T.Mesh(new T.TorusGeometry(.5,.14,8,16),MAT(0xd6418c));
+     cd.position.set(x0,0,0);cd.rotation.y=Math.PI/2;cd.userData.pid='condensin';g.add(cd);
+   }
+   lb(g,"Khung protein (condensin)",MP.scaf,-1,-6.4,0,.52);
+   lb(g,"Mỗi vòng là sợi 30 nm cuộn tiếp",0x9b8ec4,-1,6.4,0,.52);
+   lb(g,"Vòng neo vào khung",0xd6418c,7.6,-3.4,0,.5);
+   pkAdd(g,new T.Vector3(1.5,3.4,0));}
+
+  /* ===== 5. Nhiễm sắc thể ===== */
   {const g=new T.Group();
-   g.add(dnaStraight(15,1.7,4,.28,MAT(PAL.bb),MAT(PAL.bb2),MAT(PAL.rung)));
-   const l=labelSprite('Cặp base A–T, G–C',PAL.rung,.58);l.position.set(-2.0,-3.4,0);g.add(l);
-   pkAdd(g);}
-  // 2. Nucleosome
-  {const g=new T.Group();const n=nucleosome();n.scale.setScalar(2.2);g.add(n);
-   [-1,1].forEach(d=>{const t=dnaStraight(5,.42,1.4,.16,MAT(PAL.bb2),MAT(PAL.bb2),MAT(PAL.rung));
-     t.position.set(d*5.4,d*.5,0);g.add(t)});
-   const a=labelSprite('Lõi 8 histone',PAL.his,.58);a.position.set(-.2,3.5,0);g.add(a);
-   const b=labelSprite('DNA quấn 1,7 vòng',PAL.bb,.58);b.position.set(-1.8,-3.6,0);g.add(b);
-   pkAdd(g);}
-  // 3. Sợi chromatin 30 nm
-  {const g=new T.Group(),N3=18,ps=[];
-   for(let i=0;i<N3;i++){const t=i/(N3-1),a=t*3*Math.PI*2,x=-6.2+t*12.4,
-     y=2.5*Math.cos(a),z=2.5*Math.sin(a);
-     const n=nucleosome();n.scale.setScalar(.62);n.position.set(x,y,z);
-     n.rotation.set(a,i*.8,.3*Math.sin(i));g.add(n);ps.push(new T.Vector3(x,y,z));}
-   const tb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ps),160,.16,6,false),MAT(PAL.bb2));
-   g.add(tb);
-   const l=labelSprite('Chuỗi nucleosome cuộn thành sợi',PAL.his,.58);l.position.set(-2.2,-4.2,0);g.add(l);
-   pkAdd(g);}
-  // 4. Vòng gập quanh khung protein
-  {const g=new T.Group(),K=8;
-   const ax=new T.Mesh(new T.CylinderGeometry(.3,.3,13,10),MAT(0x7d8a99));
-   ax.rotation.z=Math.PI/2;g.add(ax);
-   const lg=new T.TorusGeometry(2.5,.3,8,38);
-   for(let k=0;k<K;k++){const a=k*1.17,x0=-5.8+k*(11.6/(K-1));
-     const w=new T.Group();w.rotation.x=a;
-     const m=new T.Mesh(lg,MAT(PAL.his));m.position.set(x0,2.5,0);m.userData.pid='loop';w.add(m);
-     g.add(w);}
-   const l=labelSprite('Khung protein giữ các vòng',0x7d8a99,.58);l.position.set(-2.4,-5.8,0);g.add(l);
-   pkAdd(g);}
-  // 5. Nhiễm sắc thể co xoắn
-  {const g=new T.Group(),cm=MAT(0x6f86c9);
-   [-1,1].forEach(sx=>{
-     [[1,3.6],[-1,5.0]].forEach(d=>{
-       const arm=new T.Mesh(new T.CapsuleGeometry(.85,d[1],6,14),cm);
-       const h=d[0]*(d[1]/2+.9);
-       arm.position.set(sx*(1.0+Math.abs(h)*.26),h,0);arm.rotation.z=-sx*d[0]*.26;
-       arm.userData.pid='nst';g.add(arm);});
-     const nk=new T.Mesh(new T.SphereGeometry(.7,14,12),MAT(0x9fb0dd));
-     nk.position.set(sx*.95,0,0);g.add(nk);});
-   const l=labelSprite('Tâm động (centromere)',0x9fb0dd,.56);l.position.set(5.4,.2,0);g.add(l);
-   const l2=labelSprite('2 nhiễm sắc tử chị em',0x6f86c9,.56);l2.position.set(-4.6,3.6,0);g.add(l2);
-   pkAdd(g);}
+   function arm(sx,up,len,rad){
+     const pts=[];
+     for(let i=0;i<=190;i++){
+       const u=i/190,y=up*(1.0+u*len),
+         bend=sx*(1.0+u*1.5),co=rad*(1-u*.25),ca=u*9*Math.PI*2;
+       pts.push(new T.Vector3(bend+co*Math.cos(ca),y,co*Math.sin(ca)));
+     }
+     const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),260,.26,6,false),MAT(MP.arm));
+     m.userData.pid=up>0?'parm':'qarm';g.add(m);
+     const tip=new T.Mesh(new T.SphereGeometry(.52,14,12),MAT(MP.tel,{emissive:MP.tel,emissiveIntensity:.35}));
+     tip.position.set(sx*(1.0+1.5),up*(1.0+len),0);tip.userData.pid='telomere';g.add(tip);
+   }
+   [-1,1].forEach(sx=>{arm(sx,1,3.4,.78);arm(sx,-1,4.8,.86);
+     const cm=new T.Mesh(new T.TorusGeometry(.78,.2,8,18),MAT(MP.cen));
+     cm.position.set(sx*1.0,0,0);cm.rotation.y=Math.PI/2;cm.userData.pid='centromere';g.add(cm);});
+   const br=new T.Mesh(new T.CylinderGeometry(.3,.3,2.0,10),MAT(MP.cen));
+   br.rotation.z=Math.PI/2;br.userData.pid='centromere';g.add(br);
+   lb(g,"Nhiễm sắc tử chị em",MP.arm,-5.6,5.0,0,.52);
+   lb(g,"Tâm động",MP.cen,6.0,1.5,0,.5);
+   lb(g,"Telomere — mũ bảo vệ hai đầu",MP.tel,-4.6,-6.4,0,.5);
+   lb(g,"Cánh ngắn (p)",MP.arm,2.0,6.4,0,.5);
+   lb(g,"Cánh dài (q)",MP.arm,2.0,-6.4,0,.5);
+   pkAdd(g,new T.Vector3(1.6,3.0,0));}
+
   let pkI=0,pkPrev=-1,pkMix=1,pkAuto=1,pkHold=0;
-  const PKD=[17,15.5,18,17.5,21],INS=126;
+  const PKD=[17,16,18,17.5,20],INS=126;
   const insCam=new T.PerspectiveCamera(42,1,.1,400);
-  function packStep(i,man){pkPrev=pkI;pkI=(i+PK.length)%PK.length;pkMix=0;pkHold=0;insWas=false;if(opt.onInset)opt.onInset(-1);
-    if(man)pkAuto=0;if(opt.onPack)opt.onPack(pkI)}
+  const _av=new T.Vector3();
+  function packStep(i,man){pkPrev=pkI;pkI=(i+PK.length)%PK.length;pkMix=0;pkHold=0;insWas=false;
+    if(opt.onInset)opt.onInset(-1);if(man)pkAuto=0;if(opt.onPack)opt.onPack(pkI)}
 
   /* ---- trạng thái ---- */
   const st={open:1,methyl:0,acetyl:1,tf:1,damage:0,tx:1,mir:0},tg=Object.assign({},st);
@@ -487,8 +595,11 @@ export async function mount(host,opt){
       ren.setScissorTest(false);ren.setViewport(0,0,w,h);ren.setScissor(0,0,w,h);
       g.traverse(o=>{if(o.userData.lbl)o.visible=o.userData._v!==false});
       g.visible=false;g.position.set(0,0,0);
+      const an=PKA[pkI];
+      if(an&&opt.onAnchor){PK[pkI].localToWorld(_av.copy(an));_av.project(cam);
+        opt.onAnchor((_av.x*.5+.5)*w,(-_av.y*.5+.5)*h)}
     }
-    if(insOK!==insWas){insWas=insOK;if(opt.onInset)opt.onInset(insOK?pkI-1:-1)}
+    if(insOK!==insWas){insWas=insOK;if(opt.onInset)opt.onInset(insOK?pkI-1:-1);if(!insOK&&opt.onAnchor)opt.onAnchor(-1,-1)}
     if(opt.onTick)opt.onTick(R,st);
   }
   const acCache={};

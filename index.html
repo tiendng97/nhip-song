@@ -1575,9 +1575,10 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-run{position:absolute;top:calc(54px + env(safe-area-inset-top,0px));left:12px;display:flex;gap:6px;z-index:3}
 .gn-run button{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .gn-run button:last-child{width:32px;padding:0;font-size:15px}
+.gn-arw{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .gn-ins{position:absolute;right:14px;bottom:14px;width:126px;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px}
 .gn-ins[hidden]{display:none}
-.gn-ins b{font-size:10.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:1px 7px;white-space:nowrap;max-width:126px;overflow:hidden;text-overflow:ellipsis}
+.gn-ins b{font-size:10px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:1px 7px;max-width:150px;text-align:center;line-height:1.25}
 .gn-ins-c{position:relative;width:126px;height:126px;overflow:hidden;border-radius:16px}
 .gn-ins-c::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;box-shadow:0 0 0 2px var(--line),0 0 0 220px var(--surface)}
 .gn-pk{position:absolute;top:calc(54px + env(safe-area-inset-top,0px));left:12px;right:12px;justify-content:space-between;display:flex;align-items:center;gap:4px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:2px 4px}
@@ -6535,7 +6536,11 @@ const GN_IMG={
  codon:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","Codon trên mRNA được ribosome đọc"],
  trna:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","tRNA chở axit amin tới ribosome"],
  poly:["Ribosome mRNA translation en.svg","LadyofHats (Mariana Ruiz)","phạm vi công cộng","Chuỗi polypeptide dài dần"],
- prot:["Protein synthesis.svg","Kelvinsong","CC BY 3.0","Từ mRNA tới protein hoàn chỉnh"]
+ prot:["Protein synthesis.svg","Kelvinsong","CC BY 3.0","Từ mRNA tới protein hoàn chỉnh"],
+ dna:["DNA chemical structure.svg","Wikimedia Commons","CC0 — phạm vi công cộng","Cấu tạo hoá học của DNA: khung đường–phosphate, 4 base và liên kết hydro"],
+ nst:["Chromosome.svg","Tryphon","CC BY-SA 3.0","Các phần của nhiễm sắc thể: nhiễm sắc tử, tâm động, cánh ngắn và cánh dài"],
+ cell:["Animal cell structure en.svg","Bibi Saint-Pol","CC BY-SA 3.0","Cấu tạo tế bào động vật"],
+ nucleus:["Eukaryote DNA.svg","Radio89","CC BY-SA 3.0","Từ tế bào vào nhân, tới nhiễm sắc thể rồi tới DNA"]
 };
 let GN_FID=0;
 function gnFig(k){
@@ -6650,6 +6655,90 @@ function gnSvg(k){
 }
 
 const GN_PART={
+
+ phos:{ic:"🟠",t:"Gốc phosphate",k:"Khung sợi DNA",fg:"dna",
+  b:"Nhóm phosphate nối đường của nucleotide này với đường của nucleotide kế tiếp, tạo thành khung chạy dọc suốt chiều dài sợi DNA.",
+  d:[["Công thức","PO₄³⁻"],["Điện tích","âm — nên DNA bị histone mang điện dương hút chặt"],
+     ["Vị trí nối","cacbon số 5′ của đường này với cacbon số 3′ của đường kia"],["Tên khung","khung đường–phosphate"]],
+  li:["Chính điện tích âm này là lý do dấu acetyl trên histone làm DNA nhả ra: acetyl trung hoà điện dương của histone",
+      "Khung đường–phosphate luôn nằm ngoài, các base quay vào trong",
+      "Hai mạch chạy ngược chiều: một mạch 5′→3′, mạch kia 3′→5′"]},
+ sugar:{ic:"🟢",t:"Đường deoxyribose",k:"Khung sợi DNA",fg:"dna",
+  b:"Đường 5 cacbon, là chỗ bám cho cả nhóm phosphate lẫn base nitơ. Mỗi đơn vị đường + phosphate + base gọi là một nucleotide.",
+  d:[["Số cacbon","5, đánh số 1′ đến 5′"],["Khác với RNA","RNA dùng đường ribose, có thêm một nhóm OH ở vị trí 2′"],
+     ["Base gắn ở","cacbon 1′"],["Phosphate gắn ở","cacbon 5′"]],
+  li:["Thiếu nhóm OH ở vị trí 2′ làm DNA bền hơn RNA rất nhiều — vì vậy DNA mới làm kho lưu trữ lâu dài được",
+      "Chiều 5′→3′ của đường quyết định hướng đọc của gen"]},
+ base:{ic:"🔤",t:"Base nitơ",k:"Chữ cái của gen",fg:"dna",
+  b:"Bốn loại base A, T, G, C gắn vào đường và quay vào giữa sợi xoắn. Thứ tự của chúng chính là thông tin di truyền.",
+  d:[["Nhóm purine","A (adenine) và G (guanine) — vòng đôi, to hơn"],
+     ["Nhóm pyrimidine","T (thymine) và C (cytosine) — vòng đơn, nhỏ hơn"],
+     ["Quy tắc ghép","A luôn ghép T, G luôn ghép C"],["Vì sao luôn vừa","một purine to luôn ghép một pyrimidine nhỏ nên bề rộng sợi không đổi"],
+     ["Ở RNA","T được thay bằng U (uracil)"]],
+  li:["Cytosine là base bị gắn nhóm methyl trong methyl hoá DNA — đó là lý do lớp A chỉ xảy ra ở C",
+      "Base bị oxy hoá là một trong các kiểu tổn thương DNA hay gặp nhất"]},
+ hbond:{ic:"〽️",t:"Liên kết hydro",k:"Mối nối giữa hai mạch",fg:"dna",
+  b:"Lực hút yếu giữ hai base của một cặp lại với nhau. Yếu nhưng có hàng tỷ mối nên cả sợi vẫn rất bền.",
+  d:[["Cặp A–T","2 liên kết hydro"],["Cặp G–C","3 liên kết hydro"],
+     ["Hệ quả","vùng giàu G–C khó tách mạch hơn"],["Khi nào tách","lúc sao chép và lúc phiên mã, enzym tách tạm hai mạch"]],
+  li:["Vì chỉ là lực hút yếu nên hai mạch tách ra được mà không phá vỡ khung đường–phosphate",
+      "Đảo CpG giàu G và C nên vùng promoter ở đó bám chặt hơn"]},
+ hcore:{ic:"🎱",t:"Tám tiểu phần histone",k:"Lõi nucleosome",fg:"core",
+  b:"Lõi gồm đúng 8 phân tử: hai bản mỗi loại H2A, H2B, H3 và H4. Chúng ghép thành một đĩa, DNA quấn quanh bên ngoài.",
+  d:[["H3 và H4","ghép trước thành một bộ bốn ở giữa; đuôi của chúng mang nhiều dấu biểu sinh nhất"],
+     ["H2A và H2B","ghép thành hai bộ đôi kẹp hai mặt"],
+     ["Thứ tự lắp","bộ bốn H3–H4 vào trước, rồi hai bộ đôi H2A–H2B"],
+     ["H3 còn có bản đặc biệt","CENP-A, chỉ có ở tâm động, đánh dấu chỗ thoi vô sắc bám"]],
+  li:["Histone là nhóm protein bảo thủ nhất trong sinh giới: H4 của người và của đậu gần như giống hệt nhau",
+      "Mỗi lần tế bào phân chia, lượng histone phải được làm mới gấp đôi cùng lúc với DNA",
+      "Khi tế bào già, lượng histone giảm dần — một trong các lý do heterochromatin bị xói mòn"]},
+ h1:{ic:"📌",t:"Histone H1",k:"Histone liên kết",fg:"core",
+  b:"H1 không nằm trong lõi 8 mà bám ở chỗ DNA đi vào và đi ra khỏi nucleosome, kẹp giữ hai đầu lại.",
+  d:[["Vị trí","ngoài lõi, tại điểm DNA ra vào"],["Giữ thêm","khoảng 20 cặp base"],
+     ["Vai trò","giúp chuỗi nucleosome cuộn tiếp thành sợi 30 nm"],["Khi thiếu H1","sợi chromatin rối thành đám không đều"]],
+  li:["Có H1 thì chromatin đóng chặt hơn, gen khó bật hơn",
+      "H1 cũng bị gắn nhóm phosphate để nới lỏng tạm thời khi cần đọc gen"]},
+ linker:{ic:"➰",t:"DNA nối (linker DNA)",k:"Giữa hai nucleosome",fg:"core",
+  b:"Đoạn DNA trần nằm giữa hai hạt nucleosome, không quấn quanh histone nào.",
+  d:[["Độ dài","20–60 cặp base, tuỳ loại tế bào"],["Chu kỳ lặp","khoảng 200 cặp base một hạt"],
+     ["Protein bám","histone H1"],["Vì sao quan trọng","đây là chỗ enzym và yếu tố phiên mã tiếp cận DNA dễ nhất"]],
+  li:["Linker dài thì chromatin thưa, gen dễ bật; linker ngắn thì sợi đặc, gen khó bật",
+      "Enzym cắt DNase cắt chủ yếu ở đây — nhờ vậy người ta đo được vùng nào đang mở"]},
+ loopdom:{ic:"🧷",t:"Vòng gập (loop domain)",k:"Bậc ~300 nm",fg:"loop",
+  b:"Sợi 30 nm không nằm thẳng mà gập thành từng vòng, mỗi vòng neo hai chân vào một khung protein chạy dọc.",
+  d:[["Kích thước một vòng","khoảng 50–200 nghìn cặp base"],["Bậc tương ứng","~300 nm"],
+     ["Protein tạo vòng","cohesin và condensin"],["Điểm neo","trình tự có protein CTCF bám"]],
+  li:["Enhancer và promoter chỉ gặp được nhau khi cùng nằm trong một vòng — ngoài vòng thì coi như bị ngăn cách",
+      "Đây là lý do một enhancer cách gen hàng trăm nghìn cặp base vẫn điều khiển được gen đó",
+      "Vòng bị hỏng ranh giới có thể làm enhancer bật nhầm gen bên cạnh, một cơ chế gây ung thư"]},
+ scaffold:{ic:"🏗️",t:"Khung protein (scaffold)",k:"Lõi nhiễm sắc thể",fg:"loop",
+  b:"Trục protein chạy dọc giữa nhiễm sắc thể, là chỗ các vòng gập neo vào. Đây chính là phần lõi giữ hình dạng cho nhiễm sắc thể.",
+  d:[["Thành phần chính","condensin và topoisomerase II"],["Vai trò","giữ các vòng đúng chỗ và gỡ rối DNA"],
+     ["Thấy rõ nhất","khi tế bào đang phân chia"],["Nếu lấy hết histone đi","vẫn còn khung này với các vòng DNA toả ra"]],
+  li:["Thí nghiệm kinh điển: rửa sạch histone khỏi nhiễm sắc thể thì nhìn thấy một trục protein với hàng nghìn vòng DNA toả ra quanh nó",
+      "Condensin là thứ siết nhiễm sắc thể lại trước khi phân chia"]},
+ arms:{ic:"➿",t:"Nhiễm sắc tử & cánh p, q",k:"Phần của nhiễm sắc thể",fg:"nst",
+  b:"Sau khi DNA tự nhân đôi, mỗi nhiễm sắc thể gồm hai bản giống hệt nhau gọi là nhiễm sắc tử chị em, dính nhau ở tâm động. Tâm động chia mỗi nhiễm sắc tử thành cánh ngắn và cánh dài.",
+  d:[["Cánh ngắn","ký hiệu p (từ petit — nhỏ trong tiếng Pháp)"],["Cánh dài","ký hiệu q"],
+     ["Cách đọc vị trí gen","ví dụ 17q21 nghĩa là nhiễm sắc thể 17, cánh dài, vùng 21"],
+     ["Khi nào tách đôi","ở kỳ sau của phân bào, thoi vô sắc kéo hai nhiễm sắc tử về hai cực"]],
+  li:["Mỗi nhiễm sắc tử là một sợi DNA liên tục duy nhất, đã cuộn qua đủ 4 bậc",
+      "Hai nhiễm sắc tử chị em giống hệt nhau; còn hai nhiễm sắc thể cùng cặp thì một của bố một của mẹ, không giống hệt"]},
+ centromere:{ic:"⚓",t:"Tâm động (centromere)",k:"Phần của nhiễm sắc thể",fg:"nst",
+  b:"Chỗ thắt lại nơi hai nhiễm sắc tử dính nhau, và là nơi thoi vô sắc bám vào để kéo nhiễm sắc thể về hai cực khi tế bào phân chia.",
+  d:[["Đánh dấu bằng","histone CENP-A thay cho H3 bình thường"],["Cấu trúc bám","phức hợp kinetochore"],
+     ["Loại DNA","trình tự lặp lại, hầu như không chứa gen"],["Trạng thái chromatin","heterochromatin bền"]],
+  li:["Vị trí tâm động quyết định hình dạng nhiễm sắc thể: ở giữa thì chữ X cân, lệch hẳn về một đầu thì trông như chữ V",
+      "Tâm động không do trình tự DNA quy định mà do dấu biểu sinh CENP-A quy định — một ví dụ rất rõ của biểu sinh",
+      "Nếu thoi vô sắc bám sai, tế bào con có thể thừa hoặc thiếu cả một nhiễm sắc thể"]},
+ telomere:{ic:"🧢",t:"Telomere",k:"Hai đầu nhiễm sắc thể",fg:"nst",
+  b:"Mũ bảo vệ ở hai đầu mỗi nhiễm sắc tử, gồm một trình tự ngắn lặp đi lặp lại rất nhiều lần.",
+  d:[["Trình tự ở người","TTAGGG lặp lại"],["Độ dài lúc sinh","khoảng 8–15 nghìn cặp base"],
+     ["Mỗi lần phân chia","ngắn đi khoảng 50–100 cặp base"],["Enzym kéo dài","telomerase — hầu như tắt ở tế bào thường"],
+     ["Khi quá ngắn","tế bào ngừng phân chia, chuyển sang trạng thái già (senescence)"]],
+  li:["Telomere ngăn hai đầu nhiễm sắc thể bị nhầm là chỗ DNA đứt và bị nối bậy vào nhau",
+      "Telomere ngắn là một trong các dấu hiệu lão hoá, nhưng không phải nguyên nhân duy nhất",
+      "Phần lớn tế bào ung thư bật lại telomerase nên chia được vô hạn"]},
  chrom:{ic:"🧶",t:"Chromatin (nhiễm sắc chất)",k:"Tổ hợp DNA + protein",fg:"chrom",
   b:"Chromatin là dạng mà DNA thật sự tồn tại trong nhân: không phải sợi trần, mà là DNA quấn quanh các lõi protein histone thành một chuỗi hạt, rồi chuỗi hạt đó lại cuộn tiếp.",
   d:[["Thành phần","DNA + histone + protein không histone"],["Hai dạng","euchromatin (mở) và heterochromatin (đóng)"],
@@ -6824,8 +6913,9 @@ const GN_PART={
       "Theo giả thuyết mất thông tin (information theory of aging), chính sự trôi dạt này là lão hoá, chứ không phải đột biến trình tự",
       "Thí nghiệm gây đứt DNA lặp lại ở chuột làm chuột già nhanh mà không tạo thêm đột biến — bằng chứng cho giả thuyết này"]}
 };
-const GN_PORD=["chrom","dna","histone","wrap","tail","mark","enhancer","promoter","tss","exon","intron","polya","methyl","tf","pol","mrna","codon","ribo","trna","poly","mir","damage","protein"];
-function gnNorm(p){if(!p)return"";if(/^exon/.test(p))return"exon";if(/^intron/.test(p))return"intron";if(p==="polya")return"polya";if(p==="codon")return"codon";if(p==="loop"||p==="nst")return"chrom";return GN_PART[p]?p:""}
+const GN_PORD=["chrom","dna","phos","sugar","base","hbond","histone","hcore","h1","wrap","linker","tail","mark","loopdom","scaffold","arms","centromere","telomere","enhancer","promoter","tss","exon","intron","polya","methyl","tf","pol","mrna","codon","ribo","trna","poly","mir","damage","protein"];
+const GN_MAP={h3:"hcore",h4:"hcore",h2a:"hcore",h2b:"hcore",nucleo:"wrap",loop:"loopdom",condensin:"scaffold",parm:"arms",qarm:"arms",nst:"arms"};
+function gnNorm(p){if(!p)return"";if(GN_MAP[p])return GN_MAP[p];if(/^exon/.test(p))return"exon";if(/^intron/.test(p))return"intron";if(p==="polya")return"polya";if(p==="codon")return"codon";if(p==="loop"||p==="nst")return"chrom";return GN_PART[p]?p:""}
 
 const GN_L={
  A:{ic:"🔴",t:"Methyl hoá DNA",c:"a",
@@ -7049,13 +7139,33 @@ function gnBody(){
    +'<div class="gn-fh">Chức năng bị ảnh hưởng</div><div class="gn-fg">'+GN_FUNC.map(f=>'<div class="gn-fc"><i>'+f[0]+'</i><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>').join("")+'</div>'
    +'<div class="gn-sum"><b>Tóm lại</b><ol><li>Yếu tố bên ngoài đi vào</li><li>Tác động lên promoter, enhancer, histone, chromatin, RNA điều hoà, sửa chữa DNA</li><li>Gen bật hay tắt thay đổi</li><li>Chức năng tế bào và tốc độ lão hoá thay đổi</li></ol></div>';
 }
+function gnArrow(px,py){
+  const d=document.querySelector(".gn-full");if(!d)return;
+  const st=d.querySelector(".gn-stage"),sv=d.querySelector("#gn-arw");if(!sv||!st)return;
+  if(px<0||ui.gn.lv!=="pack"){sv.innerHTML="";return}
+  const W=st.clientWidth,H=st.clientHeight,R=63,cx=W-14-R,cy=H-14-R,a=17;
+  sv.setAttribute("viewBox","0 0 "+W+" "+H);
+  const dx=cx-px,dy=cy-py,L=Math.hypot(dx,dy);
+  if(!(L>R+a+12)){sv.innerHTML="";return}
+  const ux=dx/L,uy=dy/L,ang=Math.acos(Math.max(-1,Math.min(1,R/L)));
+  const rot=(vx,vy,t)=>[vx*Math.cos(t)-vy*Math.sin(t),vx*Math.sin(t)+vy*Math.cos(t)];
+  const s1=rot(ux,uy,Math.PI/2),s2=rot(ux,uy,-Math.PI/2);
+  const p1=[px+s1[0]*a,py+s1[1]*a],p2=[px+s2[0]*a,py+s2[1]*a];
+  const d1=rot(-ux,-uy,-ang),d2=rot(-ux,-uy,ang);
+  const q1=[cx+d1[0]*R,cy+d1[1]*R],q2=[cx+d2[0]*R,cy+d2[1]*R];
+  sv.innerHTML='<path d="M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+q1[0].toFixed(1)+' '+q1[1].toFixed(1)
+   +'M'+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'L'+q2[0].toFixed(1)+' '+q2[1].toFixed(1)
+   +'" fill="none" stroke="#2f6fd0" stroke-width="1.4" stroke-dasharray="5 4" opacity=".75"/>'
+   +'<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+a+'" fill="none" stroke="#2f6fd0" stroke-width="1.8" opacity=".9"/>'
+   +'<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="2.4" fill="#2f6fd0"/>';
+}
 function gnSync(){
   const d=document.querySelector(".gn-full");if(!d)return;
   const b=d.querySelector("#gn-body");if(b)b.innerHTML=gnBody();
   d.querySelectorAll("[data-act='gn-tab']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===ui.gn.tab)));
   d.querySelectorAll("[data-act='gn-lv']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===(ui.gn.lv||"chrom"))));
   const pk=d.querySelector("#gn-pk");if(pk)pk.hidden=ui.gn.lv!=="pack";
-  if(ui.gn.lv!=="pack"){const iw=d.querySelector("#gn-ins");if(iw)iw.hidden=true}
+  if(ui.gn.lv!=="pack"){const iw=d.querySelector("#gn-ins");if(iw)iw.hidden=true;const aw=d.querySelector("#gn-arw");if(aw)aw.innerHTML=""}
   const rn=d.querySelector(".gn-run");if(rn)rn.style.display=ui.gn.lv==="pack"?"none":"flex";
 }
 function gnApply(s){const a=ui._gn;if(a&&s)a.setState(s)}
@@ -7066,6 +7176,7 @@ async function gnMount(){
     if(!document.getElementById("gn-host"))return;
     host.innerHTML="";
     ui._gn=await M.mount(host,{
+      onAnchor:(x,y)=>{gnArrow(x,y)},
       onInset:i=>{const w=document.getElementById("gn-ins"),t=document.getElementById("gn-inst");
         if(!w)return;if(i<0||!GN_PK[i]){w.hidden=true;return}
         w.hidden=false;if(t)t.textContent="🔍 "+GN_PK[i][0];},
@@ -7090,6 +7201,7 @@ function gnOpen(){
    +'<div class="gn-lvs">'+GN_LV.map(v=>'<button type="button" data-act="gn-lv" data-v="'+v[0]+'" aria-pressed="'+(v[0]==="chrom")+'" aria-label="'+v[2]+'" title="'+v[2]+'">'+v[1]+'</button>').join("")+'</div>'
    +'<div class="gn-run"><button type="button" data-act="gn-play" id="gn-play">▶ Chạy cả quá trình</button>'
    +'<button type="button" data-act="gn-rs" aria-label="Về mức bình thường">⟲</button></div>'
+   +'<svg class="gn-arw" id="gn-arw"></svg>'
    +'<div class="gn-ins" id="gn-ins" hidden><b id="gn-inst"></b><div class="gn-ins-c"></div></div>'
    +'<div class="gn-pk" id="gn-pk" hidden><button type="button" data-act="gn-pk" data-v="-1" aria-label="Bậc trước">‹</button><b id="gn-pkt"></b><button type="button" data-act="gn-pk" data-v="1" aria-label="Bậc sau">›</button></div>'
    +'</div>'
@@ -11194,7 +11306,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v565";
+const APP_BUILD="nhipsong-v566";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

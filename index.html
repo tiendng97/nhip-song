@@ -1587,6 +1587,26 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-pk b{font-size:11px;font-weight:600;white-space:nowrap;flex:1 1 auto;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .gn-cap{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.4;color:var(--ink-3,#7A8A84)}
 .gn-sv{width:100%;height:auto;display:block}
+.gn-flw{padding:6px 4px}
+.gn-fl{width:100%;height:auto;display:block;color:var(--ink-3,#7A8A84)}
+.gn-fl text{font-family:system-ui,-apple-system,sans-serif;fill:var(--ink-3,#7A8A84)}
+.gn-fl .t1{font-size:8.4px}
+.gn-fl .t2{font-size:9.4px;font-weight:600}
+.gn-fl .box{fill:none;stroke:var(--line);stroke-width:1}
+.gn-fl .bg{fill:rgba(127,127,127,.07)}
+.gn-fl .ln{stroke:var(--line);stroke-width:1.4}
+.gn-fl .nuc2{fill:rgba(168,110,214,.12);stroke:#a86ed6;stroke-width:1.2}
+.gn-fl .dna2{fill:none;stroke:#5b8def;stroke-width:1.8}
+.gn-fl .nuc{fill:#b0a3d8}
+.gn-fl .nuc.tight{fill:#6f619e}
+.gn-fl .lnk{fill:none;stroke:#8fc0ff;stroke-width:1.6}
+@keyframes gnmv{0%{opacity:0;transform:translateX(0)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
+.gn-fl .pt{animation:gnmv 2.1s linear infinite}
+@keyframes gnpl{0%,100%{opacity:.32}50%{opacity:1}}
+.gn-fl .pulse{animation:gnpl 1.3s ease-in-out infinite}
+@keyframes gnout{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(-15px)}}
+.gn-fl .out{animation:gnout 1.9s linear infinite}
+@media(prefers-reduced-motion:reduce){.gn-fl .pt,.gn-fl .pulse,.gn-fl .out{animation:none}}
 .gn-fig{margin:0 0 9px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(127,127,127,.04)}
 .gn-im{margin:0}
 .gn-im img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
@@ -6520,6 +6540,117 @@ function svTrack(hl,add){
     +svT(48,110,"vùng điều hoà",GNC.pro,7)+svT(139,110,"vùng mã hoá",GNC.exon,7);
   return SVW(b+(add||""),"0 0 200 118");
 }
+/* ===== Hoạt hình đường đi của yếu tố bên ngoài ===== */
+const GN_FLOW={
+ eat:{g:{ic:"🥗",src:["Rau xanh, đạm,","đủ vi chất"],sig:"Nhóm methyl CH₃ đủ dùng",sc:"#ef5da8",tg:"promoter",
+        res:1,rt:["Gen bật tắt đúng","chương trình"],ba:[.5,.9],bt:"Chromatin bình thường",at:"Mở đúng chỗ cần"},
+      b:{ic:"🍔",src:["Đường, mỡ,","thiếu vi chất"],sig:"Thiếu CH₃, thừa acetyl-CoA",sc:"#ef8a3c",tg:"histone",
+        res:0,rt:["Dấu gắn lộn chỗ,","gen chuyển hoá đóng"],ba:[.5,.2],bt:"Chromatin bình thường",at:"Siết lại, gen im"}},
+ str:{g:{ic:"🧘",src:["Nghỉ ngơi,","hồi phục"],sig:"Cortisol về mức nền",sc:"#3fae7a",tg:"enhancer",
+        res:1,rt:["Chương trình gen","trở lại bình thường"],ba:[.45,.85],bt:"Đang căng thẳng",at:"Về bình thường"},
+      b:{ic:"😣",src:["Căng thẳng","kéo dài"],sig:"Cortisol cao đi thẳng vào nhân",sc:"#e5533d",tg:"enhancer",
+        res:0,rt:["Đổi hẳn nhóm gen","đang bật"],ba:[.6,.3],bt:"Bình thường",at:"Gen viêm mở, gen sửa chữa đóng"}},
+ slp:{g:{ic:"🌙",src:["Ngủ đủ,","đúng giờ"],sig:"CLOCK–BMAL1 đúng pha",sc:"#6fc3dd",tg:"enhancer",
+        res:1,rt:["Gen sửa chữa mở","đúng khung giờ đêm"],ba:[.5,.9],bt:"Trước khi ngủ",at:"Đêm: mở gen dọn dẹp"},
+      b:{ic:"📱",src:["Thiếu ngủ,","lệch giờ"],sig:"Gen đồng hồ lệch pha",sc:"#8e7cc3",tg:"enhancer",
+        res:0,rt:["Gen bật sai giờ,","giảm sửa chữa DNA"],ba:[.6,.35],bt:"Nhịp đúng",at:"Nhịp lệch, gen sai giờ"}},
+ mov:{g:{ic:"🏃",src:["Tập sức bền","và sức mạnh"],sig:"AMPK, PGC-1α, NAD⁺ tăng",sc:"#3fae7a",tg:"histone",
+        res:1,rt:["Mở gen tạo ty thể","và đốt mỡ"],ba:[.5,.95],bt:"Trước buổi tập",at:"Vài giờ sau: mở ra"},
+      b:{ic:"🛋️",src:["Ngồi lâu,","ít vận động"],sig:"Mất tín hiệu AMPK",sc:"#97a3b2",tg:"histone",
+        res:0,rt:["Gen tạo ty thể","đóng dần"],ba:[.6,.3],bt:"Bình thường",at:"Siết lại, cơ yếu dần"}},
+ env:{g:{ic:"🌿",src:["Không khói thuốc,","rất ít rượu"],sig:"Ít gốc tự do",sc:"#3fae7a",tg:"dna",
+        res:1,rt:["Enzym ở lại giữ","dấu biểu sinh"],ba:[.5,.85],bt:"Bình thường",at:"Dấu được giữ nguyên"},
+      b:{ic:"🚬",src:["Khói thuốc, rượu,","bụi mịn"],sig:"Gốc tự do, benzopyren, acetaldehyd",sc:"#e5533d",tg:"dna",
+        res:0,rt:["DNA đứt, sửa xong","dấu bị đặt lệch"],ba:[.6,.25],bt:"DNA nguyên vẹn",at:"Đứt, sửa, trôi dạt"}},
+ inf:{g:{ic:"💚",src:["Viêm thấp,","nội tiết cân bằng"],sig:"NF-κB chỉ bật khi cần rồi tắt",sc:"#3fae7a",tg:"enhancer",
+        res:1,rt:["Gen viêm không","chiếm chỗ"],ba:[.5,.85],bt:"Có đợt viêm",at:"Tắt lại bình thường"},
+      b:{ic:"🔥",src:["Viêm âm ỉ","kéo dài"],sig:"NF-κB bật liên tục + microRNA đổi",sc:"#e5533d",tg:"mrna",
+        res:0,rt:["Gen viêm mở thường trực,","gen sửa chữa bị ép xuống"],ba:[.6,.3],bt:"Bình thường",at:"Viêm nền tuổi già"}},
+ age:{g:{ic:"🧓",src:["Giữ 6 yếu tố","trên cho tốt"],sig:"Trôi dạt biểu sinh chậm lại",sc:"#3fae7a",tg:"promoter",
+        res:1,rt:["Tuổi sinh học thấp","hơn tuổi khai sinh"],ba:[.45,.65],bt:"Tuổi 40 trung bình",at:"Tuổi sinh học trẻ hơn"},
+      b:{ic:"⏳",src:["Tích luỹ","theo năm tháng"],sig:"Methyl mất chỗ cần, thêm chỗ không cần",sc:"#ef5da8",tg:"promoter",
+        res:0,rt:["Bản đồ bật tắt","mờ dần"],ba:[.6,.2],bt:"Tuổi 20",at:"Tuổi 70: heterochromatin xói mòn"}}
+};
+function gnMini(x,y,w,h,open){
+  const n=7,span=(w-30)*(.34+open*.66),x0=x+w/2-span/2,amp=(1-open)*9.5+1.2,yc=y+h/2;
+  let o='',pts='';
+  for(let i=0;i<n;i++){
+    const cx=x0+i*(span/(n-1)),cy=yc+(i%2?amp:-amp);
+    pts+=(i?'L':'M')+cx.toFixed(1)+' '+cy.toFixed(1);
+    o+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="6.6" ry="5.4" class="nuc'+(open<.4?' tight':'')+'"/>';
+  }
+  return '<path d="'+pts+'" class="lnk"/>'+o;
+}
+function gnOpenT(v){return v>.62?"chromatin mở":v<.38?"chromatin đóng chặt":"chromatin bình thường"}
+function gnTgt(tg){
+  switch(tg){
+   case "promoter":return '<line x1="-15" y1="4" x2="15" y2="4" class="dna2"/>'
+     +'<rect x="-11" y="-1" width="11" height="9" rx="2" fill="#a86ed6"/>'
+     +'<rect x="3" y="0" width="9" height="7" rx="2" fill="#4a86e8"/>'
+     +'<g class="pulse"><circle cx="-9" cy="-5" r="2.4" fill="#ef5da8"/><circle cx="-5" cy="-6" r="2.4" fill="#ef5da8"/><circle cx="-1" cy="-5" r="2.4" fill="#ef5da8"/></g>';
+   case "histone":return '<ellipse cx="0" cy="3" rx="8" ry="6.5" fill="#9b8ec4"/>'
+     +'<path d="M-9 -1 Q0 -6 9 -1" class="dna2"/><path d="M-9 6 Q0 1 9 6" class="dna2"/>'
+     +'<g class="pulse"><circle cx="-10" cy="-6" r="2.4" fill="#3fae7a"/><circle cx="10" cy="-6" r="2.4" fill="#3fae7a"/>'
+     +'<circle cx="-11" cy="10" r="2.4" fill="#3fae7a"/><circle cx="11" cy="10" r="2.4" fill="#3fae7a"/></g>';
+   case "enhancer":return '<line x1="-15" y1="6" x2="15" y2="6" class="dna2"/>'
+     +'<rect x="-14" y="2" width="9" height="8" rx="2" fill="#f0a93a"/>'
+     +'<rect x="2" y="2" width="9" height="8" rx="2" fill="#a86ed6"/>'
+     +'<g class="pulse"><ellipse cx="-10" cy="-3" rx="5" ry="4" fill="#6fc3dd"/><ellipse cx="6" cy="-3" rx="5" ry="4" fill="#8e7cc3"/></g>'
+     +'<path d="M-10 1 Q-2 -9 6 1" fill="none" stroke="#6fc3dd" stroke-width="1" stroke-dasharray="2 2"/>';
+   case "dna":return '<path d="M-15 0 q5 -7 10 0 q5 7 10 0" class="dna2"/><path d="M-15 8 q5 7 10 0 q5 -7 10 0" class="dna2"/>'
+     +'<g class="pulse"><path d="M-1 -6 l5 7 l-4 2 l5 7" fill="none" stroke="#e5533d" stroke-width="2.2" stroke-linecap="round"/></g>';
+   case "mrna":return '<path d="M-15 2 q8 -6 15 0 q7 6 15 0" fill="none" stroke="#ff5fa2" stroke-width="2.4"/>'
+     +'<g class="pulse"><rect x="-4" y="6" width="14" height="6" rx="3" fill="#ef5da8"/>'
+     +'<path d="M-1 1 l5 -5 M4 1 l-5 -5" stroke="#e5533d" stroke-width="1.8"/></g>';
+  }
+  return '';
+}
+const GN_TGTT={promoter:"Promoter bị gắn CH₃",histone:"Đuôi histone đổi dấu",enhancer:"Yếu tố phiên mã bám enhancer",dna:"DNA bị đứt",mrna:"microRNA chặn mRNA"};
+function gnFlow(id,mode){
+  const F=(GN_FLOW[id]||{})[mode];if(!F)return"";
+  const on=F.res===1,rc=on?"#2f9e6f":"#d1402a";
+  let o='<svg class="gn-fl" viewBox="0 0 320 236" xmlns="http://www.w3.org/2000/svg">';
+  // trạm 1
+  o+='<rect x="6" y="14" width="66" height="58" rx="11" class="box bg"/>'
+   +'<text x="39" y="50" font-size="26" text-anchor="middle">'+F.ic+'</text>'
+   +F.src.map((t,i)=>'<text x="39" y="'+(84+i*9)+'" class="t1" text-anchor="middle">'+esc(t)+'</text>').join("");
+  // đường đi 1 → 2
+  o+='<line x1="76" y1="43" x2="116" y2="43" class="ln"/>';
+  for(let i=0;i<3;i++)o+='<circle cx="78" cy="43" r="3.2" fill="'+F.sc+'" class="pt" style="animation-delay:'+(i*.66)+'s"/>';
+  o+='<text x="96" y="30" class="t1" text-anchor="middle">vào máu</text>';
+  // trạm 2: tế bào + nhân
+  o+='<ellipse cx="164" cy="43" rx="46" ry="33" class="box bg"/>'
+   +'<circle cx="164" cy="43" r="22" class="nuc2"/>'
+   +'<g transform="translate(164,41)">'+gnTgt(F.tg)+'</g>'
+   +'<text x="164" y="84" class="t1" text-anchor="middle">vào tế bào → vào nhân</text>'
+   +'<text x="164" y="93" class="t2" text-anchor="middle" fill="'+F.sc+'">'+esc(GN_TGTT[F.tg]||"")+'</text>';
+  // đường đi 2 → 3
+  o+='<line x1="214" y1="43" x2="246" y2="43" class="ln"/>'
+   +'<path d="M246 43 l-6 -3.4 v6.8 z" fill="currentColor" opacity=".45"/>';
+  // trạm 3: kết quả
+  o+='<rect x="250" y="14" width="64" height="58" rx="11" class="box bg"/>'
+   +'<circle cx="282" cy="38" r="13" fill="'+rc+'" opacity=".16"/>'
+   +'<text x="282" y="43" font-size="12" font-weight="700" text-anchor="middle" fill="'+rc+'">'+(on?"BẬT":"TẮT")+'</text>';
+  if(on)for(let i=0;i<3;i++)o+='<circle cx="'+(272+i*10)+'" cy="62" r="3" fill="#7e57c2" class="out" style="animation-delay:'+(i*.6)+'s"/>';
+  else o+='<line x1="272" y1="58" x2="292" y2="58" stroke="'+rc+'" stroke-width="2.4" stroke-linecap="round"/>';
+  o+=F.rt.map((t,i)=>'<text x="282" y="'+(84+i*9)+'" class="t1" text-anchor="middle">'+esc(t)+'</text>').join("");
+  // tín hiệu
+  o+='<text x="160" y="110" class="t2" text-anchor="middle" fill="'+F.sc+'">'+esc(F.sig)+'</text>';
+  // trước / sau
+  o+='<text x="74" y="128" class="t2" text-anchor="middle">TRƯỚC</text>'
+   +'<text x="246" y="128" class="t2" text-anchor="middle">SAU</text>'
+   +'<rect x="6" y="134" width="136" height="64" rx="11" class="box"/>'
+   +gnMini(6,134,136,64,F.ba[0])
+   +'<rect x="178" y="134" width="136" height="64" rx="11" class="box" style="stroke:'+rc+';fill:'+rc+';fill-opacity:.07"/>'
+   +gnMini(178,134,136,64,F.ba[1])
+   +'<path d="M150 166 h18 M168 166 l-6 -4 v8 z" fill="currentColor" stroke="currentColor" stroke-width="2" opacity=".45"/>'
+   +'<text x="74" y="212" class="t1" text-anchor="middle">'+esc(F.bt)+'</text>'
+   +'<text x="246" y="212" class="t1" text-anchor="middle">'+esc(F.at)+'</text>'
+   +'<text x="74" y="226" class="t1" text-anchor="middle" opacity=".8">'+gnOpenT(F.ba[0])+'</text>'
+   +'<text x="246" y="226" class="t2" text-anchor="middle" fill="'+rc+'">'+(F.ba[1]>.55?"mở ra — gen đọc được":"đóng lại — gen im")+'</text>';
+  return o+'</svg>';
+}
+
 const GN_IMG={
  chrom:["Epigenetic mechanisms.jpg","NIH – Viện Y tế Quốc gia Mỹ","phạm vi công cộng","Cơ chế biểu sinh: methyl hoá DNA và biến đổi đuôi histone"],
  mark:["Epigenetic mechanisms.jpg","NIH – Viện Y tế Quốc gia Mỹ","phạm vi công cộng","Dấu hoá học trên đuôi histone"],
@@ -7112,6 +7243,7 @@ function gnBody(){
      +'<tr><th>Lớp tác động</th><td class="gn-chips">'+f.ly.map(gnChip).join("")+'</td></tr></tbody></table>'
      +'<div class="gn-md"><button type="button" data-act="gn-fm" data-v="g" aria-pressed="'+(G.mode!=="b")+'">✅ Thuận lợi</button>'
      +'<button type="button" data-act="gn-fm" data-v="b" aria-pressed="'+(G.mode==="b")+'">⚠️ Bất lợi</button></div>'
+     +'<figure class="gn-fig gn-flw">'+gnFlow(f.id,G.mode==="b"?"b":"g")+'</figure>'
      +'<div class="gn-mb '+(G.mode==="b"?"bad":"good")+'"><b>'+esc(m.t)+'</b><ul>'+m.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></div>';
   }
   if(T==="l"){
@@ -11306,7 +11438,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v566";
+const APP_BUILD="nhipsong-v567";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

@@ -111,7 +111,7 @@ export async function mount(host,opt){
   k.shadow.bias=-0.0015;k.shadow.radius=3;scene.add(k);
   const k2=new T.DirectionalLight(0xdce6ff,.42);k2.position.set(-9,-2,-7);scene.add(k2);
   const k3=new T.DirectionalLight(0xffffff,.5);k3.position.set(-5,6,-9);scene.add(k3);
-  const gnd=new T.Mesh(new T.PlaneGeometry(160,110),new T.ShadowMaterial({opacity:.2}));
+  const gnd=new T.Mesh(new T.PlaneGeometry(160,110),new T.ShadowMaterial({opacity:.17}));
   gnd.rotation.x=-Math.PI/2;gnd.position.y=-7.2;gnd.receiveShadow=true;gnd.visible=false;scene.add(gnd);
 
   const cam=new T.PerspectiveCamera(42,W0()/H0(),.1,300);
@@ -776,9 +776,15 @@ export async function mount(host,opt){
    {t:'Phiên mã dừng tại chỗ hỏng',c:'#e5533d',p:V(-3.6,2.6,1),w:'off'}];
   foc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
   let focCur='',annT=0;const annOn=!!opt.onAnnot;const _pv=new T.Vector3();
-  function annList(w,h){const F=FOC[focCur];if(!F||!F.ann)return [];const out=[];
-    F.ann.forEach(a=>{if(a.w==='on'&&fg<=.5)return;if(a.w==='off'&&fg>.5)return;
-      _pv.copy(a.p);F.g.localToWorld(_pv);_pv.project(cam);
+  function annList(w,h){
+    let g,L;
+    if(level==='jour'){g=jour;L=JOU.ann}
+    else{const F=FOC[focCur];if(!F||!F.ann)return [];g=F.g;L=F.ann}
+    const out=[];
+    L.forEach(a=>{
+      if(a.s!==undefined&&a.s!==jouI)return;
+      if(a.w==='on'&&fg<=.5)return;if(a.w==='off'&&fg>.5)return;
+      _pv.copy(a.p);g.localToWorld(_pv);_pv.project(cam);
       if(_pv.z>1)return;out.push({t:a.t,c:a.c,x:(_pv.x*.5+.5)*w,y:(-_pv.y*.5+.5)*h})});
     return out}
   function focApply(tgt,v,now){
@@ -915,10 +921,130 @@ export async function mount(host,opt){
     const vf=cam.fov*Math.PI/360,dv=hh/Math.tan(vf),hf=Math.atan(Math.tan(vf)*cam.aspect);
     return Math.max(dv,hw/Math.tan(hf))*1.06;
   }
+  /* ===== Cảnh hành trình: bữa ăn → máu → tế bào → nhân (gộp các bước ngoài nhân) ===== */
+  const jour=new T.Group();root.add(jour);jour.visible=false;
+  const JOU={st:[],ann:[],part:[]};
+  function jm(mesh,op){mesh.castShadow=true;mesh.receiveShadow=true;
+    mesh.material.transparent=true;mesh.material.opacity=(op===undefined?1:op);
+    mesh.material.depthWrite=(mesh.material.opacity>=.99);
+    mesh.userData.op=mesh.material.opacity;return mesh}
+  function station(x,label){const g=new T.Group();g.position.x=x;jour.add(g);
+    const ring=new T.Mesh(new T.RingGeometry(2.0,2.18,56),
+      new T.MeshBasicMaterial({color:0x2f8fd0,transparent:true,opacity:0,side:T.DoubleSide}));
+    ring.rotation.x=-Math.PI/2;ring.position.y=-3.05;g.add(ring);
+    const o={g,ring,ms:[],t:label};JOU.st.push(o);return o}
+
+  /* 0 · Bữa ăn */
+  {const S=station(-10.4,'Bữa ăn');
+   const pl=jm(new T.Mesh(new T.CylinderGeometry(2.5,2.25,.3,56),MAT(0xf7f9fc,{roughness:.22})));
+   pl.position.y=-2.6;S.g.add(pl);S.ms.push(pl);
+   const rim=jm(new T.Mesh(new T.TorusGeometry(2.46,.13,14,56),MAT(0xe3e9f2,{roughness:.3})));
+   rim.rotation.x=-Math.PI/2;rim.position.y=-2.5;S.g.add(rim);S.ms.push(rim);
+   const rice=jm(new T.Mesh(new T.SphereGeometry(1.0,36,26),MAT(0xfbfbfd,{roughness:.5})));
+   rice.scale.set(1,.62,1);rice.position.set(-.85,-2.15,.25);S.g.add(rice);S.ms.push(rice);
+   const meat=jm(new T.Mesh(new T.SphereGeometry(.72,30,22),MAT(0xa9602f,{roughness:.45})));
+   meat.scale.set(1.25,.72,.95);meat.position.set(.95,-2.2,-.25);S.g.add(meat);S.ms.push(meat);
+   [[.75,-2.1,.75,.42,0x3f9b5c],[1.35,-2.12,.5,.33,0x59b36c],[.35,-2.1,1.0,.3,0x8cc63f]].forEach(v=>{
+     const m=jm(new T.Mesh(new T.SphereGeometry(v[3],22,16),MAT(v[4],{roughness:.5})));
+     m.scale.set(1,.7,1);m.position.set(v[0],v[1],v[2]);S.g.add(m);S.ms.push(m)});
+   const oil=jm(new T.Mesh(new T.SphereGeometry(.34,22,16),MAT(0xf3c64a,{roughness:.2,metalness:.15})));
+   oil.position.set(-1.6,-2.1,-.65);S.g.add(oil);S.ms.push(oil);}
+
+  /* 1 · Mạch máu */
+  {const S=station(-3.6,'Mạch máu');
+   const tub=jm(new T.Mesh(new T.CylinderGeometry(1.35,1.35,6.6,40,1,true),
+     new T.MeshStandardMaterial({color:0xe2574f,roughness:.3,transparent:true,side:T.DoubleSide})),.2);
+   tub.rotation.z=Math.PI/2;S.g.add(tub);S.ms.push(tub);
+   const wall=jm(new T.Mesh(new T.CylinderGeometry(1.5,1.5,6.6,40,1,true),
+     new T.MeshStandardMaterial({color:0xc9423c,roughness:.5,transparent:true,side:T.BackSide})),.28);
+   wall.rotation.z=Math.PI/2;S.g.add(wall);S.ms.push(wall);
+   JOU.rbc=[];
+   for(let i=0;i<7;i++){
+     const c=jm(new T.Mesh(new T.SphereGeometry(.52,26,18),MAT(0xcf3f36,{roughness:.35})));
+     c.scale.set(1,.42,1);c.rotation.x=.5;
+     c.position.set(-3+i*1.0,(i%2?.42:-.38),(i%3-1)*.42);
+     S.g.add(c);S.ms.push(c);JOU.rbc.push(c)}}
+
+  /* 2 · Tế bào  +  3 · Nhân */
+  {const S=station(6.2,'Tế bào');
+   const mem=jm(new T.Mesh(new T.SphereGeometry(4.0,56,38),
+     new T.MeshStandardMaterial({color:0x6fb0e8,roughness:.12,metalness:.04,transparent:true})),.17);
+   S.g.add(mem);S.ms.push(mem);
+   const rim=jm(new T.Mesh(new T.SphereGeometry(4.06,56,38),
+     new T.MeshStandardMaterial({color:0x3f86c9,roughness:.4,transparent:true,side:T.BackSide})),.3);
+   rim.castShadow=false;rim.receiveShadow=false;S.g.add(rim);S.ms.push(rim);
+   JOU.mito=[];
+   [[-2.1,1.5,.6,.5],[-1.3,-1.9,-.5,-.8],[1.9,1.9,-.6,.3]].forEach(v=>{
+     const m=jm(new T.Mesh(new T.CapsuleGeometry(.36,.95,10,20),MAT(0xe8903a,{roughness:.38})));
+     m.position.set(v[0],v[1],v[2]);m.rotation.z=v[3];S.g.add(m);S.ms.push(m);JOU.mito.push(m)});
+   const N=station(6.9,'Nhân tế bào');
+   const env=jm(new T.Mesh(new T.SphereGeometry(1.62,44,30),
+     new T.MeshStandardMaterial({color:0xb9a7e4,roughness:.25,transparent:true})),.34);
+   N.g.add(env);N.ms.push(env);
+   const nuc=jm(new T.Mesh(new T.SphereGeometry(1.42,44,30),
+     new T.MeshStandardMaterial({color:0x9b82d4,roughness:.2,metalness:.05,transparent:true})),.3);
+   nuc.renderOrder=3;env.renderOrder=4;nuc.castShadow=false;
+   N.g.add(nuc);N.ms.push(nuc);
+   for(let i=0;i<5;i++){
+     const th=new T.Mesh(new T.TorusKnotGeometry(.62,.085,64,8,2,3),MAT(0x5f4a9b,{roughness:.4}));
+     th.position.set((i%2?.3:-.3),(i-2)*.1,0);th.rotation.set(i*.9,i*.6,i*.4);
+     th.scale.setScalar(.9-i*.08);jm(th);th.renderOrder=1;N.g.add(th);N.ms.push(th)}
+   N.g.position.x=6.9;}
+
+  /* dòng dưỡng chất chạy xuyên suốt */
+  const JPATH=new T.CatmullRomCurve3([
+    new T.Vector3(-10.4,-1.5,.3),new T.Vector3(-8.2,.2,.2),new T.Vector3(-6.4,.0,0),
+    new T.Vector3(-3.6,.0,0),new T.Vector3(-.6,.1,0),new T.Vector3(2.3,.3,0),
+    new T.Vector3(4.6,.4,0),new T.Vector3(6.3,.2,0),new T.Vector3(6.9,0,0)]);
+  const JCUT=[.30,.56,.86,1.0];
+  for(let i=0;i<16;i++){
+    const b=new T.Mesh(new T.SphereGeometry(.2,18,14),
+      new T.MeshStandardMaterial({color:0xf0a93a,emissive:0xc2761a,emissiveIntensity:.5,roughness:.25}));
+    b.userData.t=i/16;jour.add(b);JOU.part.push(b)}
+
+  JOU.ann=[
+   {t:'Đĩa ăn — nguồn nguyên liệu',c:'#c9821c',p:new T.Vector3(-10.4,-2.3,1.6),s:0},
+   {t:'Tinh bột, đạm, chất béo',c:'#a9602f',p:new T.Vector3(-9.4,-1.9,-.4),s:0},
+   {t:'Mạch máu',c:'#c9423c',p:new T.Vector3(-3.6,1.5,0),s:1},
+   {t:'Hồng cầu',c:'#cf3f36',p:new T.Vector3(-4.6,-.4,.5),s:1},
+   {t:'Dưỡng chất theo máu đi khắp cơ thể',c:'#e2574f',p:new T.Vector3(-1.4,.1,0),s:1},
+   {t:'Màng tế bào',c:'#3f86c9',p:new T.Vector3(2.3,2.0,0),s:2},
+   {t:'Bào tương',c:'#6fb0e8',p:new T.Vector3(4.2,-2.2,0),s:2},
+   {t:'Ty thể — sinh NAD⁺ và acetyl-CoA',c:'#e8903a',p:new T.Vector3(4.1,1.5,.6),s:2},
+   {t:'Nhân tế bào — chứa DNA',c:'#8e74c8',p:new T.Vector3(6.9,1.5,0),s:3},
+   {t:'Chất vào nhân, chạm tới chromatin',c:'#5f4a9b',p:new T.Vector3(6.9,-1.5,0),s:3}];
+
+  let jouI=0,jouMix=1;
+  const JX=[-10.4,-3.6,6.2,6.9],JD=[[4.6,3.2],[4.8,2.8],[5.2,4.6],[3.6,3.1]],JY=[-1.0,.1,.1,.1];
+  function jourAt(i){i=clamp(i|0,0,3);if(i!==jouI){jouI=i;jouMix=0}}
+  function jourUp(dt,now){
+    jouMix=Math.min(1,jouMix+dt*2.2);
+    const kk=Math.min(1,dt*2.6);
+    jour.position.x=lerp(jour.position.x,-JX[jouI],kk);
+    camT.d=lerp(camT.d,fit(JD[jouI][0],JD[jouI][1]),kk);
+    camT.y=lerp(camT.y,JY[jouI],kk);
+    JOU.st.forEach((S,i)=>{
+      const k=(i===jouI)?1:(i<jouI?.3:.16);
+      S.ms.forEach(m=>{m.material.opacity=lerp(m.material.opacity,m.userData.op*k,Math.min(1,dt*4))});
+      S.ring.material.opacity=lerp(S.ring.material.opacity,(i===jouI)?.16+.06*Math.sin(now/420):0,Math.min(1,dt*4));
+      S.g.scale.setScalar(lerp(S.g.scale.x,(i===jouI)?1:.94,Math.min(1,dt*4)));});
+    JOU.rbc.forEach((c,i)=>{c.position.x+=dt*1.5;if(c.position.x>3.3)c.position.x=-3.3;
+      c.position.y=(i%2?.42:-.38)+.12*Math.sin(now/600+i)});
+    JOU.mito.forEach((m,i)=>{m.position.y+=Math.sin(now/900+i*2)*dt*.3});
+    const cut=JCUT[jouI];
+    JOU.part.forEach(b=>{b.userData.t+=dt*.055;if(b.userData.t>1)b.userData.t-=1;
+      const t=b.userData.t;
+      if(t>cut){b.visible=false;return}
+      b.visible=true;JPATH.getPoint(t,b.position);
+      b.position.y+=.22*Math.sin(now/300+t*22);
+      const f=Math.min(1,(cut-t)*14);b.scale.setScalar(.75+.25*f)});
+  }
+
   function setLevel(L){
-    gnd.visible=(L==='foc');
-    level=L;chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');pack.visible=(L==='pack');foc.visible=(L==='foc');path.visible=(L==='path');
+    gnd.visible=(L==='foc'||L==='jour');gnd.position.y=(L==='jour')?-3.5:-7.2;
+    level=L;jour.visible=(L==='jour');chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');pack.visible=(L==='pack');foc.visible=(L==='foc');path.visible=(L==='path');
     if(L==='path'){root.rotation.y=0;spin=0;camT.d=fit(5.0,3.1);camT.y=0}
+    if(L==='jour'){root.rotation.y=0;spin=0;camRX=.1;camT.d=fit(JD[jouI][0],JD[jouI][1]);camT.y=JY[jouI];jour.position.x=-JX[jouI]}
     if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(10.8,6.6);camT.y=.4}
     if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
@@ -986,10 +1112,12 @@ export async function mount(host,opt){
     proteins=proteins.filter(p=>{p.t+=dt;p.m.position.y+=dt*1.5;p.m.position.x+=dt*.7;
       p.m.material.opacity=1;p.m.scale.setScalar(1+p.t*.25);
       if(p.t>2.2){gene.remove(p.m);return false}return true});
-    if(level==='foc'&&!cmpOn){fg=lerp(fg,fgT,Math.min(1,dt*1.6));focApply(focCur,fg,now);
-      if(annOn&&now-annT>160){annT=now;opt.onAnnot(annList(ren.domElement.clientWidth,ren.domElement.clientHeight))}}
-    else if(annOn&&level!=='foc'&&annT>-1){annT=-1;opt.onAnnot([])}
-    if(level==='foc'&&annT===-1)annT=0;
+    if(level==='jour')jourUp(dt,now);
+    const annLv=(level==='jour')||(level==='foc'&&!cmpOn);
+    if(annLv){if(level==='foc')  {fg=lerp(fg,fgT,Math.min(1,dt*1.6));focApply(focCur,fg,now)}
+      if(annOn&&now-annT>150){annT=now;opt.onAnnot(annList(ren.domElement.clientWidth,ren.domElement.clientHeight))}}
+    else if(annOn&&annT>-1){annT=-1;opt.onAnnot([])}
+    if(annLv&&annT===-1)annT=0;
     if(level==='path'){path.position.x=lerp(path.position.x,pathXT,Math.min(1,dt*3.0));
       if(pathN[pathCur])pathN[pathCur].position.y=.16*Math.sin(now/520)}
     if(level==='pack'){
@@ -1092,7 +1220,7 @@ export async function mount(host,opt){
     getState(){return Object.assign({},st)},
     rate,
     reset(){Object.assign(tg,{open:.8,methyl:.25,acetyl:.7,tf:.85,damage:.05,tx:1,mir:.1})},
-    focus,splice,compare,focSingle,focCap,focGoal(v){fgT=v?1:0},pathLoad,pathAt,packStep,packCount:PK.length,
+    _dbg(){return {jx:jour.position.x,ji:jouI,d:camT.d,y:camT.y,st:JOU.st.map(S=>({x:S.g.position.x,s:S.g.scale.x,n:S.ms.length,o:S.ms.map(m=>+m.material.opacity.toFixed(2)).slice(0,4),v:S.ms.map(m=>m.visible).slice(0,4)}))}},focus,splice,compare,focSingle,focCap,focGoal(v){fgT=v?1:0},jourAt,pathLoad,pathAt,packStep,packCount:PK.length,
     spin(v){spin=v?.0022:0},
     resize,
     dispose(){dead=true;cancelAnimationFrame(raf);ro&&ro.disconnect();

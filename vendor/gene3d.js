@@ -59,11 +59,11 @@ function dnaStraight(len,r,turns,rad,mA,mB,mR){
 /* ---------- nucleosome ---------- */
 function nucleosome(){
   const g=new T.Group();
-  const core=new T.Mesh(new T.SphereGeometry(1.02,22,16),MAT(PAL.his));
-  core.scale.set(1,.82,1);core.userData.pid='histone';g.add(core);
+  const core=new T.Mesh(new T.CylinderGeometry(1.02,1.02,1.05,24),MAT(PAL.his,{roughness:.36}));
+  core.userData.pid='histone';core.castShadow=true;g.add(core);
   const pts=[],turns=1.7,n=80;
   for(let i=0;i<n;i++){const t=i/(n-1),a=t*turns*Math.PI*2-Math.PI*.35;
-    pts.push(new T.Vector3(1.3*Math.cos(a),-.42+t*.84,1.3*Math.sin(a)));}
+    pts.push(new T.Vector3(1.32*Math.cos(a),-.52+t*1.04,1.32*Math.sin(a)));}
   const wrap=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),80,.15,7,false),MAT(PAL.bb));
   wrap.userData.pid='wrap';g.add(wrap);
   g.userData.tails=[];
@@ -522,6 +522,110 @@ export async function mount(host,opt){
 
   /* ---- cảnh cận cảnh dùng cho so sánh và chạy diễn biến ---- */
   const foc=new T.Group();foc.visible=false;root.add(foc);
+  /* ===== Nucleosome dựng theo thông số cấu trúc công bố (1KX5 / Luger 1997, Davey 2002) =====
+     siêu xoắn trái 1,65 vòng · bán kính 41,8 Å · bước 25,9 Å · 147 bp · xoắn 10,2 bp/vòng
+     đường kính chuỗi đôi 20 Å · lõi 8 histone hình đĩa nêm ~65 Å × 55 Å
+     Đơn vị trong cảnh: 1 = 10 Å. Màu histone theo quy ước: H3 lam, H4 lục, H2A vàng, H2B đỏ. */
+  const NUC={R:4.18,PITCH:2.59,TURNS:1.65,NBP:147,TWIST:10.2,DR:1.0,GROOVE:2.513};
+  function nucFrame(th){
+    const R=NUC.R,k=NUC.PITCH/(2*Math.PI);
+    const p=new T.Vector3(R*Math.cos(th),R*Math.sin(th),-k*th);
+    const tg=new T.Vector3(-R*Math.sin(th),R*Math.cos(th),-k).normalize();
+    const n=new T.Vector3(Math.cos(th),Math.sin(th),0);
+    n.addScaledVector(tg,-n.dot(tg)).normalize();
+    const b=new T.Vector3().crossVectors(tg,n).normalize();
+    return {p,n,b};
+  }
+  /* chuỗi đôi chạy trên siêu xoắn, từ bp a tới bp b (0..1 theo chiều dài 147 bp) */
+  function nucDuplex(a,b,mA,mB,mR){
+    const g=new T.Group();
+    const th0=-NUC.TURNS*Math.PI,th1=NUC.TURNS*Math.PI,N=Math.round((b-a)*NUC.NBP);
+    const s1=[],s2=[],mid=[];
+    for(let i=0;i<=N;i++){
+      const u=a+(b-a)*i/N,th=th0+(th1-th0)*u,F=nucFrame(th);
+      const ph=u*NUC.NBP*2*Math.PI/NUC.TWIST;
+      s1.push(F.p.clone().addScaledVector(F.n,NUC.DR*Math.cos(ph)).addScaledVector(F.b,NUC.DR*Math.sin(ph)));
+      s2.push(F.p.clone().addScaledVector(F.n,NUC.DR*Math.cos(ph+NUC.GROOVE)).addScaledVector(F.b,NUC.DR*Math.sin(ph+NUC.GROOVE)));
+      mid.push(F.p.clone());
+    }
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(s1),N*2,.3,8,false),mA));
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(s2),N*2,.3,8,false),mB));
+    const rg=new T.CylinderGeometry(.11,.11,1,6),inst=new T.InstancedMesh(rg,mR,N+1);
+    const M=new T.Matrix4(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),d=new T.Vector3(),sc=new T.Vector3();
+    for(let i=0;i<=N;i++){
+      d.subVectors(s2[i],s1[i]);const len=d.length();d.normalize();
+      Q.setFromUnitVectors(UP,d);sc.set(1,len,1);
+      M.compose(s1[i].clone().addScaledVector(d,len/2),Q,sc);inst.setMatrixAt(i,M);
+    }
+    inst.instanceMatrix.needsUpdate=true;inst.castShadow=true;g.add(inst);
+    g.userData.ends=[{p:s1[0],m:mid[0]},{p:s1[N],m:mid[N]}];
+    return g;
+  }
+  /* đoạn DNA bong ra khỏi lõi, nối tiếp đúng hướng tiếp tuyến ở đầu đã tháo */
+  function nucPeel(u,dir,mA,mB,mR){
+    const th0=-NUC.TURNS*Math.PI,th1=NUC.TURNS*Math.PI,th=th0+(th1-th0)*u,F=nucFrame(th);
+    const tg=new T.Vector3(-NUC.R*Math.sin(th),NUC.R*Math.cos(th),-NUC.PITCH/(2*Math.PI)).normalize().multiplyScalar(dir);
+    const out=new T.Vector3(Math.cos(th),Math.sin(th),0);
+    const pts=[];
+    for(let i=0;i<=28;i++){const t=i/28;
+      pts.push(F.p.clone().addScaledVector(tg,t*3.4).addScaledVector(out,t*t*2.0))}
+    const cur=new T.CatmullRomCurve3(pts),g=new T.Group();
+    const s1=[],s2=[],L=34;
+    for(let i=0;i<=L;i++){
+      const t=i/L,p=cur.getPoint(t),tt=cur.getTangent(t);
+      let n=new T.Vector3(0,0,1).cross(tt);if(n.lengthSq()<1e-4)n=new T.Vector3(1,0,0);n.normalize();
+      const b=new T.Vector3().crossVectors(tt,n).normalize();
+      const ph=t*L*2*Math.PI/NUC.TWIST*1.4;
+      s1.push(p.clone().addScaledVector(n,NUC.DR*Math.cos(ph)).addScaledVector(b,NUC.DR*Math.sin(ph)));
+      s2.push(p.clone().addScaledVector(n,NUC.DR*Math.cos(ph+NUC.GROOVE)).addScaledVector(b,NUC.DR*Math.sin(ph+NUC.GROOVE)));
+    }
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(s1),L*2,.3,8,false),mA));
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(s2),L*2,.3,8,false),mB));
+    const inst=new T.InstancedMesh(new T.CylinderGeometry(.11,.11,1,6),mR,L+1);
+    const M=new T.Matrix4(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),d=new T.Vector3(),sc=new T.Vector3();
+    for(let i=0;i<=L;i++){d.subVectors(s2[i],s1[i]);const len=d.length();d.normalize();
+      Q.setFromUnitVectors(UP,d);sc.set(1,len,1);
+      M.compose(s1[i].clone().addScaledVector(d,len/2),Q,sc);inst.setMatrixAt(i,M)}
+    inst.instanceMatrix.needsUpdate=true;g.add(inst);
+    return g;
+  }
+  const HIS={H3:0x2f5fb8,H4:0x2f9e5e,H2A:0xe3b93a,H2B:0xd1483c};
+  /* lõi 8 histone: (H3–H4)x2 ở giữa, hai dimer H2A–H2B kẹp trên dưới */
+  const HSUB=[
+   ['H3',150,1.25,.45],['H3',330,1.25,-.45],
+   ['H4',214,1.50,-.55],['H4', 34,1.50,.55],
+   ['H2A', 78,1.45,1.85],['H2A',258,1.45,-1.85],
+   ['H2B', 18,1.60,1.80],['H2B',198,1.60,-1.80]];
+  function nucCore(){
+    const g=new T.Group(),subs=[];
+    HSUB.forEach(h=>{
+      const a=h[1]*Math.PI/180;
+      const m=new T.Mesh(new T.SphereGeometry(.92,30,22),MAT(HIS[h[0]],{roughness:.34}));
+      m.scale.set(1.28,1.28,.92);
+      m.position.set(h[2]*Math.cos(a),h[2]*Math.sin(a),h[3]);
+      m.userData.pid='histone';m.userData.his=h[0];
+      m.castShadow=true;m.receiveShadow=true;g.add(m);subs.push(m);
+    });
+    g.userData.subs=subs;return g;
+  }
+  /* đuôi N tận cùng luồn ra ngoài giữa hai vòng DNA */
+  function nucTails(mat,curl){
+    const g=new T.Group(),arr=[];
+    HSUB.forEach((h,i)=>{
+      const a=h[1]*Math.PI/180,r0=h[2],z0=h[3];
+      const out=new T.Vector3(Math.cos(a),Math.sin(a),0);
+      const p=[new T.Vector3(r0*Math.cos(a),r0*Math.sin(a),z0)];
+      const far=curl?3.2:5.6,lift=curl?-.4:1.1;
+      for(let k=1;k<=4;k++){const t=k/4,aa=a+(curl?t*.9:t*.25);
+        const rr=r0+(far-r0)*t;
+        p.push(new T.Vector3(rr*Math.cos(aa),rr*Math.sin(aa),z0+lift*t+(curl?0:.5*Math.sin(t*Math.PI))))}
+      const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),26,.17,6,false),mat);
+      m.userData.pid='tail';m.userData.his=h[0];m.castShadow=true;g.add(m);arr.push(m);
+      g.userData.tip=g.userData.tip||[];g.userData.tip.push(p[p.length-1].clone());
+    });
+    g.userData.arr=arr;return g;
+  }
+
   const FOC={};
   let fg=1,fgT=1,focCapS=null,focCapTx='';
   function lbF(t,c,x,y){const sp=labelSprite(t,c,.8);sp.position.set(x,y,1.8);return sp}
@@ -609,26 +713,24 @@ export async function mount(host,opt){
 
   /* B. dấu acetyl trên đuôi histone */
   {const g=focGrp('histone'),F=FOC.histone,CX=-4.0;
-   const core=new T.Mesh(new T.SphereGeometry(1.9,26,20),MAT(PAL.his));
-   core.scale.set(1,.88,1);core.position.set(CX,0,0);core.userData.pid='histone';g.add(core);
-   const wp=[];for(let i=0;i<120;i++){const t=i/119,a2=t*1.3*Math.PI*2-Math.PI*.45;
-     wp.push(new T.Vector3(3.5*Math.cos(a2),-1.8+t*3.6,3.5*Math.sin(a2)))}
-   const wrapM=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(wp),120,.3,8,false),MAT(PAL.bb));
-   wrapM.userData.pid='wrap';wrapM.position.set(CX,0,0);g.add(wrapM);
-   const tO=[],tC=[],acT=[],plT=[];
-   [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(d=>{
-     const bx=CX+d[0]*1.4,by=d[1]*1.0;
-     const po=[new T.Vector3(bx,by,.7),new T.Vector3(bx+d[0]*1.5,by+d[1]*1.2,1.1),new T.Vector3(bx+d[0]*2.5,by+d[1]*1.9,1.2)];
-     const to=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(po),22,.18,6,false),MAT(PAL.tail));
-     to.userData.pid='tail';g.add(to);tO.push(to);
-     const pc=[new T.Vector3(bx,by,.7),new T.Vector3(bx+d[0]*1.3,by+d[1]*.3,1.5),new T.Vector3(bx+d[0]*1.7,by-d[1]*.7,.4)];
-     const tc=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pc),22,.18,6,false),MAT(PAL.tail));
-     tc.userData.pid='tail';g.add(tc);tC.push(tc);
-     const ac=lbT('Ac',0x3fae7a,bx+d[0]*3.0,by+d[1]*2.3,1.6,1.0);g.add(ac);acT.push(ac);
-     ac.userData.home=new T.Vector3(bx+d[0]*3.0,by+d[1]*2.3,1.6);
-     const pl=lbT('+',0xe5533d,bx+d[0]*2.2,by-d[1]*.9,1.3,1.0);g.add(pl);plT.push(pl);
+   const NG=new T.Group();NG.position.set(CX,.2,0);NG.scale.setScalar(.66);
+   NG.rotation.set(-.30,.22,0);g.add(NG);NG.updateMatrix();
+   const mA=MAT(PAL.bb),mB=MAT(PAL.bb2),mR=MAT(PAL.rung);
+   const core=nucCore();NG.add(core);
+   const dnaFull=nucDuplex(0,1,mA,mB,mR);NG.add(dnaFull);
+   const dnaPart=nucDuplex(.15,.85,mA,mB,mR);NG.add(dnaPart);
+   const peelA=nucPeel(.15,-1,mA,mB,mR),peelB=nucPeel(.85,1,mA,mB,mR);NG.add(peelA);NG.add(peelB);
+   const tOpen=nucTails(MAT(PAL.tail),false),tCurl=nucTails(MAT(PAL.tail),true);
+   NG.add(tOpen);NG.add(tCurl);
+   const tO=[tOpen,dnaPart,peelA,peelB],tC=[tCurl,dnaFull],acT=[],plT=[];
+   const loc=v=>v.clone().applyMatrix4(NG.matrix);
+   [0,2,4,6].forEach((qi,i)=>{
+     const to=loc(tOpen.userData.tip[qi]),tc=loc(tCurl.userData.tip[qi]);
+     const ac=lbT('Ac',0x3fae7a,to.x,to.y,to.z+.5,.95);g.add(ac);acT.push(ac);
+     ac.userData.home=new T.Vector3(to.x,to.y,to.z+.5);
+     const pl=lbT('+',0xe5533d,tc.x,tc.y,tc.z+.5,.95);g.add(pl);plT.push(pl);
    });
-   const mn1=lbT('−',0x2f7fd8,CX-4.4,-.2,1.3,1.0);g.add(mn1);
+   const mn1=lbT('−',0x2f7fd8,CX-3.5,-2.2,1.3,.95);g.add(mn1);
    const hat=enz(1.2,3.2,1.2,0x3fae7a);g.add(hat);
    const hatL=lbF('HAT gắn acetyl vào đuôi',0x3fae7a,-1.0,5.2);g.add(hatL);
    const hatA=lead(g,.4,4.8,1.1,4.0,0x3fae7a);
@@ -655,7 +757,7 @@ export async function mount(host,opt){
    F.on=[...tO,hat,hatL,...hatA,...hatA2,openL,...openA,freeL,R.pol,R.rna,okL,...okA,gapL,...gapA];
    F.off=[...tC,...plT,hdac,hdacL,...hdacA,...hdacA2,tightL,...tightA,polC,no,noL,...noA];
    F.up=(v,now)=>{
-     const r=.62+.38*v;wrapM.scale.set(r,.72+.28*v,r);
+     NG.rotation.y=.22+.10*Math.sin(now/2600);
      R.step((now/4200)%1);
      acT.forEach((ac,i)=>{const h=ac.userData.home,k=Math.max(0,Math.min(1,v*4-i*.5));
        scS(ac,k);
@@ -748,16 +850,16 @@ export async function mount(host,opt){
    {t:'Lớp CH₃ bịt chỗ bám',c:'#e5533d',p:V(-3.0,-.15,.9),w:'off'},
    {t:'Polymerase không bám được',c:'#e5533d',p:V(1.2,3.0,1),w:'off'}];
   FOC.histone.ann=[
-   {t:'Lõi 8 histone',c:'#9b8ec4',p:V(-4.0,0),w:'both'},
-   {t:'DNA mang điện âm',c:'#2f7fd8',p:V(-7.6,-.2,1),w:'both'},
+   {t:'Lõi 8 histone: H3, H4, H2A, H2B',c:'#2f5fb8',p:V(-4.0,.2),w:'both'},
+   {t:'147 cặp base quấn 1,65 vòng',c:'#2f7fd8',p:V(-6.6,-1.6,1),w:'both'},
    {t:'HAT gắn acetyl vào đuôi',c:'#3fae7a',p:V(1.2,3.2,1.3),w:'on'},
-   {t:'Nhóm acetyl trên đuôi',c:'#3fae7a',p:V(-1.0,3.3,1.6),w:'on'},
-   {t:'DNA nhả lỏng khỏi lõi',c:'#2f7fd8',p:V(-4.0,-3.0),w:'on'},
+   {t:'Nhóm acetyl trên đuôi',c:'#3fae7a',p:V(-1.9,2.7,1.6),w:'on'},
+   {t:'Hai đầu DNA bong khỏi lõi',c:'#2f7fd8',p:V(-6.4,1.9,1),w:'on'},
    {t:'Hở đoạn DNA trống',c:'#5b8def',p:V(5.6,-.6),w:'on'},
    {t:'Polymerase bám và chạy',c:'#2f9e6f',p:V(3.4,1.4,1),w:'on'},
    {t:'HDAC và sirtuin gỡ acetyl',c:'#e5533d',p:V(1.2,3.2,1.3),w:'off'},
-   {t:'Đuôi tích điện +',c:'#e5533d',p:V(-1.8,-1.9,1.3),w:'off'},
-   {t:'DNA cuốn sát lõi',c:'#e5533d',p:V(-4.0,-2.2),w:'off'},
+   {t:'Đuôi tích điện + ôm sát DNA',c:'#e5533d',p:V(-2.3,-1.7,1.3),w:'off'},
+   {t:'DNA cuốn kín quanh lõi',c:'#e5533d',p:V(-4.4,-2.6),w:'off'},
    {t:'Không còn chỗ bám',c:'#e5533d',p:V(5.0,2.6,1),w:'off'}];
   FOC.enhancer.ann=[
    {t:'Enhancer',c:'#f0a93a',p:V(-7.2,-1.8),w:'both'},
@@ -1045,7 +1147,7 @@ export async function mount(host,opt){
     level=L;jour.visible=(L==='jour');chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');pack.visible=(L==='pack');foc.visible=(L==='foc');path.visible=(L==='path');
     if(L==='path'){root.rotation.y=0;spin=0;camT.d=fit(5.0,3.1);camT.y=0}
     if(L==='jour'){root.rotation.y=0;spin=0;camRX=.1;camT.d=fit(JD[jouI][0],JD[jouI][1]);camT.y=JY[jouI];jour.position.x=-JX[jouI]}
-    if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(10.8,6.6);camT.y=.4}
+    if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(12.6,7.4);camT.y=.4}
     if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
     if(L!=='gene')splT=0;

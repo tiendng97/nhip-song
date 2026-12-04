@@ -514,6 +514,7 @@ export async function mount(host,opt){
   const foc=new T.Group();foc.visible=false;root.add(foc);
   const FOC={};
   function lbF(t,c,x,y){const sp=labelSprite(t,c,.8);sp.position.set(x,y,1.8);return sp}
+  function lbT(t,c,x,y,z,sz){const sp=labelSprite(t,c,sz||.72);sp.position.set(x,y,z||1.5);return sp}
   function focGrp(k){const g=new T.Group();g.visible=false;foc.add(g);FOC[k]={g,on:[],off:[]};return g}
   function xMark(x,y){const g=new T.Group();
     [1,-1].forEach(d=>{const m=new T.Mesh(new T.BoxGeometry(2.4,.34,.34),MAT(0xe5533d,{emissive:0xe5533d,emissiveIntensity:.45}));
@@ -541,27 +542,69 @@ export async function mount(host,opt){
    const polL=lbF('Polymerase bám được → có mRNA',0x3fae7a,4.6,-3.5);g.add(polL);
    const me=[];for(let i=0;i<6;i++){const m=new T.Mesh(new T.SphereGeometry(.46,14,12),MAT(0xef5da8,{emissive:0xef5da8,emissiveIntensity:.5}));
      m.position.set(-7.5+i*.95,-.55,.9);m.userData.pid='methyl';g.add(m);me.push(m)}
+   const meT=[];[0,2,4].forEach(i=>{const t=lbT('CH₃',0xef5da8,-7.5+i*.95,.45,1.3);g.add(t);meT.push(t)});
    const dn=enz(-5.2,2.0,1.5,0xef5da8);dn.userData.pid='methyl';g.add(dn);
    const dnL=lbF('DNMT gắn CH₃ lên promoter',0xef5da8,-4.0,3.3);g.add(dnL);
    const no=xMark(-1.4,.3);g.add(no);
    const noL=lbF('Không bám được → không mRNA',0xe5533d,4.6,-3.5);g.add(noL);
-   F.on=[pol,rna,polL];F.off=[...me,dn,dnL,no,noL];}
+   const blk=new T.Mesh(new T.BoxGeometry(6.0,.4,2.2),MAT(0xe5533d,{emissive:0xe5533d,emissiveIntensity:.3}));
+   blk.position.set(-5.2,-.15,.9);g.add(blk);
+   const blkL=lbF('Lớp CH₃ bịt kín chỗ polymerase phải bám',0xe5533d,-3.6,-5.0);g.add(blkL);
+   F.on=[pol,rna,polL];F.off=[...me,...meT,dn,dnL,no,noL,blk,blkL];}
 
-  /* B. dấu acetyl trên đuôi histone */
-  {const g=focGrp('histone'),F=FOC.histone;
-   const n=nucleosome();n.scale.setScalar(1.75);n.position.set(-4.6,-.4,0);n.rotation.set(.1,.72,0);g.add(n);
-   g.add(lbF('Nucleosome',PAL.his,-4.6,-3.5));
-   const tips=n.userData.tails;
-   const acL=lbF('HAT gắn acetyl → DNA nhả lỏng',0x3fae7a,-3.6,3.3);g.add(acL);
-   const hat=enz(-.4,2.2,1.25,0x3fae7a);g.add(hat);
-   const pol=polBall(1.4);pol.position.set(4.6,-1.4,1.0);g.add(pol);
-   const rna=rnaStrand(5.8,-1.0,5.4);g.add(rna);
-   const polL=lbF('Polymerase chen vào được',0x3fae7a,5.0,-3.5);g.add(polL);
-   const hdac=enz(-.4,2.2,1.25,0xe5533d);g.add(hdac);
-   const bareL=lbF('HDAC/sirtuin gỡ acetyl → DNA siết chặt',0xe5533d,-3.4,3.3);g.add(bareL);
-   const no=xMark(4.6,-1.4);g.add(no);
-   const noL=lbF('Polymerase không chen được',0xe5533d,5.2,-3.5);g.add(noL);
-   F.on=[acL,hat,pol,rna,polL];F.off=[hdac,bareL,no,noL];F.tips=tips;}
+  /* B. dấu acetyl trên đuôi histone — cơ chế điện tích */
+  {const g=focGrp('histone'),F=FOC.histone,CX=-4.0;
+   const core=new T.Mesh(new T.SphereGeometry(1.9,26,20),MAT(PAL.his));
+   core.scale.set(1,.88,1);core.position.set(CX,0,0);core.userData.pid='histone';g.add(core);
+   function wrap(r,turns,span){const pts=[];
+     for(let i=0;i<120;i++){const t=i/119,a=t*turns*Math.PI*2-Math.PI*.45;
+       pts.push(new T.Vector3(CX+r*Math.cos(a),-span/2+t*span,r*Math.sin(a)))}
+     const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),120,.3,8,false),MAT(PAL.bb));
+     m.userData.pid='wrap';g.add(m);return m}
+   const wLoose=wrap(3.5,1.25,3.6),wTight=wrap(2.15,1.9,2.6);
+   const tO=[],tC=[],acT=[],plT=[];
+   [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(d=>{
+     const bx=CX+d[0]*1.4,by=d[1]*1.0;
+     const po=[new T.Vector3(bx,by,.7),new T.Vector3(bx+d[0]*1.5,by+d[1]*1.2,1.1),new T.Vector3(bx+d[0]*2.5,by+d[1]*1.9,1.2)];
+     const to=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(po),22,.18,6,false),MAT(PAL.tail));
+     to.userData.pid='tail';g.add(to);tO.push(to);
+     const pc=[new T.Vector3(bx,by,.7),new T.Vector3(bx+d[0]*1.3,by+d[1]*.3,1.5),new T.Vector3(bx+d[0]*1.7,by-d[1]*.7,.4)];
+     const tc=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pc),22,.18,6,false),MAT(PAL.tail));
+     tc.userData.pid='tail';g.add(tc);tC.push(tc);
+     acT.push(lbT('Ac',0x3fae7a,bx+d[0]*3.0,by+d[1]*2.3,1.6,1.0));
+     plT.push(lbT('+',0xe5533d,bx+d[0]*2.2,by-d[1]*.9,1.3,1.0));
+   });
+   acT.concat(plT).forEach(o=>g.add(o));
+   const mnT=[];[-1.0,.6].forEach(y=>mnT.push(lbT('−',0x2f7fd8,CX-3.9,y,1.3,1.0)));
+   mnT.forEach(o=>g.add(o));
+   function arw(x0,y0,x1,y1,col){
+     const gg=new T.Group(),a=new T.Vector3(x0,y0,2.0),b=new T.Vector3(x1,y1,2.0),
+       d=new T.Vector3().subVectors(b,a),L=d.length(),u=d.clone().normalize();
+     const sh=new T.Mesh(new T.CylinderGeometry(.11,.11,L*.72,8),MAT(col,{emissive:col,emissiveIntensity:.3}));
+     sh.position.copy(a).addScaledVector(d,.36);
+     sh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),u);gg.add(sh);
+     const hd=new T.Mesh(new T.ConeGeometry(.32,.76,10),MAT(col,{emissive:col,emissiveIntensity:.3}));
+     hd.position.copy(a).addScaledVector(d,.86);
+     hd.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),u);gg.add(hd);
+     g.add(gg);return gg}
+   const hat=enz(1.0,3.2,1.2,0x3fae7a);g.add(hat);
+   const hatA=arw(.1,3.0,-1.1,3.1,0x3fae7a);
+   const hatL=lbF('HAT gắn acetyl lên đuôi histone',0x3fae7a,-3.4,4.9);g.add(hatL);
+   const hdac=enz(1.0,3.2,1.2,0xe5533d);g.add(hdac);
+   const hdacA=arw(-1.1,3.1,.1,3.0,0xe5533d);
+   const hdacL=lbF('HDAC và sirtuin gỡ acetyl đi',0xe5533d,-3.4,4.9);g.add(hdacL);
+   const openL=lbF('Hết điện + → DNA nhả ra, cuộn lỏng',0x3fae7a,CX+.2,-4.6);g.add(openL);
+   const tightL=lbF('Đuôi + hút DNA − → cuốn sát lõi',0xe5533d,CX+.2,-4.6);g.add(tightL);
+   const freeL=dnaStraight(9.0,.75,2,.15,MAT(PAL.bb),MAT(PAL.bb2),MAT(PAL.rung));
+   freeL.position.set(4.6,-.6,0);g.add(freeL);
+   const pol=polBall(1.4);pol.position.set(4.2,1.4,1.0);g.add(pol);
+   const rna=rnaStrand(5.5,1.8,4.4);g.add(rna);
+   const okL=lbF('Polymerase bám và chạy',0x3fae7a,5.4,-2.8);g.add(okL);
+   const polC=polBall(1.4);polC.position.set(5.0,2.6,1.0);g.add(polC);
+   const no=xMark(5.0,2.6);no.position.z=2.4;g.add(no);
+   const noL=lbF('Không có chỗ bám',0xe5533d,5.4,-2.8);g.add(noL);
+   F.on=[wLoose,...tO,...acT,hat,hatA,hatL,openL,freeL,pol,rna,okL];
+   F.off=[wTight,...tC,...plT,hdac,hdacA,hdacL,tightL,polC,no,noL];}
 
   /* C. yếu tố phiên mã bám enhancer */
   {const g=focGrp('enhancer'),F=FOC.enhancer;
@@ -803,7 +846,7 @@ export async function mount(host,opt){
     if(cmpOn&&level==='foc'){
       const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight,
         topPad=56,hh=Math.max(60,Math.floor((h-topPad)/2)-1);
-      const d=fitA(10.2,4.6,w/hh);
+      const d=fitA(9.6,5.2,w/hh);
       cmpCam.aspect=w/hh;cmpCam.updateProjectionMatrix();
       [[h-topPad-hh,cmpB],[h-topPad-hh*2-4,cmpA]].forEach(v=>{
         focSet(cmpTgt,(v[1].open||0)>.5);

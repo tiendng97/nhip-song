@@ -43,16 +43,24 @@ function helixCurve(len,r,turns,phase){
   return new T.CatmullRomCurve3(pts);
 }
 function dnaStraight(len,r,turns,rad,mA,mB,mR){
-  const g=new T.Group();
-  [0,Math.PI].forEach((ph,i)=>{
-    const c=helixCurve(len,r,turns,ph);
-    const m=new T.Mesh(new T.TubeGeometry(c,Math.round(len*7),rad,7,false),i?mB:mA);
-    m.userData.pid='dna';g.add(m);
-  });
-  const n=Math.round(turns*9),rg=new T.CylinderGeometry(rad*.55,rad*.55,1,6);
-  for(let i=0;i<=n;i++){const t=i/n,a=t*turns*Math.PI*2,x=-len/2+t*len;
-    const c=new T.Mesh(rg,mR);c.position.set(x,0,0);c.scale.set(1,r*2,1);c.rotation.x=a;
-    c.userData.pid='dna';g.add(c);}
+  /* B-DNA: hai mạch lệch nhau 144 độ nên có rãnh lớn và rãnh nhỏ đúng tỉ lệ, 10,5 cặp base mỗi vòng */
+  const g=new T.Group(),GR=2.513,N=Math.max(28,Math.round(turns*36)),sA=[],sB=[];
+  for(let i=0;i<=N;i++){const t=i/N,x=-len/2+t*len,a=t*turns*Math.PI*2;
+    sA.push(new T.Vector3(x,r*Math.cos(a),r*Math.sin(a)));
+    sB.push(new T.Vector3(x,r*Math.cos(a+GR),r*Math.sin(a+GR)));}
+  [[sA,mA],[sB,mB]].forEach(pm=>{
+    const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pm[0]),N*2,rad,8,false),pm[1]);
+    m.userData.pid='dna';m.castShadow=true;g.add(m);});
+  const n=Math.max(2,Math.round(turns*10.5));
+  const inst=new T.InstancedMesh(new T.CylinderGeometry(rad*.5,rad*.5,1,6),mR,n+1);
+  const M=new T.Matrix4(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),d=new T.Vector3(),sc=new T.Vector3();
+  for(let i=0;i<=n;i++){const t=i/n,x=-len/2+t*len,a=t*turns*Math.PI*2;
+    const p1=new T.Vector3(x,r*Math.cos(a),r*Math.sin(a)),
+          p2=new T.Vector3(x,r*Math.cos(a+GR),r*Math.sin(a+GR));
+    d.subVectors(p2,p1);const L=d.length();d.normalize();
+    Q.setFromUnitVectors(UP,d);sc.set(1,L,1);
+    M.compose(p1.clone().addScaledVector(d,L/2),Q,sc);inst.setMatrixAt(i,M);}
+  inst.instanceMatrix.needsUpdate=true;inst.userData.pid='dna';inst.castShadow=true;g.add(inst);
   return g;
 }
 

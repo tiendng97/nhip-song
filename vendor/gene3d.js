@@ -122,6 +122,13 @@ export async function mount(host,opt){
     const rp=[];for(let i=0;i<=22;i++){const t=i/22;rp.push(new T.Vector3(t*5.2,1.3+Math.sin(t*7)*.5,.8+Math.sin(t*5)*.4));}
     const rnaM=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rp),44,.17,6,false),MAT(PAL.mrna,{emissive:PAL.mrna,emissiveIntensity:.2}));
     rnaM.userData.pid='mrna';g.add(rnaM);
+    const LS=1.18,CL={
+      ao:labelSprite('Đuôi histone còn dấu acetyl · DNA nối dài',0x3fae7a,LS),
+      ac:labelSprite('Mất dấu acetyl · nucleosome siết sát',0xe5533d,LS),
+      co:labelSprite('Gen đọc được · polymerase chạy · mRNA mọc',0x3fae7a,LS),
+      cc:labelSprite('Gen bị vùi · polymerase không bám · không mRNA',0xe5533d,LS)};
+    let lblOn=false;
+    Object.keys(CL).forEach(k=>{CL[k].visible=false;g.add(CL[k])});
     function layout(open){
     const sp=lerp(1.08,5.3,open),zig=lerp(2.2,.08,open);
     nucs.forEach((n,i)=>{
@@ -144,6 +151,10 @@ export async function mount(host,opt){
     }
     function mark(open){
       const on=open>.52,x=0,y=-lerp(3.4,2.4,open);
+      ['ao','ac','co','cc'].forEach(k=>CL[k].visible=false);
+      if(lblOn){CL[on?'ao':'ac'].visible=true;CL[on?'co':'cc'].visible=true;
+        CL.ao.position.set(1.6,4.0,0);CL.ac.position.copy(CL.ao.position);
+        CL.co.position.set(1.2,y-1.5,1.0);CL.cc.position.copy(CL.co.position);}
       geneM.position.set(x,y,.9);
       geneM.material.color.setHex(on?0x3fae7a:0x8a97a6);
       geneM.material.emissiveIntensity=on?.35:0;
@@ -151,7 +162,7 @@ export async function mount(host,opt){
       rnaM.position.set(x+1.1,y+1.0,1.5);rnaM.visible=on;
     }
     layout(1);mark(1);g.scale.setScalar(.85);
-    return {g,nucs,set(v){if(Math.abs(v-last)>.012){last=v;layout(v);mark(v)}}};
+    return {g,nucs,setLbl(v){lblOn=!!v;mark(last<0?1:last)},set(v){if(Math.abs(v-last)>.012){last=v;layout(v);mark(v)}}};
   }
   const F1=makeFiber(),F2=makeFiber();
   const chrom=F1.g,nucs=F1.nucs;root.add(chrom);
@@ -464,6 +475,7 @@ export async function mount(host,opt){
   function focus(k){hiK=k||''}
   function compare(on,b,a){
     cmpOn=!!on;
+    F1.setLbl(!!on);F2.setLbl(!!on);
     if(on){Object.assign(cmpB,b||{});Object.assign(cmpA,a||{});
       chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=false});setLevel('chrom');}
     else chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=true});

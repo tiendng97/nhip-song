@@ -1596,14 +1596,18 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-pi{display:inline-block;margin-right:6px;font-size:14px;vertical-align:-1px}
 .gn-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .gn-ar{color:var(--ink-3,#7A8A84);margin:0 2px}
-.gn-sth{margin:14px 0 8px;font-size:12px;font-weight:600;color:var(--ink-3,#7A8A84);text-transform:uppercase;letter-spacing:.04em}
+.gn-sth{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;margin:14px 0 8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.gn-sth span{flex:1 1 auto;text-align:left;font-size:12px;font-weight:600}
+.gn-sth em{flex:none;font-style:normal;font-size:10.5px;color:var(--ink-3,#7A8A84);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.gn-sth i{flex:none;font-style:normal;font-size:11px;color:var(--ink-3,#7A8A84)}
+.gn-stb{display:block;width:100%;text-align:left;padding:0;border:none;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.gn-stb.on{color:#2f6fd0}
 .gn-stp{list-style:none;margin:0;padding:0}
 .gn-stp li{position:relative;display:flex;gap:10px;padding:0 0 12px 0}
 .gn-stp li::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;background:var(--line)}
 .gn-stp li.last::before{display:none}
 .gn-stp li>i{flex:none;width:23px;height:23px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--ink-3,#7A8A84);z-index:1}
 .gn-stp li>div{flex:1 1 auto;min-width:0;padding-top:2px}
-.gn-stp li b{display:block;font-size:12px}
 .gn-stp li span{display:block;font-size:11.5px;line-height:1.5;color:var(--ink-3,#7A8A84);margin-top:2px}
 .gn-see{margin-top:9px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:11.5px;line-height:1.45;color:var(--ink-3,#7A8A84)}
 .gn-ins{position:absolute;right:14px;bottom:14px;width:126px;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -6754,9 +6758,17 @@ const GN_STEP={
 };
 function gnSteps(id,mode){
   const A=(GN_STEP[id]||{})[mode];if(!A)return"";
-  return '<div class="gn-sth">Diễn biến từng bước</div><ol class="gn-stp">'
-   +A.map((r,i)=>'<li'+(i===A.length-1?' class="last"':'')+'><i>'+(i+1)+'</i><div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div></li>').join("")
-   +'</ol>';
+  const op=!!ui.gn.so,cur=ui.gn.st==null?-1:ui.gn.st;
+  let o='<button type="button" class="gn-sth" data-act="gn-so" aria-expanded="'+op+'">'
+   +'<span>Diễn biến từng bước</span><em>'+A.length+' bước</em><i>'+(op?"▾":"▸")+'</i></button>';
+  if(!op)return o;
+  o+='<ol class="gn-stp">';
+  A.forEach((r,i)=>{
+    const on=cur===i;
+    o+='<li'+(i===A.length-1?' class="last"':'')+'><i>'+(i+1)+'</i>'
+     +'<div><button type="button" class="gn-stb'+(on?" on":"")+'" data-act="gn-st" data-v="'+i+'">'+esc(r[0])+'</button>'
+     +(on?'<span>'+esc(r[1])+'</span>':'')+'</div></li>';});
+  return o+'</ol>';
 }
 
 function gnFlowTable(id,mode){
@@ -7515,7 +7527,7 @@ async function gnMount(){
 }
 function gnOpen(){
   document.querySelectorAll(".gn-full").forEach(x=>x.remove());
-  ui.gn={tab:"s",f:"",l:"",p:"",s:-1,mode:"g",lv:"chrom"};ui.gnRun=0;
+  ui.gn={tab:"s",f:"",l:"",p:"",s:-1,st:-1,so:0,mode:"g",lv:"chrom"};ui.gnRun=0;
   const d=document.createElement("div");d.className="gn-full";
   d.innerHTML='<div class="gn-stage"><div class="gn-host" id="gn-host"><div class="gn-ld muted">Đang dựng mô hình 3D…</div></div>'
    +'<button type="button" class="gn-x" data-act="gn-close" aria-label="Đóng">✕</button>'
@@ -11628,7 +11640,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v577";
+const APP_BUILD="nhipsong-v578";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -13767,10 +13779,12 @@ document.addEventListener("click",e=>{
    case "gn-f":{const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";
      if(ui.gn.f)gnCmp();else if(ui._gn){ui._gn.compare(false);ui._gn.reset()}
      gnSync();break}
-   case "gn-fm":{ui.gn.mode=el.dataset.v;gnCmp();gnSync();break}
+   case "gn-fm":{ui.gn.mode=el.dataset.v;ui.gn.st=-1;gnCmp();gnSync();break}
    case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui._gn)ui._gn.compare(false);if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
    case "gn-pk":{if(ui._gn)ui._gn.packStep((ui.gn.pk||0)+(+el.dataset.v),1);break}
    case "gn-s":{const v=+el.dataset.v;ui.gn.s=ui.gn.s===v?-1:v;gnSync();break}
+   case "gn-so":{ui.gn.so=!ui.gn.so;gnSync();break}
+   case "gn-st":{const v=+el.dataset.v;ui.gn.st=ui.gn.st===v?-1:v;gnSync();break}
    case "gn-p":{const v=el.dataset.v;ui.gn.p=ui.gn.p===v?"":v;if(ui._gn)ui._gn.focus(ui.gn.p);gnSync();break}
    case "em-f":ui.emF=el.dataset.v;ui.emS="";ui.emC="";ui.emA="";render();break;
    case "em-s":ui.emS=el.dataset.v;ui.emC="";ui.emA="";render();break;

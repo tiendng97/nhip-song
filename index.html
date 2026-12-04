@@ -6570,7 +6570,7 @@ function svTrack(hl,add){
 }
 /* ===== Hoạt hình đường đi của yếu tố bên ngoài ===== */
 const GN_FLOW={
- eat:{g:{ic:"🥗",src:["Rau xanh, đạm,","đủ vi chất"],sig:"Nhóm methyl CH₃ đủ dùng",sc:"#ef5da8",tg:"promoter",
+ eat:{g:{ic:"🥗",src:["Rau xanh, đạm,","đủ vi chất"],sig:"Đủ nhóm methyl CH₃, acetyl cân bằng",sc:"#3fae7a",tg:"histone",
         res:1,rt:["Gen bật tắt đúng","chương trình"],ba:[.32,.92],bt:"Thiếu vi chất, chromatin trì trệ",at:"Mở đúng chỗ cần"},
       b:{ic:"🍔",src:["Đường, mỡ,","thiếu vi chất"],sig:"Thiếu CH₃, thừa acetyl-CoA",sc:"#ef8a3c",tg:"histone",
         res:0,rt:["Dấu gắn lộn chỗ,","gen chuyển hoá đóng"],ba:[.68,.18],bt:"Chromatin bình thường",at:"Siết lại, gen im"}},
@@ -6592,8 +6592,8 @@ const GN_FLOW={
         res:0,rt:["DNA đứt, sửa xong","dấu bị đặt lệch"],ba:[.7,.15],bt:"DNA nguyên vẹn",at:"Đứt, sửa, trôi dạt"}},
  inf:{g:{ic:"💚",src:["Viêm thấp,","nội tiết cân bằng"],sig:"NF-κB chỉ bật khi cần rồi tắt",sc:"#3fae7a",tg:"enhancer",
         res:1,rt:["Gen viêm không","chiếm chỗ"],ba:[.32,.87],bt:"Đang có đợt viêm",at:"Tắt lại bình thường"},
-      b:{ic:"🔥",src:["Viêm âm ỉ","kéo dài"],sig:"NF-κB bật liên tục + microRNA đổi",sc:"#e5533d",tg:"mrna",
-        res:0,rt:["Gen viêm mở thường trực,","gen sửa chữa bị ép xuống"],ba:[.7,.24],bt:"Bình thường",at:"Viêm nền tuổi già"}},
+      b:{ic:"🔥",src:["Viêm âm ỉ","kéo dài"],sig:"NF-κB bật liên tục, bám enhancer gen viêm",sc:"#e5533d",tg:"enhancer",
+        res:0,rt:["Gen sửa chữa và gen miễn dịch bị ép xuống","(riêng gen viêm thì ngược lại, mở thường trực)"],ba:[.7,.24],bt:"Bình thường",at:"Gen sửa chữa bị ép xuống"}},
  age:{g:{ic:"🧓",src:["Giữ 6 yếu tố","trên cho tốt"],sig:"Trôi dạt biểu sinh chậm lại",sc:"#3fae7a",tg:"promoter",
         res:1,rt:["Tuổi sinh học thấp","hơn tuổi khai sinh"],ba:[.35,.74],bt:"Trôi dạt nhanh",at:"Tuổi sinh học trẻ hơn"},
       b:{ic:"⏳",src:["Tích luỹ","theo năm tháng"],sig:"Methyl mất chỗ cần, thêm chỗ không cần",sc:"#ef5da8",tg:"promoter",
@@ -11624,7 +11624,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v573";
+const APP_BUILD="nhipsong-v574";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

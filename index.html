@@ -1578,7 +1578,15 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-arw{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .gn-cmp{position:absolute;inset:0;z-index:2;pointer-events:none}
 .gn-cmp[hidden]{display:none}
-.gn-cmp span{position:absolute;left:12px;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface)}
+.gn-cmp span{position:absolute;left:12px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.gn-cmp span em{font-style:normal;font-size:10px;letter-spacing:0}
+.gn-cmp span em.ok{color:#2f9e6f}
+.gn-cmp span em.no{color:#d1402a}
+.gn-cmp u{position:absolute;left:0;right:0;display:block}
+.gn-cmp .ta{top:56px;height:calc(50% - 28px)}
+.gn-cmp .tb{top:calc(50% + 30px);bottom:0}
+.gn-cmp u.ok{background:rgba(63,174,122,.09)}
+.gn-cmp u.no{background:rgba(229,83,61,.09)}
 .gn-cmp .a{top:62px}
 .gn-cmp .b{top:calc(50% + 36px)}
 .gn-cmp i{position:absolute;left:0;right:0;top:calc(50% + 28px);border-top:1px dashed var(--line)}
@@ -6554,33 +6562,33 @@ function svTrack(hl,add){
 /* ===== Hoạt hình đường đi của yếu tố bên ngoài ===== */
 const GN_FLOW={
  eat:{g:{ic:"🥗",src:["Rau xanh, đạm,","đủ vi chất"],sig:"Nhóm methyl CH₃ đủ dùng",sc:"#ef5da8",tg:"promoter",
-        res:1,rt:["Gen bật tắt đúng","chương trình"],ba:[.5,.9],bt:"Chromatin bình thường",at:"Mở đúng chỗ cần"},
+        res:1,rt:["Gen bật tắt đúng","chương trình"],ba:[.32,.92],bt:"Thiếu vi chất, chromatin trì trệ",at:"Mở đúng chỗ cần"},
       b:{ic:"🍔",src:["Đường, mỡ,","thiếu vi chất"],sig:"Thiếu CH₃, thừa acetyl-CoA",sc:"#ef8a3c",tg:"histone",
-        res:0,rt:["Dấu gắn lộn chỗ,","gen chuyển hoá đóng"],ba:[.5,.2],bt:"Chromatin bình thường",at:"Siết lại, gen im"}},
+        res:0,rt:["Dấu gắn lộn chỗ,","gen chuyển hoá đóng"],ba:[.68,.18],bt:"Chromatin bình thường",at:"Siết lại, gen im"}},
  str:{g:{ic:"🧘",src:["Nghỉ ngơi,","hồi phục"],sig:"Cortisol về mức nền",sc:"#3fae7a",tg:"enhancer",
-        res:1,rt:["Chương trình gen","trở lại bình thường"],ba:[.45,.85],bt:"Đang căng thẳng",at:"Về bình thường"},
+        res:1,rt:["Chương trình gen","trở lại bình thường"],ba:[.3,.88],bt:"Đang căng thẳng, gen lệch",at:"Về bình thường"},
       b:{ic:"😣",src:["Căng thẳng","kéo dài"],sig:"Cortisol cao đi thẳng vào nhân",sc:"#e5533d",tg:"enhancer",
-        res:0,rt:["Đổi hẳn nhóm gen","đang bật"],ba:[.6,.3],bt:"Bình thường",at:"Gen viêm mở, gen sửa chữa đóng"}},
+        res:0,rt:["Đổi hẳn nhóm gen","đang bật"],ba:[.7,.25],bt:"Bình thường",at:"Gen viêm mở, gen sửa chữa đóng"}},
  slp:{g:{ic:"🌙",src:["Ngủ đủ,","đúng giờ"],sig:"CLOCK–BMAL1 đúng pha",sc:"#6fc3dd",tg:"enhancer",
-        res:1,rt:["Gen sửa chữa mở","đúng khung giờ đêm"],ba:[.5,.9],bt:"Trước khi ngủ",at:"Đêm: mở gen dọn dẹp"},
+        res:1,rt:["Gen sửa chữa mở","đúng khung giờ đêm"],ba:[.32,.9],bt:"Thiếu ngủ, nhịp lệch",at:"Đêm: mở gen dọn dẹp"},
       b:{ic:"📱",src:["Thiếu ngủ,","lệch giờ"],sig:"Gen đồng hồ lệch pha",sc:"#8e7cc3",tg:"enhancer",
-        res:0,rt:["Gen bật sai giờ,","giảm sửa chữa DNA"],ba:[.6,.35],bt:"Nhịp đúng",at:"Nhịp lệch, gen sai giờ"}},
+        res:0,rt:["Gen bật sai giờ,","giảm sửa chữa DNA"],ba:[.68,.28],bt:"Nhịp đúng",at:"Nhịp lệch, gen sai giờ"}},
  mov:{g:{ic:"🏃",src:["Tập sức bền","và sức mạnh"],sig:"AMPK, PGC-1α, NAD⁺ tăng",sc:"#3fae7a",tg:"histone",
-        res:1,rt:["Mở gen tạo ty thể","và đốt mỡ"],ba:[.5,.95],bt:"Trước buổi tập",at:"Vài giờ sau: mở ra"},
+        res:1,rt:["Mở gen tạo ty thể","và đốt mỡ"],ba:[.3,.95],bt:"Trước buổi tập",at:"Vài giờ sau: mở ra"},
       b:{ic:"🛋️",src:["Ngồi lâu,","ít vận động"],sig:"Mất tín hiệu AMPK",sc:"#97a3b2",tg:"histone",
-        res:0,rt:["Gen tạo ty thể","đóng dần"],ba:[.6,.3],bt:"Bình thường",at:"Siết lại, cơ yếu dần"}},
+        res:0,rt:["Gen tạo ty thể","đóng dần"],ba:[.7,.22],bt:"Bình thường",at:"Siết lại, cơ yếu dần"}},
  env:{g:{ic:"🌿",src:["Không khói thuốc,","rất ít rượu"],sig:"Ít gốc tự do",sc:"#3fae7a",tg:"dna",
-        res:1,rt:["Enzym ở lại giữ","dấu biểu sinh"],ba:[.5,.85],bt:"Bình thường",at:"Dấu được giữ nguyên"},
+        res:1,rt:["Enzym ở lại giữ","dấu biểu sinh"],ba:[.35,.85],bt:"Đang phơi nhiễm",at:"Dấu được giữ nguyên"},
       b:{ic:"🚬",src:["Khói thuốc, rượu,","bụi mịn"],sig:"Gốc tự do, benzopyren, acetaldehyd",sc:"#e5533d",tg:"dna",
-        res:0,rt:["DNA đứt, sửa xong","dấu bị đặt lệch"],ba:[.6,.25],bt:"DNA nguyên vẹn",at:"Đứt, sửa, trôi dạt"}},
+        res:0,rt:["DNA đứt, sửa xong","dấu bị đặt lệch"],ba:[.7,.15],bt:"DNA nguyên vẹn",at:"Đứt, sửa, trôi dạt"}},
  inf:{g:{ic:"💚",src:["Viêm thấp,","nội tiết cân bằng"],sig:"NF-κB chỉ bật khi cần rồi tắt",sc:"#3fae7a",tg:"enhancer",
-        res:1,rt:["Gen viêm không","chiếm chỗ"],ba:[.5,.85],bt:"Có đợt viêm",at:"Tắt lại bình thường"},
+        res:1,rt:["Gen viêm không","chiếm chỗ"],ba:[.32,.87],bt:"Đang có đợt viêm",at:"Tắt lại bình thường"},
       b:{ic:"🔥",src:["Viêm âm ỉ","kéo dài"],sig:"NF-κB bật liên tục + microRNA đổi",sc:"#e5533d",tg:"mrna",
-        res:0,rt:["Gen viêm mở thường trực,","gen sửa chữa bị ép xuống"],ba:[.6,.3],bt:"Bình thường",at:"Viêm nền tuổi già"}},
+        res:0,rt:["Gen viêm mở thường trực,","gen sửa chữa bị ép xuống"],ba:[.7,.24],bt:"Bình thường",at:"Viêm nền tuổi già"}},
  age:{g:{ic:"🧓",src:["Giữ 6 yếu tố","trên cho tốt"],sig:"Trôi dạt biểu sinh chậm lại",sc:"#3fae7a",tg:"promoter",
-        res:1,rt:["Tuổi sinh học thấp","hơn tuổi khai sinh"],ba:[.45,.65],bt:"Tuổi 40 trung bình",at:"Tuổi sinh học trẻ hơn"},
+        res:1,rt:["Tuổi sinh học thấp","hơn tuổi khai sinh"],ba:[.35,.74],bt:"Trôi dạt nhanh",at:"Tuổi sinh học trẻ hơn"},
       b:{ic:"⏳",src:["Tích luỹ","theo năm tháng"],sig:"Methyl mất chỗ cần, thêm chỗ không cần",sc:"#ef5da8",tg:"promoter",
-        res:0,rt:["Bản đồ bật tắt","mờ dần"],ba:[.6,.2],bt:"Tuổi 20",at:"Tuổi 70: heterochromatin xói mòn"}}
+        res:0,rt:["Bản đồ bật tắt","mờ dần"],ba:[.72,.14],bt:"Tuổi 20",at:"Tuổi 70: heterochromatin xói mòn"}}
 };
 function gnMini(x,y,w,h,open){
   const n=7,span=(w-30)*(.34+open*.66),x0=x+w/2-span/2,amp=(1-open)*9.5+1.2,yc=y+h/2;
@@ -7339,7 +7347,11 @@ async function gnMount(){
     host.innerHTML="";
     ui._gn=await M.mount(host,{
       onAnchor:(x,y)=>{gnArrow(x,y)},
-      onCompare:on=>{const c=document.getElementById("gn-cmp");if(c)c.hidden=!on;
+      onCompare:(on,bo,ao)=>{const c=document.getElementById("gn-cmp");if(c){c.hidden=!on;
+          if(on){const f=(v,id,cl)=>{const e=document.getElementById(id);if(!e)return;
+            const o=v>.52;e.textContent=o?"MỞ · gen đọc được":"ĐÓNG · gen im";
+            e.className=o?"ok":"no";const u=c.querySelector(cl);if(u)u.className=cl.slice(1)+(o?" ok":" no")};
+            f(bo,"gn-cta",".ta");f(ao,"gn-ctb",".tb");}}
         const d=document.querySelector(".gn-full");if(d){const r=d.querySelector(".gn-run");if(r)r.style.display=on?"none":"flex";}},
       onInset:i=>{const w=document.getElementById("gn-ins"),t=document.getElementById("gn-inst");
         if(!w)return;if(i<0||!GN_PK[i]){w.hidden=true;return}
@@ -7366,7 +7378,7 @@ function gnOpen(){
    +'<div class="gn-run"><button type="button" data-act="gn-play" id="gn-play">▶ Chạy cả quá trình</button>'
    +'<button type="button" data-act="gn-rs" aria-label="Về mức bình thường">⟲</button></div>'
    +'<svg class="gn-arw" id="gn-arw"></svg>'
-   +'<div class="gn-cmp" id="gn-cmp" hidden><span class="a">TRƯỚC</span><span class="b">SAU</span><i></i></div>'
+   +'<div class="gn-cmp" id="gn-cmp" hidden><u class="ta"></u><u class="tb"></u><span class="a"><b>TRƯỚC</b><em id="gn-cta"></em></span><span class="b"><b>SAU</b><em id="gn-ctb"></em></span><i></i></div>'
    +'<div class="gn-ins" id="gn-ins" hidden><b id="gn-inst"></b><div class="gn-ins-c"></div></div>'
    +'<div class="gn-pk" id="gn-pk" hidden><button type="button" data-act="gn-pk" data-v="-1" aria-label="Bậc trước">‹</button><b id="gn-pkt"></b><button type="button" data-act="gn-pk" data-v="1" aria-label="Bậc sau">›</button></div>'
    +'</div>'
@@ -11471,7 +11483,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v568";
+const APP_BUILD="nhipsong-v569";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

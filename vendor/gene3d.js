@@ -113,13 +113,22 @@ export async function mount(host,opt){
     const g=new T.Group(),nucs=[];let linkMesh=null,last=-9;
     for(let i=0;i<NN;i++){const n=nucleosome();g.add(n);nucs.push(n);}
     const linkMat=MAT(PAL.bb2);
+    const geneM=new T.Mesh(new T.BoxGeometry(3.0,.62,.62),MAT(0x3fae7a,{emissive:0x3fae7a,emissiveIntensity:.3}));
+    geneM.userData.pid='dna';g.add(geneM);
+    const polM=new T.Group();
+    const pb=new T.Mesh(new T.SphereGeometry(1.05,18,14),MAT(PAL.pol));pb.scale.set(1.1,1,1);polM.add(pb);
+    const pc=new T.Mesh(new T.SphereGeometry(.5,12,10),MAT(0xffd27f));pc.position.set(.2,.75,.5);polM.add(pc);
+    polM.traverse(o=>{if(o.isMesh)o.userData.pid='pol'});g.add(polM);
+    const rp=[];for(let i=0;i<=22;i++){const t=i/22;rp.push(new T.Vector3(t*5.2,1.3+Math.sin(t*7)*.5,.8+Math.sin(t*5)*.4));}
+    const rnaM=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rp),44,.17,6,false),MAT(PAL.mrna,{emissive:PAL.mrna,emissiveIntensity:.2}));
+    rnaM.userData.pid='mrna';g.add(rnaM);
     function layout(open){
-    const sp=lerp(1.5,4.2,open),zig=lerp(1.7,.18,open);
+    const sp=lerp(1.08,5.3,open),zig=lerp(2.2,.08,open);
     nucs.forEach((n,i)=>{
       const x=(i-(NN-1)/2)*sp;
-      n.position.set(x,(i%2?1:-1)*zig,(i%3-1)*zig*.5);
+      n.position.set(x,(i%2?1:-1)*zig,(i%3-1)*zig*(open>.5?.5:1.1));
       n.rotation.set(.3*Math.sin(i*1.7),i*.9,.25*Math.cos(i*1.3));
-      n.scale.setScalar(lerp(.84,1,open));
+      n.scale.setScalar(lerp(.78,1,open));
     });
     const pts=[];
     nucs.forEach((n,i)=>{
@@ -133,8 +142,16 @@ export async function mount(host,opt){
     if(linkMesh){linkMesh.geometry.dispose();linkMesh.geometry=new T.TubeGeometry(cur,140,.14,6,false);}
     else{linkMesh=new T.Mesh(new T.TubeGeometry(cur,140,.14,6,false),linkMat);linkMesh.userData.pid='dna';g.add(linkMesh);}
     }
-    layout(1);g.scale.setScalar(.85);
-    return {g,nucs,set(v){if(Math.abs(v-last)>.012){last=v;layout(v)}}};
+    function mark(open){
+      const on=open>.52,x=0,y=-lerp(3.4,2.4,open);
+      geneM.position.set(x,y,.9);
+      geneM.material.color.setHex(on?0x3fae7a:0x8a97a6);
+      geneM.material.emissiveIntensity=on?.35:0;
+      polM.position.set(x+.2,y+1.5,1.5);polM.visible=on;
+      rnaM.position.set(x+1.1,y+1.0,1.5);rnaM.visible=on;
+    }
+    layout(1);mark(1);g.scale.setScalar(.85);
+    return {g,nucs,set(v){if(Math.abs(v-last)>.012){last=v;layout(v);mark(v)}}};
   }
   const F1=makeFiber(),F2=makeFiber();
   const chrom=F1.g,nucs=F1.nucs;root.add(chrom);
@@ -450,7 +467,7 @@ export async function mount(host,opt){
     if(on){Object.assign(cmpB,b||{});Object.assign(cmpA,a||{});
       chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=false});setLevel('chrom');}
     else chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=true});
-    if(opt.onCompare)opt.onCompare(cmpOn);
+    if(opt.onCompare)opt.onCompare(cmpOn,cmpB.open,cmpA.open);
   }
   function fitA(hw,hh,asp){const vf=cam.fov*Math.PI/360,dv=hh/Math.tan(vf),hf=Math.atan(Math.tan(vf)*asp);
     return Math.max(dv,hw/Math.tan(hf))*1.06}

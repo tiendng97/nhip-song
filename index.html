@@ -1576,9 +1576,11 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-run button{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .gn-run button:last-child{width:32px;padding:0;font-size:15px}
 .gn-arw{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+.gn-full.cmp .gn-stage{flex:1 1 62%}
+.gn-full.cmp .gn-panel{flex:1 1 38%}
 .gn-cmp{position:absolute;inset:0;z-index:2;pointer-events:none}
 .gn-cmp[hidden]{display:none}
-.gn-cmp span{position:absolute;left:12px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.gn-cmp span{position:absolute;right:12px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
 .gn-cmp span em{font-style:normal;font-size:10px;letter-spacing:0}
 .gn-cmp span em.ok{color:#2f9e6f}
 .gn-cmp span em.no{color:#d1402a}
@@ -7485,7 +7487,9 @@ async function gnMount(){
     host.innerHTML="";
     ui._gn=await M.mount(host,{
       onAnchor:(x,y)=>{gnArrow(x,y)},
-      onCompare:(on,bo,ao)=>{const c=document.getElementById("gn-cmp");if(c){c.hidden=!on;
+      onCompare:(on,bo,ao)=>{const c=document.getElementById("gn-cmp");
+        const fw=document.querySelector(".gn-full");if(fw)fw.classList.toggle("cmp",!!on);
+        if(c){c.hidden=!on;
           if(on){const F2=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"],tg=F2?F2.tg:"";
             const TXT={promoter:["Promoter sạch","Promoter bị gắn CH₃"],enhancer:["Yếu tố phiên mã bám","Không có yếu tố phiên mã"],
               dna:["DNA nguyên vẹn","DNA đứt"],mrna:["mRNA ra protein","microRNA chặn mRNA"]};
@@ -11624,7 +11628,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v574";
+const APP_BUILD="nhipsong-v575";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

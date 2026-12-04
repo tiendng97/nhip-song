@@ -738,40 +738,58 @@ export async function mount(host,opt){
   }
   function focSet(tgt,good){focCur=tgt;fg=fgT=good?1:0;focApply(tgt,fg,performance.now())}
 
-  /* ---- cảnh đường đi của tín hiệu ---- */
+  /* ---- cảnh đường đi của tín hiệu: mỗi bước là một thẻ ---- */
   const path=new T.Group();path.visible=false;root.add(path);
-  const PSP=8.2;let pathN=[],pathXT=0,pathCur=0;
+  const PSP=9.6;let pathN=[],pathXT=0,pathCur=0;
+  const HX=n=>'#'+n.toString(16).padStart(6,'0');
+  function wrapTx(x,t,max){const w=[],ws=(t||'').split(' ');let ln='';
+    ws.forEach(word=>{const q=ln?ln+' '+word:word;
+      if(x.measureText(q).width>max&&ln){w.push(ln);ln=word}else ln=q});
+    if(ln)w.push(ln);return w}
+  function mkCard(it){
+    const W=600,H=400,c=document.createElement('canvas');c.width=W;c.height=H;
+    const x=c.getContext('2d');
+    x.fillStyle='#fdfdfe';rr(x,8,8,W-16,H-16,36);x.fill();
+    x.strokeStyle=HX(it.col);x.lineWidth=7;rr(x,8,8,W-16,H-16,36);x.stroke();
+    x.fillStyle=HX(it.col);x.globalAlpha=.10;rr(x,8,8,W-16,112,36);x.fill();x.globalAlpha=1;
+    x.textBaseline='middle';
+    x.font='76px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui';
+    x.fillText(it.ic||'•',40,66);
+    x.fillStyle='#1d2430';x.font='bold 40px system-ui,-apple-system,sans-serif';
+    x.fillText(it.t,138,52);
+    x.fillStyle='#7a8a94';x.font='27px system-ui,-apple-system,sans-serif';
+    x.fillText('📍 '+(it.w||''),138,92);
+    x.fillStyle='#39414d';x.font='28px system-ui,-apple-system,sans-serif';
+    wrapTx(x,it.d,W-84).slice(0,4).forEach((ln,k)=>x.fillText(ln,42,160+k*38));
+    let cx=42;const cy=348;
+    x.font='26px system-ui,-apple-system,sans-serif';
+    (it.c||[]).forEach(ch=>{
+      const w=x.measureText(ch.t).width+30;if(cx+w>W-42)return;
+      x.fillStyle=ch.bg;rr(x,cx,cy-20,w,40,13);x.fill();
+      x.strokeStyle=ch.fg;x.lineWidth=2;rr(x,cx,cy-20,w,40,13);x.stroke();
+      x.fillStyle=ch.fg;x.fillText(ch.t,cx+15,cy);cx+=w+9});
+    const tex=new T.CanvasTexture(c);tex.anisotropy=4;
+    const m=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true}));
+    m.scale.set(8.0,5.33,1);return m}
   function pathLoad(items){
     while(path.children.length)path.remove(path.children[0]);
     pathN=[];
     items.forEach((it,i)=>{
       const g=new T.Group();g.position.x=i*PSP;
-      const col=it.col||0x6fc3dd;
-      const s2=new T.Mesh(new T.SphereGeometry(1.6,22,18),MAT(col,{emissive:col,emissiveIntensity:.18}));
-      s2.scale.set(1.12,.95,1);g.add(s2);
-      const lt=labelSprite(it.t,col,1.05);lt.position.set(0,3.2,1.6);g.add(lt);
-      const lw=labelSprite(it.w||"",0x8a97a6,.82);lw.position.set(0,-3.0,1.6);g.add(lw);
-      (it.c||[]).slice(0,4).forEach((c,k)=>{
-        const sp=labelSprite(c,it.cc&&it.cc[k]||0x2f6fd0,.8);sp.position.set(0,-4.4-k*1.4,1.6);g.add(sp)});
-      if(i){
-        const bar=new T.Mesh(new T.CylinderGeometry(.1,.1,PSP-4.2,6),MAT(0xaab6c6));
+      g.add(mkCard(it));
+      if(i){const col=0xaab6c6;
+        const bar=new T.Mesh(new T.CylinderGeometry(.11,.11,PSP-8.4,6),MAT(col));
         bar.rotation.z=Math.PI/2;bar.position.set(-PSP/2,0,0);g.add(bar);
-        const hd=new T.Mesh(new T.ConeGeometry(.32,.85,10),MAT(0xaab6c6));
-        hd.rotation.z=-Math.PI/2;hd.position.set(-2.2,0,0);g.add(hd);
-      }
-      path.add(g);pathN.push(g);
-    });
-    path.position.x=0;pathXT=0;pathCur=0;
-  }
+        const hd=new T.Mesh(new T.ConeGeometry(.36,.9,10),MAT(col));
+        hd.rotation.z=-Math.PI/2;hd.position.set(-4.4,0,0);g.add(hd)}
+      path.add(g);pathN.push(g)});
+    path.position.x=0;pathXT=0;pathCur=0}
   function pathAt(i){
     pathCur=i;pathXT=-i*PSP;
     pathN.forEach((g,k)=>{const on=k===i;
-      g.scale.setScalar(on?1:.66);
-      g.traverse(o=>{if(o.material){o.material.transparent=!on;o.material.opacity=on?1:.34}});
-      g.children.forEach(o=>{if(o.isSprite&&o.position.y<-4)o.visible=on});
-    });
-    setLevel('path');
-  }
+      g.scale.setScalar(on?1:.82);
+      g.traverse(o=>{if(o.material){o.material.transparent=true;o.material.opacity=on?1:.3}})});
+    setLevel('path')}
   /* ---- trạng thái ---- */
   const st={open:1,methyl:0,acetyl:1,tf:1,damage:0,tx:1,mir:0},tg=Object.assign({},st);
   let level='chrom',spin=0,t0=performance.now(),raf=0,dead=false;
@@ -846,15 +864,14 @@ export async function mount(host,opt){
   }
   function setLevel(L){
     level=L;chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');pack.visible=(L==='pack');foc.visible=(L==='foc');path.visible=(L==='path');
-    if(L==='path'){root.rotation.y=0;spin=0;camT.d=fit(7.4,6.2);camT.y=-.6}
-    if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(9.2,5.0);camT.y=.5}
+    if(L==='path'){root.rotation.y=0;spin=0;camT.d=fit(5.0,3.1);camT.y=0}
+    if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(10.8,6.6);camT.y=.4}
     if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
     if(L!=='gene')splT=0;
-    if(L==='pack'){}else
     if(L==='gene'){root.rotation.y=0;spin=0;camT.d=fit(11.6,5.0);camT.y=.1}
     else if(L==='tran'){root.rotation.y=0;spin=0;camT.d=fit(9.8,4.8);camT.y=.2;trT=0;foldT=0;holdT=0}
-    else{spin=0;camT.d=fit(13.5,4.8);camT.y=1.4}
+    else if(L==='chrom'){spin=0;camT.d=fit(13.5,4.8);camT.y=1.4}
     if(opt.onLevel)opt.onLevel(L);
   }
   setLevel('chrom');
@@ -917,7 +934,7 @@ export async function mount(host,opt){
       if(p.t>2.2){gene.remove(p.m);return false}return true});
     if(level==='foc'&&!cmpOn){fg=lerp(fg,fgT,Math.min(1,dt*1.6));focApply(focCur,fg,now)}
     if(level==='path'){path.position.x=lerp(path.position.x,pathXT,Math.min(1,dt*3.0));
-      if(pathN[pathCur])pathN[pathCur].position.y=.22*Math.sin(now/460)}
+      if(pathN[pathCur])pathN[pathCur].position.y=.16*Math.sin(now/520)}
     if(level==='pack'){
       pkMix=Math.min(1,pkMix+dt*1.9);
       PK.forEach((g,i)=>{

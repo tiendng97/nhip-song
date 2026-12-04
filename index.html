@@ -6792,13 +6792,20 @@ const GN_STRU=/histone|chromatin|promoter|enhancer|DNA|E-box|CpG|Nhân tế bào
 function gnStPause(){if(ui._gnS){clearTimeout(ui._gnS);ui._gnS=0}ui.gn.pl=0}
 function gnStStop(){gnStPause();gnSync()}
 function gnStExit(){gnStPause();ui.gn.st=-1;ui._gnPK='';if(ui._gn)ui._gn.focCap('');if(ui.gn.f)gnCmp();}
-const GN_CDIR={"↑":0xc9821c,"↓":0x2f6fd0,"✓":0x2f9e6f,"✗":0xd1402a};
-function gnPathItems(A,kStru){
+const GN_CDIR={"↑":["#c9821c","#fdf1e1"],"↓":["#2f6fd0","#e8f0fc"],"✓":["#2f9e6f","#e6f6ee"],"✗":["#d1402a","#fbeae7"]};
+const GN_WIC={"Máu":"🩸","Máu và tế bào":"🩸","Tuyến nội tiết":"🧠","Màng tế bào":"🚪","Bào tương":"🧪",
+ "Nhân tế bào":"🧫","Tế bào cơ":"💪","Não — nhân SCN":"🧠","Trình tự E-box":"🧬","Trên DNA":"🧬",
+ "Đảo CpG":"🧬","Histone":"🧶","Đuôi histone":"🧶","Chromatin":"🧶","Promoter":"🚪","Enhancer":"🔆",
+ "Gen ty thể":"🧬","Nhiễm sắc thể":"✖️","Tế bào":"🔵","Cơ thể":"🫀","—":"⏳"};
+function gnPathItems(A,kStru,fic){
   return A.map((r,i)=>{
-    const cs=(r[3]||"").split("|").filter(Boolean).slice(0,4);
-    return {t:(i+1)+". "+r[0],w:"📍 "+(r[2]||""),c:cs,
-      cc:cs.map(x=>GN_CDIR[x.slice(-1)]||0x6b7785),
-      col:i<kStru?0x6fc3dd:0xa86ed6};});
+    const w=r[2]||"";
+    const cs=(r[3]||"").split("|").filter(Boolean).slice(0,5).map(x=>{
+      const d=GN_CDIR[x.slice(-1)];
+      return {t:x,fg:d?d[0]:"#6b7785",bg:d?d[1]:"#f0f2f5"}});
+    return {t:(i+1)+". "+r[0],w:w,d:r[1]||"",c:cs,
+      ic:(w==="Ngoài cơ thể"?fic:GN_WIC[w])||"•",
+      col:i<kStru?0x2f8fd0:0xa86ed6};});
 }
 function gnStepAt(i,noScroll){
   const F=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"],
@@ -6809,7 +6816,7 @@ function gnStepAt(i,noScroll){
   ui.gn.st=i;
   if(ui._gn){
     if(i<kStru){
-      if(ui._gnPK!==ui.gn.f+ui.gn.mode){ui._gnPK=ui.gn.f+ui.gn.mode;ui._gn.pathLoad(gnPathItems(A,kStru))}
+      if(ui._gnPK!==ui.gn.f+ui.gn.mode){ui._gnPK=ui.gn.f+ui.gn.mode;ui._gn.pathLoad(gnPathItems(A,kStru,F.ic))}
       ui._gn.focSingle("",false);ui._gn.focCap("");ui._gn.pathAt(i);
     }else{
       ui._gn.focSingle(F.tg,good1,true);
@@ -11722,7 +11729,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v582";
+const APP_BUILD="nhipsong-v583";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

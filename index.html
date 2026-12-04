@@ -1602,6 +1602,14 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-sth i{flex:none;font-style:normal;font-size:11px;color:var(--ink-3,#7A8A84)}
 .gn-stb{display:block;width:100%;text-align:left;padding:0;border:none;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .gn-stb.on{color:#2f6fd0}
+.gn-mol{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.gn-mol .w{font-size:10.5px;padding:2px 7px;border-radius:6px;border:1px dashed var(--line);color:var(--ink-3,#7A8A84)}
+.gn-mol .m{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.gn-mol .m b{font-size:12px;line-height:1}
+.gn-mol .up{border-color:rgba(214,132,36,.55);color:#c9821c;background:rgba(214,132,36,.09)}
+.gn-mol .dn{border-color:rgba(47,111,208,.55);color:#2f6fd0;background:rgba(47,111,208,.09)}
+.gn-mol .ok{border-color:rgba(63,174,122,.55);color:#2f9e6f;background:rgba(63,174,122,.09)}
+.gn-mol .no{border-color:rgba(229,83,61,.55);color:#d1402a;background:rgba(229,83,61,.09)}
 .gn-stp{list-style:none;margin:0;padding:0}
 .gn-stp li{position:relative;display:flex;gap:10px;padding:0 0 12px 0}
 .gn-stp li::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;background:var(--line)}
@@ -6643,119 +6651,128 @@ const GN_TGTT={promoter:"Promoter bị gắn CH₃",histone:"Đuôi histone đ�
 /* ===== Diễn biến từng bước của mỗi yếu tố ===== */
 const GN_STEP={
  eat:{b:[
-  ["Bữa ăn","Nhiều đường và mỡ, ít rau; thiếu folate (B9), B12, choline, betaine"],
-  ["Hấp thu vào máu","Đường vào máu nhanh, insulin tăng. Chu trình một-carbon thiếu nguyên liệu nên thiếu SAM — chất mang nhóm methyl"],
-  ["Trong bào tương","Thừa năng lượng làm acetyl-CoA tăng cao; mTOR bật liên tục; AMPK và NAD⁺ xuống thấp"],
-  ["Vào nhân tế bào","Thiếu SAM nên enzym DNMT đặt dấu methyl lệch chỗ: nơi cần tắt lại hở, nơi cần bật lại bị niêm phong"],
-  ["Trên đuôi histone","Thừa acetyl-CoA nên enzym HAT gắn acetyl tràn lan; sirtuin thiếu NAD⁺ nên không dọn được dấu thừa"],
-  ["Chromatin đổi dạng","Vùng chứa gen chuyển hoá và gen tạo ty thể siết lại thành heterochromatin"],
-  ["Phiên mã","RNA polymerase không lắp được vào promoter, số bản mRNA giảm"],
-  ["Hệ quả","Ít ty thể mới, đốt mỡ kém, mỡ nội tạng tăng — rồi chính mỡ nội tạng lại phát tín hiệu viêm quay ngược lại bước 3"]],
+  ["Bữa ăn","Nhiều đường và mỡ, ít rau; thiếu folate (B9), B12, choline, betaine","Ngoài cơ thể","đường↑|mỡ↑|folate↓|B12↓|choline↓"],
+  ["Hấp thu vào máu","Đường vào máu nhanh, insulin tăng. Chu trình một-carbon thiếu nguyên liệu nên thiếu SAM — chất mang nhóm methyl","Máu","insulin↑|SAM↓"],
+  ["Trong bào tương","Thừa năng lượng làm acetyl-CoA tăng cao; mTOR bật liên tục; AMPK và NAD⁺ xuống thấp","Bào tương","acetyl-CoA↑|mTOR↑|AMPK↓|NAD⁺↓"],
+  ["Vào nhân tế bào","Thiếu SAM nên enzym DNMT đặt dấu methyl lệch chỗ: nơi cần tắt lại hở, nơi cần bật lại bị niêm phong","Nhân tế bào","DNMT↓|methyl đặt sai chỗ✓"],
+  ["Trên đuôi histone","Thừa acetyl-CoA nên enzym HAT gắn acetyl tràn lan; sirtuin thiếu NAD⁺ nên không dọn được dấu thừa","Đuôi histone","HAT↑|acetyl tràn lan✓|sirtuin↓"],
+  ["Chromatin đổi dạng","Vùng chứa gen chuyển hoá và gen tạo ty thể siết lại thành heterochromatin","Chromatin","heterochromatin✓|euchromatin✗"],
+  ["Phiên mã","RNA polymerase không lắp được vào promoter, số bản mRNA giảm","Promoter","RNA polymerase✗|mRNA↓"],
+  ["Hệ quả","Ít ty thể mới, đốt mỡ kém, mỡ nội tạng tăng — rồi chính mỡ nội tạng lại phát tín hiệu viêm quay ngược lại bước 3","Tế bào","ty thể↓|đốt mỡ↓|mỡ nội tạng↑|viêm↑"]],
   g:[
-  ["Bữa ăn","Rau xanh, đạm đủ; folate, B12, choline, betaine đủ"],
-  ["Hấp thu vào máu","Chu trình một-carbon chạy đủ, tạo đủ SAM để cấp nhóm methyl"],
-  ["Trong bào tương","Không thừa năng lượng. Nhịn ăn gián đoạn làm NAD⁺ tăng, AMPK bật, mTOR hạ xuống"],
-  ["Vào nhân tế bào","DNMT có đủ SAM nên đặt dấu methyl đúng vị trí cần tắt"],
-  ["Trên đuôi histone","Sirtuin đủ NAD⁺ nên dọn được dấu acetyl thừa, mã histone giữ gọn"],
-  ["Chromatin đổi dạng","Vùng gen đang cần dùng mở ra, vùng cần im vẫn đóng"],
-  ["Phiên mã","RNA polymerase lắp đúng chỗ, mRNA ra đúng lượng"],
-  ["Hệ quả","Ty thể được tạo mới, chuyển hoá ổn định"]]},
+  ["Bữa ăn","Rau xanh, đạm đủ; folate, B12, choline, betaine đủ","Ngoài cơ thể","rau xanh✓|folate✓|B12✓|choline✓"],
+  ["Hấp thu vào máu","Chu trình một-carbon chạy đủ, tạo đủ SAM để cấp nhóm methyl","Máu","chu trình một-carbon✓|SAM↑"],
+  ["Trong bào tương","Không thừa năng lượng. Nhịn ăn gián đoạn làm NAD⁺ tăng, AMPK bật, mTOR hạ xuống","Bào tương","NAD⁺↑|AMPK✓|mTOR↓"],
+  ["Vào nhân tế bào","DNMT có đủ SAM nên đặt dấu methyl đúng vị trí cần tắt","Nhân tế bào","DNMT✓|methyl đúng chỗ✓"],
+  ["Trên đuôi histone","Sirtuin đủ NAD⁺ nên dọn được dấu acetyl thừa, mã histone giữ gọn","Đuôi histone","sirtuin↑|acetyl gọn✓"],
+  ["Chromatin đổi dạng","Vùng gen đang cần dùng mở ra, vùng cần im vẫn đóng","Chromatin","euchromatin✓"],
+  ["Phiên mã","RNA polymerase lắp đúng chỗ, mRNA ra đúng lượng","Promoter","RNA polymerase✓|mRNA✓"],
+  ["Hệ quả","Ty thể được tạo mới, chuyển hoá ổn định","Tế bào","ty thể↑|chuyển hoá ổn✓"]]},
  str:{b:[
-  ["Tác nhân","Áp lực kéo dài, không có giai đoạn hồi phục"],
-  ["Trục HPA","Vùng dưới đồi → tuyến yên → tuyến thượng thận tiết cortisol liên tục thay vì lên xuống theo ngày"],
-  ["Qua màng tế bào","Cortisol tan trong mỡ nên đi thẳng qua màng, gắn vào thụ thể glucocorticoid (GR) trong bào tương"],
-  ["Vào nhân tế bào","Phức hợp cortisol–GR vào nhân, bám vào trình tự GRE nằm trên enhancer"],
-  ["Trên DNA","Nhóm gen chuyển hoá đường và gen viêm được kéo lên; gen miễn dịch và gen sửa chữa bị ép xuống"],
-  ["Lớp RNA điều hoà","Bộ microRNA đổi theo, chặn thêm một số mRNA ở khâu cuối"],
-  ["Hệ quả","Đường huyết cao hơn, viêm nền tăng, sửa chữa DNA chậm lại"]],
+  ["Tác nhân","Áp lực kéo dài, không có giai đoạn hồi phục","Ngoài cơ thể","áp lực kéo dài✓|hồi phục✗"],
+  ["Trục HPA","Vùng dưới đồi → tuyến yên → tuyến thượng thận tiết cortisol liên tục thay vì lên xuống theo ngày","Tuyến nội tiết","CRH↑|ACTH↑|cortisol↑"],
+  ["Qua màng tế bào","Cortisol tan trong mỡ nên đi thẳng qua màng, gắn vào thụ thể glucocorticoid (GR) trong bào tương","Màng tế bào","cortisol✓|thụ thể GR✓"],
+  ["Vào nhân tế bào","Phức hợp cortisol–GR vào nhân, bám vào trình tự GRE nằm trên enhancer","Nhân tế bào","cortisol–GR✓|trình tự GRE✓"],
+  ["Trên DNA","Nhóm gen chuyển hoá đường và gen viêm được kéo lên; gen miễn dịch và gen sửa chữa bị ép xuống","Enhancer","gen viêm↑|gen miễn dịch↓|gen sửa chữa↓"],
+  ["Lớp RNA điều hoà","Bộ microRNA đổi theo, chặn thêm một số mRNA ở khâu cuối","Bào tương","microRNA↑|protein đích↓"],
+  ["Hệ quả","Đường huyết cao hơn, viêm nền tăng, sửa chữa DNA chậm lại","Cơ thể","đường huyết↑|viêm nền↑|sửa chữa DNA↓"]],
   g:[
-  ["Tác nhân","Căng thẳng ngắn rồi có hồi phục: ngủ đủ, nghỉ, thở chậm"],
-  ["Trục HPA","Cortisol lên rồi về mức nền trong vài giờ, giữ đúng nhịp ngày đêm"],
-  ["Trong bào tương","Thụ thể GR không bị chiếm liên tục nên vẫn nhạy với tín hiệu"],
-  ["Vào nhân tế bào","Chương trình gen ứng phó stress chỉ bật tạm rồi tắt"],
-  ["Trên DNA","Gen chống stress và gen sửa chữa vẫn được bật đúng lúc"],
-  ["Hệ quả","Gen miễn dịch hoạt động bình thường, không để lại dấu bền"]]},
+  ["Tác nhân","Căng thẳng ngắn rồi có hồi phục: ngủ đủ, nghỉ, thở chậm","Ngoài cơ thể","stress ngắn✓|hồi phục✓"],
+  ["Trục HPA","Cortisol lên rồi về mức nền trong vài giờ, giữ đúng nhịp ngày đêm","Tuyến nội tiết","cortisol↑ rồi về nền✓"],
+  ["Trong bào tương","Thụ thể GR không bị chiếm liên tục nên vẫn nhạy với tín hiệu","Bào tương","thụ thể GR✓|độ nhạy✓"],
+  ["Vào nhân tế bào","Chương trình gen ứng phó stress chỉ bật tạm rồi tắt","Nhân tế bào","gen ứng phó stress✓|tắt lại✓"],
+  ["Trên DNA","Gen chống stress và gen sửa chữa vẫn được bật đúng lúc","Enhancer","gen chống stress✓|gen sửa chữa✓"],
+  ["Hệ quả","Gen miễn dịch hoạt động bình thường, không để lại dấu bền","Cơ thể","miễn dịch✓|không để lại dấu bền✓"]]},
  slp:{b:[
-  ["Hành vi","Thiếu ngủ, ngủ muộn, ánh sáng xanh vào ban đêm"],
-  ["Đồng hồ trung tâm","Nhân trên giao thoa thị (SCN) trong não nhận sai tín hiệu sáng tối"],
-  ["Hormone","Melatonin tiết muộn hơn và ít hơn"],
-  ["Vào nhân tế bào","Cặp yếu tố phiên mã CLOCK–BMAL1 bám vào trình tự E-box lệch pha; PER và CRY phản hồi sai giờ"],
-  ["Trên DNA","Hàng nghìn gen do đồng hồ điều khiển bật sai khung giờ của chúng"],
-  ["Ban đêm","Gen sửa chữa DNA và gen dọn dẹp tế bào không được mở đủ"],
-  ["Hệ quả","Viêm ban ngày tăng, sửa chữa ban đêm giảm, dung nạp đường kém đi"]],
+  ["Hành vi","Thiếu ngủ, ngủ muộn, ánh sáng xanh vào ban đêm","Ngoài cơ thể","thiếu ngủ✓|ánh sáng xanh đêm✓"],
+  ["Đồng hồ trung tâm","Nhân trên giao thoa thị (SCN) trong não nhận sai tín hiệu sáng tối","Não — nhân SCN","tín hiệu sáng tối✗"],
+  ["Hormone","Melatonin tiết muộn hơn và ít hơn","Máu","melatonin↓"],
+  ["Vào nhân tế bào","Cặp yếu tố phiên mã CLOCK–BMAL1 bám vào trình tự E-box lệch pha; PER và CRY phản hồi sai giờ","Nhân tế bào","CLOCK–BMAL1 lệch pha✓|PER↓|CRY↓"],
+  ["Trên DNA","Hàng nghìn gen do đồng hồ điều khiển bật sai khung giờ của chúng","Trình tự E-box","gen bật sai giờ✓"],
+  ["Ban đêm","Gen sửa chữa DNA và gen dọn dẹp tế bào không được mở đủ","Nhân tế bào","gen sửa chữa DNA↓|autophagy↓"],
+  ["Hệ quả","Viêm ban ngày tăng, sửa chữa ban đêm giảm, dung nạp đường kém đi","Cơ thể","viêm↑|dung nạp đường↓"]],
   g:[
-  ["Hành vi","Ngủ đủ, đi ngủ và dậy đúng giờ, tối giảm ánh sáng xanh"],
-  ["Đồng hồ trung tâm","SCN nhận đúng tín hiệu sáng tối và đồng bộ cho toàn cơ thể"],
-  ["Hormone","Melatonin tiết đúng giờ, cortisol lên đúng buổi sáng"],
-  ["Vào nhân tế bào","CLOCK–BMAL1 bám E-box đúng pha, vòng phản hồi PER–CRY chạy tròn 24 giờ"],
-  ["Trên DNA","Mỗi nhóm gen được bật đúng khung giờ của nó"],
-  ["Ban đêm","Gen sửa chữa DNA và gen dọn dẹp được mở mạnh nhất"],
-  ["Hệ quả","Chuyển hoá, miễn dịch và sửa chữa đều chạy đúng nhịp"]]},
+  ["Hành vi","Ngủ đủ, đi ngủ và dậy đúng giờ, tối giảm ánh sáng xanh","Ngoài cơ thể","ngủ đủ✓|đúng giờ✓"],
+  ["Đồng hồ trung tâm","SCN nhận đúng tín hiệu sáng tối và đồng bộ cho toàn cơ thể","Não — nhân SCN","tín hiệu sáng tối✓"],
+  ["Hormone","Melatonin tiết đúng giờ, cortisol lên đúng buổi sáng","Máu","melatonin✓|cortisol sáng✓"],
+  ["Vào nhân tế bào","CLOCK–BMAL1 bám E-box đúng pha, vòng phản hồi PER–CRY chạy tròn 24 giờ","Nhân tế bào","CLOCK–BMAL1 đúng pha✓|PER✓|CRY✓"],
+  ["Trên DNA","Mỗi nhóm gen được bật đúng khung giờ của nó","Trình tự E-box","gen bật đúng giờ✓"],
+  ["Ban đêm","Gen sửa chữa DNA và gen dọn dẹp được mở mạnh nhất","Nhân tế bào","gen sửa chữa DNA↑|autophagy↑"],
+  ["Hệ quả","Chuyển hoá, miễn dịch và sửa chữa đều chạy đúng nhịp","Cơ thể","chuyển hoá✓|miễn dịch✓"]]},
  mov:{b:[
-  ["Hành vi","Ngồi liên tục, cơ gần như không co"],
-  ["Trong cơ","Không tiêu hao ATP nên tỷ lệ AMP trên ATP thấp, AMPK không được bật"],
-  ["Trong bào tương","PGC-1α không được hoạt hoá; NAD⁺ không tăng nên sirtuin kém hoạt động"],
-  ["Vào nhân tế bào","Thiếu yếu tố phiên mã kéo RNA polymerase tới nhóm gen tạo ty thể"],
-  ["Trên đuôi histone","Nhóm HDAC class IIa ở lại trong nhân và gỡ dấu acetyl"],
-  ["Chromatin đổi dạng","Vùng gen chuyển hoá của cơ đóng dần lại"],
-  ["Hệ quả","Ít ty thể, khả năng dùng oxy giảm, mỡ nội tạng tăng"]],
+  ["Hành vi","Ngồi liên tục, cơ gần như không co","Ngoài cơ thể","ngồi lâu✓|cơ co✗"],
+  ["Trong cơ","Không tiêu hao ATP nên tỷ lệ AMP trên ATP thấp, AMPK không được bật","Tế bào cơ","AMP trên ATP↓|AMPK✗"],
+  ["Trong bào tương","PGC-1α không được hoạt hoá; NAD⁺ không tăng nên sirtuin kém hoạt động","Bào tương","PGC-1α✗|NAD⁺↓"],
+  ["Vào nhân tế bào","Thiếu yếu tố phiên mã kéo RNA polymerase tới nhóm gen tạo ty thể","Nhân tế bào","yếu tố phiên mã↓"],
+  ["Trên đuôi histone","Nhóm HDAC class IIa ở lại trong nhân và gỡ dấu acetyl","Đuôi histone","HDAC class IIa✓|acetyl↓"],
+  ["Chromatin đổi dạng","Vùng gen chuyển hoá của cơ đóng dần lại","Chromatin","heterochromatin✓"],
+  ["Hệ quả","Ít ty thể, khả năng dùng oxy giảm, mỡ nội tạng tăng","Cơ thể","ty thể↓|dùng oxy↓|mỡ nội tạng↑"]],
   g:[
-  ["Buổi tập","Cơ co, tiêu hao ATP"],
-  ["Trong cơ","AMP trên ATP tăng nên AMPK bật; canxi nội bào tăng nên CaMK bật"],
-  ["Trong bào tương","PGC-1α được hoạt hoá; NAD⁺ tăng nên SIRT1 hoạt động"],
-  ["Vào nhân tế bào","HDAC class IIa bị đẩy ra khỏi nhân, không gỡ được dấu acetyl nữa"],
-  ["Trên đuôi histone","Dấu acetyl được giữ lại, lực hút giữa histone và DNA giảm"],
-  ["Chromatin đổi dạng","Vùng gen tạo ty thể mở ra ngay trong vài giờ sau buổi tập"],
-  ["Phiên mã","RNA polymerase chạy, mRNA của nhóm gen ty thể tăng lên"],
-  ["Hệ quả","Ty thể mới được tạo, cơ dùng oxy tốt hơn, đường huyết ổn hơn"]]},
+  ["Buổi tập","Cơ co, tiêu hao ATP","Ngoài cơ thể","cơ co✓|ATP↓"],
+  ["Trong cơ","AMP trên ATP tăng nên AMPK bật; canxi nội bào tăng nên CaMK bật","Tế bào cơ","AMP trên ATP↑|AMPK✓|canxi↑|CaMK✓"],
+  ["Trong bào tương","PGC-1α được hoạt hoá; NAD⁺ tăng nên SIRT1 hoạt động","Bào tương","PGC-1α✓|NAD⁺↑|SIRT1✓"],
+  ["Vào nhân tế bào","HDAC class IIa bị đẩy ra khỏi nhân, không gỡ được dấu acetyl nữa","Nhân tế bào","HDAC class IIa✗"],
+  ["Trên đuôi histone","Dấu acetyl được giữ lại, lực hút giữa histone và DNA giảm","Đuôi histone","acetyl↑|lực hút histone–DNA↓"],
+  ["Chromatin đổi dạng","Vùng gen tạo ty thể mở ra ngay trong vài giờ sau buổi tập","Chromatin","euchromatin✓"],
+  ["Phiên mã","RNA polymerase chạy, mRNA của nhóm gen ty thể tăng lên","Gen ty thể","RNA polymerase✓|mRNA↑"],
+  ["Hệ quả","Ty thể mới được tạo, cơ dùng oxy tốt hơn, đường huyết ổn hơn","Cơ thể","ty thể↑|dùng oxy↑|đường huyết✓"]]},
  env:{b:[
-  ["Phơi nhiễm","Khói thuốc, rượu, bụi mịn PM2.5, khí thải"],
-  ["Trong cơ thể","Benzopyren trong khói thuốc gắn thẳng vào DNA; rượu chuyển thành acetaldehyd; bụi mịn và kim loại nặng tạo gốc tự do"],
-  ["Trên DNA","Base bị oxy hoá, mạch đơn và cả mạch kép bị đứt"],
-  ["Báo động trong tế bào","ATM và p53 được bật; PARP1 chạy tới chỗ hỏng và tiêu thụ rất nhiều NAD⁺"],
-  ["Trên đuôi histone","Sirtuin bỏ vị trí đang giữ dấu biểu sinh để chạy tới chỗ hỏng cùng bộ máy sửa chữa"],
-  ["Sau khi sửa xong","Dấu biểu sinh thường không được đặt lại y như cũ — đây chính là trôi dạt biểu sinh"],
-  ["Thêm một đường nữa","Rượu còn chiếm dụng folate nên thiếu luôn nguyên liệu tạo nhóm methyl"],
-  ["Hệ quả","Tuổi sinh học tăng nhanh hơn tuổi khai sinh; sai hỏng tích luỹ dần thành đột biến"]],
+  ["Phơi nhiễm","Khói thuốc, rượu, bụi mịn PM2.5, khí thải","Ngoài cơ thể","khói thuốc✓|rượu✓|bụi mịn PM2.5✓"],
+  ["Trong cơ thể","Benzopyren trong khói thuốc gắn thẳng vào DNA; rượu chuyển thành acetaldehyd; bụi mịn và kim loại nặng tạo gốc tự do","Máu và tế bào","benzopyren✓|acetaldehyd✓|gốc tự do↑"],
+  ["Trên DNA","Base bị oxy hoá, mạch đơn và cả mạch kép bị đứt","Trên DNA","base bị oxy hoá✓|đứt mạch✓"],
+  ["Báo động trong tế bào","ATM và p53 được bật; PARP1 chạy tới chỗ hỏng và tiêu thụ rất nhiều NAD⁺","Nhân tế bào","ATM✓|p53✓|PARP1✓|NAD⁺↓"],
+  ["Trên đuôi histone","Sirtuin bỏ vị trí đang giữ dấu biểu sinh để chạy tới chỗ hỏng cùng bộ máy sửa chữa","Đuôi histone","sirtuin rời vị trí✓"],
+  ["Sau khi sửa xong","Dấu biểu sinh thường không được đặt lại y như cũ — đây chính là trôi dạt biểu sinh","Chromatin","dấu biểu sinh đặt lệch✓"],
+  ["Thêm một đường nữa","Rượu còn chiếm dụng folate nên thiếu luôn nguyên liệu tạo nhóm methyl","Bào tương","folate↓|SAM↓"],
+  ["Hệ quả","Tuổi sinh học tăng nhanh hơn tuổi khai sinh; sai hỏng tích luỹ dần thành đột biến","Cơ thể","tuổi sinh học↑|đột biến↑"]],
   g:[
-  ["Môi trường","Không khói thuốc, rất ít rượu, không khí sạch"],
-  ["Trong cơ thể","Ít gốc tự do và ít chất gắn vào DNA"],
-  ["Trên DNA","Số lần đứt mạch giảm hẳn"],
-  ["Trong nhân tế bào","PARP1 ít phải hoạt động nên NAD⁺ được giữ lại"],
-  ["Trên đuôi histone","Sirtuin ở lại đúng vị trí, tiếp tục giữ dấu biểu sinh"],
-  ["Hệ quả","Bản đồ bật tắt gen giữ được nét, trôi dạt biểu sinh chậm lại"]]},
+  ["Môi trường","Không khói thuốc, rất ít rượu, không khí sạch","Ngoài cơ thể","khói thuốc✗|rượu✗|không khí sạch✓"],
+  ["Trong cơ thể","Ít gốc tự do và ít chất gắn vào DNA","Máu và tế bào","gốc tự do↓"],
+  ["Trên DNA","Số lần đứt mạch giảm hẳn","Trên DNA","đứt mạch↓"],
+  ["Trong nhân tế bào","PARP1 ít phải hoạt động nên NAD⁺ được giữ lại","Nhân tế bào","PARP1↓|NAD⁺✓"],
+  ["Trên đuôi histone","Sirtuin ở lại đúng vị trí, tiếp tục giữ dấu biểu sinh","Đuôi histone","sirtuin giữ vị trí✓"],
+  ["Hệ quả","Bản đồ bật tắt gen giữ được nét, trôi dạt biểu sinh chậm lại","Cơ thể","trôi dạt biểu sinh↓"]]},
  inf:{b:[
-  ["Nguồn viêm","Mỡ nội tạng, nhiễm trùng dai dẳng, thiếu ngủ, căng thẳng kéo dài"],
-  ["Trong máu","TNF-α, IL-6 và CRP tăng nhẹ nhưng kéo dài nhiều năm"],
-  ["Ở màng tế bào","Cytokine gắn vào thụ thể và kích hoạt chuỗi tín hiệu trong bào tương"],
-  ["Trong bào tương","Protein IκB bị phân huỷ, giải phóng yếu tố phiên mã NF-κB"],
-  ["Vào nhân tế bào","NF-κB vào nhân và bám vào enhancer của cả nhóm gen viêm"],
-  ["Trên DNA","Gen viêm mở thường trực; gen sửa chữa DNA và gen miễn dịch bị ép xuống"],
-  ["Khoá lại bằng dấu bền","Promoter của một số gen miễn dịch bị methyl hoá; microRNA viêm tăng"],
-  ["Hệ quả","Viêm nền tuổi già — inflammaging; dấu đã khoá thì khó quay về trạng thái cũ"]],
+  ["Nguồn viêm","Mỡ nội tạng, nhiễm trùng dai dẳng, thiếu ngủ, căng thẳng kéo dài","Cơ thể","mỡ nội tạng↑|thiếu ngủ✓|căng thẳng✓"],
+  ["Trong máu","TNF-α, IL-6 và CRP tăng nhẹ nhưng kéo dài nhiều năm","Máu","TNF-α↑|IL-6↑|CRP↑"],
+  ["Ở màng tế bào","Cytokine gắn vào thụ thể và kích hoạt chuỗi tín hiệu trong bào tương","Màng tế bào","thụ thể cytokine✓"],
+  ["Trong bào tương","Protein IκB bị phân huỷ, giải phóng yếu tố phiên mã NF-κB","Bào tương","IκB✗|NF-κB tự do✓"],
+  ["Vào nhân tế bào","NF-κB vào nhân và bám vào enhancer của cả nhóm gen viêm","Nhân tế bào","NF-κB✓|enhancer gen viêm✓"],
+  ["Trên DNA","Gen viêm mở thường trực; gen sửa chữa DNA và gen miễn dịch bị ép xuống","Enhancer","gen viêm↑|gen sửa chữa↓|gen miễn dịch↓"],
+  ["Khoá lại bằng dấu bền","Promoter của một số gen miễn dịch bị methyl hoá; microRNA viêm tăng","Promoter","methyl hoá↑|microRNA viêm↑"],
+  ["Hệ quả","Viêm nền tuổi già — inflammaging; dấu đã khoá thì khó quay về trạng thái cũ","Cơ thể","viêm nền tuổi già✓"]],
   g:[
-  ["Nền viêm","Ít mỡ nội tạng, ngủ đủ, ăn đủ chất chống oxy hoá"],
-  ["Trong máu","Cytokine chỉ tăng khi thật sự có nhiễm trùng rồi về nền"],
-  ["Trong bào tương","NF-κB chỉ được giải phóng khi cần rồi bị IκB khoá lại"],
-  ["Vào nhân tế bào","Gen viêm bật tạm rồi tắt, không chiếm chỗ lâu dài"],
-  ["Trên DNA","Gen sửa chữa và gen miễn dịch vẫn giữ được vị trí ưu tiên"],
-  ["Hệ quả","Không hình thành dấu methyl bền trên gen miễn dịch"]]},
+  ["Nền viêm","Ít mỡ nội tạng, ngủ đủ, ăn đủ chất chống oxy hoá","Cơ thể","mỡ nội tạng↓|ngủ đủ✓"],
+  ["Trong máu","Cytokine chỉ tăng khi thật sự có nhiễm trùng rồi về nền","Máu","TNF-α↓|IL-6↓"],
+  ["Trong bào tương","NF-κB chỉ được giải phóng khi cần rồi bị IκB khoá lại","Bào tương","IκB✓|NF-κB bị khoá✓"],
+  ["Vào nhân tế bào","Gen viêm bật tạm rồi tắt, không chiếm chỗ lâu dài","Nhân tế bào","gen viêm bật rồi tắt✓"],
+  ["Trên DNA","Gen sửa chữa và gen miễn dịch vẫn giữ được vị trí ưu tiên","Enhancer","gen sửa chữa✓|gen miễn dịch✓"],
+  ["Hệ quả","Không hình thành dấu methyl bền trên gen miễn dịch","Cơ thể","không có dấu methyl bền✓"]]},
  age:{b:[
-  ["Thời gian trôi","Mỗi lần tế bào phân chia và mỗi lần sửa chữa DNA đều để lại một sai lệch rất nhỏ"],
-  ["Trên DNA","Bộ gen nhìn chung mất dần methyl, nhưng riêng các đảo CpG lại bị methyl thêm — hai hướng ngược nhau cùng xảy ra"],
-  ["Trên histone","Lượng histone trong nhân giảm; dấu H3K9me3 và H3K27me3 phân bố lộn xộn"],
-  ["Chromatin đổi dạng","Heterochromatin bị xói mòn, vùng đáng lẽ im lặng vĩnh viễn lại hở ra"],
-  ["Trong tế bào","Tế bào dần không còn nhớ rõ mình thuộc loại tế bào nào"],
-  ["Telomere","Ngắn dần sau mỗi lần phân chia; một số tế bào chuyển sang trạng thái già và tiết chất gây viêm"],
-  ["Hệ quả","Chức năng mô giảm. Theo giả thuyết mất thông tin, đây mới là bản chất của lão hoá chứ không phải đột biến trình tự"]],
+  ["Thời gian trôi","Mỗi lần tế bào phân chia và mỗi lần sửa chữa DNA đều để lại một sai lệch rất nhỏ","Cơ thể","số lần phân chia↑|số lần sửa chữa↑"],
+  ["Trên DNA","Bộ gen nhìn chung mất dần methyl, nhưng riêng các đảo CpG lại bị methyl thêm — hai hướng ngược nhau cùng xảy ra","Đảo CpG","methyl toàn bộ gen↓|methyl đảo CpG↑"],
+  ["Trên histone","Lượng histone trong nhân giảm; dấu H3K9me3 và H3K27me3 phân bố lộn xộn","Histone","lượng histone↓|H3K9me3 lộn xộn✓|H3K27me3 lộn xộn✓"],
+  ["Chromatin đổi dạng","Heterochromatin bị xói mòn, vùng đáng lẽ im lặng vĩnh viễn lại hở ra","Chromatin","heterochromatin xói mòn✓"],
+  ["Trong tế bào","Tế bào dần không còn nhớ rõ mình thuộc loại tế bào nào","Tế bào","bản sắc tế bào↓"],
+  ["Telomere","Ngắn dần sau mỗi lần phân chia; một số tế bào chuyển sang trạng thái già và tiết chất gây viêm","Nhiễm sắc thể","telomere↓|tế bào già↑"],
+  ["Hệ quả","Chức năng mô giảm. Theo giả thuyết mất thông tin, đây mới là bản chất của lão hoá chứ không phải đột biến trình tự","Cơ thể","chức năng mô↓|tuổi sinh học↑"]],
   g:[
-  ["Lựa chọn hằng ngày","Giữ tốt sáu yếu tố phía trên: ăn, ngủ, vận động, căng thẳng, môi trường, viêm"],
-  ["Nguyên liệu","Đủ chất cho nhóm methyl, NAD⁺ không bị cạn"],
-  ["Enzym giữ dấu","Ít tổn thương hơn nên sirtuin ít phải bỏ vị trí đi chữa cháy"],
-  ["Chromatin","Heterochromatin xói mòn chậm hơn, bản đồ bật tắt giữ được nét lâu hơn"],
-  ["Đo được","Tuổi sinh học tính bằng đồng hồ biểu sinh thấp hơn tuổi khai sinh"],
-  ["Cần nói rõ","Đây là làm chậm, không phải đảo ngược. Đảo ngược tuổi tế bào mới chỉ làm được trên động vật thí nghiệm"]]}
+  ["Lựa chọn hằng ngày","Giữ tốt sáu yếu tố phía trên: ăn, ngủ, vận động, căng thẳng, môi trường, viêm","Ngoài cơ thể","sáu yếu tố trên✓"],
+  ["Nguyên liệu","Đủ chất cho nhóm methyl, NAD⁺ không bị cạn","Bào tương","SAM✓|NAD⁺✓"],
+  ["Enzym giữ dấu","Ít tổn thương hơn nên sirtuin ít phải bỏ vị trí đi chữa cháy","Nhân tế bào","sirtuin giữ vị trí✓"],
+  ["Chromatin","Heterochromatin xói mòn chậm hơn, bản đồ bật tắt giữ được nét lâu hơn","Chromatin","heterochromatin giữ nét✓"],
+  ["Đo được","Tuổi sinh học tính bằng đồng hồ biểu sinh thấp hơn tuổi khai sinh","Cơ thể","tuổi sinh học↓"],
+  ["Cần nói rõ","Đây là làm chậm, không phải đảo ngược. Đảo ngược tuổi tế bào mới chỉ làm được trên động vật thí nghiệm","—","làm chậm✓|đảo ngược✗"]]}
 };
+const GN_DIR={"↑":"up","↓":"dn","✓":"ok","✗":"no"};
+function gnChips(where,cs){
+  let o='<div class="gn-mol">';
+  if(where&&where!=="—")o+='<span class="w">📍 '+esc(where)+'</span>';
+  (cs||"").split("|").filter(Boolean).forEach(t=>{
+    const d=t.slice(-1),cl=GN_DIR[d];
+    o+='<span class="m '+(cl||"nu")+'">'+esc(cl?t.slice(0,-1):t)+(cl?'<b>'+d+'</b>':'')+'</span>';});
+  return o+'</div>';
+}
 function gnSteps(id,mode){
   const A=(GN_STEP[id]||{})[mode];if(!A)return"";
   const op=!!ui.gn.so,cur=ui.gn.st==null?-1:ui.gn.st;
@@ -6767,7 +6784,7 @@ function gnSteps(id,mode){
     const on=cur===i;
     o+='<li'+(i===A.length-1?' class="last"':'')+'><i>'+(i+1)+'</i>'
      +'<div><button type="button" class="gn-stb'+(on?" on":"")+'" data-act="gn-st" data-v="'+i+'">'+esc(r[0])+'</button>'
-     +(on?'<span>'+esc(r[1])+'</span>':'')+'</div></li>';});
+     +(on?'<span>'+esc(r[1])+'</span>'+gnChips(r[2],r[3]):'')+'</div></li>';});
   return o+'</ol>';
 }
 
@@ -11640,7 +11657,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v578";
+const APP_BUILD="nhipsong-v579";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

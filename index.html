@@ -1617,6 +1617,17 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-fin{margin:14px 0 4px;padding:12px;border-radius:14px;text-align:center;font-size:12px;line-height:1.6;
   color:#f5d566;border:1px solid rgba(240,200,80,.35);background:linear-gradient(180deg,#19200f,#0d1322)}
 .gn-fin b{color:#fff2bf}
+.gn-dg{padding:2px 0 6px}
+.gn-dgi{display:block;width:100%;padding:0;border:1px solid rgba(72,190,230,.3);border-radius:14px;
+  overflow:hidden;background:#060b14;cursor:zoom-in;box-shadow:0 0 18px rgba(53,208,230,.12)}
+.gn-dgi img{display:block;width:100%;height:auto}
+.gn-dgh{margin:7px 0 14px;text-align:center;font-size:10.5px;color:var(--ink-3)}
+.gn-zo{position:fixed;inset:0;z-index:100000;background:#04070d;display:flex;align-items:center;justify-content:center}
+.gn-zc{width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.gn-zc img{display:block;width:260%;max-width:none;height:auto;margin:0 auto}
+.gn-zx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:36px;height:36px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,18,30,.85);color:#eaf3ff;
+  font-size:15px;line-height:1;cursor:pointer}
 .gn-jo{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--surface)}
 .gn-jim{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0d1117;display:flex;align-items:center;justify-content:center}
 .gn-jim img{width:100%;height:100%;object-fit:cover;display:block;animation:gnKb 18s ease-in-out infinite alternate}
@@ -1737,16 +1748,16 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-sd{border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;padding:9px 10px;margin-top:-1px}
 .gn-sx{flex:none;font-size:11px;color:var(--ink-3,#7A8A84)}
 .gn-sr.on{border-radius:10px 10px 0 0;background:rgba(47,111,208,.07);border-color:rgba(47,111,208,.35)}
-.gn-sc{display:flex;flex-direction:column}
+.gn-scl{display:flex;flex-direction:column}
 .gn-sr{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
 .gn-sr i{font-style:normal;font-size:17px;flex:none;width:22px;text-align:center}
 .gn-st{flex:1 1 auto;min-width:0}
 .gn-st b{display:block;font-size:12.5px}
 .gn-st span{display:block;font-size:10.5px;line-height:1.4;color:var(--ink-3,#7A8A84);margin-top:1px}
 .gn-sa{text-align:center;font-size:12px;color:var(--ink-3,#7A8A84);line-height:1.3}
-.gn-tabs{grid-template-columns:repeat(5,1fr)}
+.gn-tabs{grid-template-columns:repeat(6,1fr)}
 .gn-panel{flex:1 1 58%;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--surface)}
-.gn-tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);flex:none}
+.gn-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);flex:none}
 .gn-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:none;border-right:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:10.5px;cursor:pointer}
 .gn-tabs button:last-child{border-right:none}
 .gn-tabs button i{font-style:normal;font-size:15px;line-height:1}
@@ -6974,6 +6985,14 @@ const GN_KEY=[
  "Nhóm methyl (CH₃) chủ yếu gắn lên cytosine của DNA.",
  "Nhóm acetyl (Ac) chủ yếu gắn lên đuôi histone.",
  "Bật/tắt thường là tăng — giảm mức biểu hiện, không phải công tắc tuyệt đối."];
+function gnZoom(){
+  if(document.getElementById("gn-zo"))return;
+  const z=document.createElement("div");z.id="gn-zo";z.className="gn-zo";
+  z.innerHTML='<div class="gn-zc"><img src="img/so-do-gen.jpg?v='+APP_BUILD+'" alt="Sơ đồ từ thức ăn đến bật tắt gen"></div>'
+   +'<button type="button" class="gn-zx" aria-label="Đóng">✕</button>';
+  z.addEventListener("click",e=>{if(e.target.closest(".gn-zx")||e.target===z)z.remove()});
+  document.body.appendChild(z);
+}
 function gnSteps(id,mode){
   const A=(GN_STEP[id]||{})[mode];if(!A)return"";
   const op=!!ui.gn.so,cur=ui.gn.st==null?-1:ui.gn.st;
@@ -7630,8 +7649,18 @@ function gnTile(ic,lb,act,v,on){return '<button type="button" class="gn-tile'+(o
 
 function gnBody(){
   const G=ui.gn,T=G.tab;
+  if(T==="d"){
+    return '<div class="gn-dg">'
+     +'<button type="button" class="gn-dgi" data-act="gn-zoom"><img src="img/so-do-gen.jpg?v='+APP_BUILD+'" alt="Sơ đồ từ thức ăn đến bật tắt gen"></button>'
+     +'<p class="gn-dgh">Chạm vào ảnh để phóng to và kéo xem từng phần</p>'
+     +'<div class="gn-key"><h4>🎯 4 ý cần nhớ</h4><ol>'
+     +GN_KEY.map(k=>'<li><i></i><span>'+esc(k)+'</span></li>').join("")
+     +'</ol><div class="gn-onoff"><span class="on">ON<em>biểu hiện cao</em></span>'
+     +'<span class="off">OFF<em>biểu hiện thấp</em></span></div></div>'
+     +'<p class="gn-fin">Thức ăn không viết lại trình tự DNA.<br><b>Nó chủ yếu ảnh hưởng cách tế bào đọc các gen sẵn có.</b></p></div>';
+  }
   if(T==="s"){
-    return '<div class="gn-sc">'+GN_SCALE.map((r,i)=>{
+    return '<div class="gn-scl">'+GN_SCALE.map((r,i)=>{
       const op=G.s===i;
       return '<div class="gn-sr'+(op?' on':'')+'" data-act="gn-s" data-v="'+i+'"><i>'+r[0]+'</i><div class="gn-st"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div><span class="gn-sx">'+(op?'▾':'▸')+'</span></div>'
        +(op?'<div class="gn-sd"><figure class="gn-fig">'+gnFig(r[3])+'</figure><p class="gn-p1">'+esc(r[4])+'</p><ul class="gn-ul">'+r[5].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':'')
@@ -7790,7 +7819,7 @@ function gnOpen(){
    +'</div>'
    +'<div class="gn-panel"><div class="gn-bar"><div class="gn-cap" id="gn-cap">Kéo xoay · 2 ngón phóng to · chạm một thành phần để xem giải thích</div>'
    +'<div class="gn-meter"><span>Biểu hiện gen</span><b id="gn-mv">—</b><div class="gn-mbar"><i id="gn-mb"></i></div></div></div><div class="gn-tabs">'
-   +[["s","🪜","Tầng cấu trúc"],["f","🌱","Yếu tố ngoài"],["l","🔧","Lớp điều hoà"],["p","🧩","Thành phần"],["o","➡️","Hệ quả"]]
+   +[["d","🗺","Sơ đồ"],["s","🪜","Tầng cấu trúc"],["f","🌱","Yếu tố ngoài"],["l","🔧","Lớp điều hoà"],["p","🧩","Thành phần"],["o","➡️","Hệ quả"]]
      .map(t=>'<button type="button" data-act="gn-tab" data-v="'+t[0]+'" aria-pressed="'+(t[0]==="f")+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>').join("")
    +'</div><div class="gn-body" id="gn-body"></div></div>';
   document.body.appendChild(d);
@@ -11889,7 +11918,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v589";
+const APP_BUILD="nhipsong-v590";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -14024,6 +14053,7 @@ document.addEventListener("click",e=>{
    case "gn-play":gnPlay();break;
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
+   case "gn-zoom":{gnZoom();break}
    case "gn-tab":{gnStExit();ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
    case "gn-f":{gnStExit();const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";ui.gn.st=-1;
      if(ui.gn.f)gnCmp();else if(ui._gn){ui._gn.compare(false);ui._gn.reset()}

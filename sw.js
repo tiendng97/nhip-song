@@ -1,7 +1,7 @@
 // Nhịp Sống – cho phép mở app khi mất mạng. Ưu tiên bản mới từ mạng, mất mạng thì dùng bản đã lưu.
-const CACHE = "nhipsong-v589";
+const CACHE = "nhipsong-v590";
 const IMG = "nhipsong-img"; // ảnh bài tập: tải khi cần, giữ qua các phiên bản, xoá trong Cài đặt
-const SHELL = ["./", "index.html", "config.js", "shim.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "pizza.jpg"];
+const SHELL = ["./", "index.html", "config.js", "shim.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "pizza.jpg", "img/so-do-gen.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

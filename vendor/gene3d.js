@@ -499,21 +499,76 @@ export async function mount(host,opt){
   function packStep(i,man){pkPrev=pkI;pkI=(i+PK.length)%PK.length;pkMix=0;pkHold=0;insWas=false;
     if(opt.onInset)opt.onInset(-1);if(man)pkAuto=0;if(opt.onPack)opt.onPack(pkI)}
 
+  const CLS=1.16,GCL={
+    pro0:labelSprite('Promoter sạch — polymerase bám được',0x3fae7a,CLS),
+    pro1:labelSprite('Promoter bị phủ CH₃ — bị niêm phong',0xef5da8,CLS),
+    enh1:labelSprite('Yếu tố phiên mã bám enhancer — kéo polymerase tới',0x3fae7a,CLS),
+    enh0:labelSprite('Không còn yếu tố phiên mã bám — gen không được gọi',0xe5533d,CLS),
+    dna0:labelSprite('DNA nguyên vẹn — phiên mã chạy suốt gen',0x3fae7a,CLS),
+    dna1:labelSprite('DNA đứt — phiên mã dừng tại chỗ hỏng',0xe5533d,CLS),
+    mir0:labelSprite('mRNA ra protein bình thường',0x3fae7a,CLS),
+    mir1:labelSprite('microRNA bám vào mRNA — chặn dịch mã',0xe04fb0,CLS)};
+  Object.keys(GCL).forEach(k=>{GCL[k].visible=false;GCL[k].userData.cmpl=1;GCL[k].position.set(1.6,-4.3,0);gene.add(GCL[k])});
+
   /* ---- trạng thái ---- */
   const st={open:1,methyl:0,acetyl:1,tf:1,damage:0,tx:1,mir:0},tg=Object.assign({},st);
   let level='chrom',spin=0,t0=performance.now(),raf=0,dead=false;
   let polT=0,proteins=[],hiK='',spl=0,splT=0,insWas=false;
-  let cmpOn=false;const cmpB={open:.5,ac:.5},cmpA={open:.9,ac:.9};
+  let cmpOn=false,cmpLvl='chrom',cmpTgt='';
+  const cmpB={open:.5,ac:.5,methyl:0,tf:.8,damage:0,mir:0,tx:1},cmpA={open:.9,ac:.9,methyl:0,tf:.8,damage:0,mir:0,tx:1};
+  const CMPLV={histone:'chrom',promoter:'gene',enhancer:'gene',dna:'gene',mrna:'gene'};
   const cmpCam=new T.PerspectiveCamera(42,1,.1,900);
+  const GKEEP={promoter:['promoter','methyl'],enhancer:['enhancer','tf'],dna:['dna','damage'],mrna:['mrna','mir','pol']};
+  let gDims=null;
+  function geneDim(tgt){
+    if(!gDims){gDims=[];gene.traverse(o=>{if(o.isMesh&&o.material&&o.material.color)gDims.push({o,c:o.material.color.getHex()})})}
+    const keep=GKEEP[tgt];
+    gDims.forEach(d=>{
+      const pid=d.o.userData.pid||'',hot=!keep||keep.indexOf(pid)>=0;
+      d.o.material.color.setHex(d.c);
+      if(!hot){d.o.material.color.lerp(new T.Color(0xb9c1cc),.62);d.o.material.transparent=true;d.o.material.opacity=.5;}
+      else{d.o.material.transparent=false;d.o.material.opacity=1;}
+    });
+  }
+  function geneVis(S,now){
+    const sl=!cmpOn;
+    meBalls.forEach((b,i)=>{b.visible=(i+1)/meBalls.length<=(S.methyl||0)*1.02;
+      if(b.visible)b.position.y=1.25+.08*Math.sin(now/420+i);});
+    tfs.forEach((m,i)=>{const on=(i+1)/tfs.length<=(S.tf||0)*1.02;m.visible=on;
+      if(on)m.position.y=1.9+.1*Math.sin(now/500+i*1.3);});
+    tfL.visible=sl&&(S.tf||0)>.1;
+    const show=(S.tx==null?1:S.tx)>.3;
+    pol.visible=show;mrna.visible=show;mL.visible=sl&&show&&polT>.35;polL.visible=sl&&show&&polT>.28;
+    if(show){pol.position.x=-4.6+polT*17;pol.position.y=1.3+.12*Math.sin(now/200);
+      mGeo.setDrawRange(0,Math.max(6,Math.floor(mGeo.index.count*polT)));}
+    const mOn=(S.mir||0)>.12&&show;
+    mirs.forEach((m,i)=>{const on=mOn&&(i+1)/mirs.length<=(S.mir||0)*1.05+.2;m.visible=on;
+      if(on){const t=((now/2600)+i*.25)%1,x=-4.6+t*17*Math.min(1,polT+.2);
+        m.position.set(x,1.6+Math.sin(t*9)*.55+.45,.9+Math.sin(t*6)*.5+.35);}});
+    mirL.visible=sl&&mOn&&(S.mir||0)>.25;
+    dmg.visible=(S.damage||0)>.12;
+    if(cmpOn){Object.keys(GCL).forEach(k=>GCL[k].visible=false);
+      const t=cmpTgt;
+      if(t==='promoter')GCL[(S.methyl||0)>.5?'pro1':'pro0'].visible=true;
+      else if(t==='enhancer')GCL[(S.tf||0)>.5?'enh1':'enh0'].visible=true;
+      else if(t==='dna')GCL[(S.damage||0)>.5?'dna1':'dna0'].visible=true;
+      else if(t==='mrna')GCL[(S.mir||0)>.5?'mir1':'mir0'].visible=true;}
+  }
   function focus(k){hiK=k||''}
   function compare(on,b,a,tgt){
-    cmpOn=!!on;
-    F1.setLbl(!!on);F2.setLbl(!!on);
-    F1.setImpact(on?tgt:'',!!on);F2.setImpact(on?tgt:'',!!on);
+    cmpOn=!!on;cmpTgt=on?(tgt||''):'';
+    cmpLvl=on?(CMPLV[tgt]||'chrom'):'chrom';
+    const fib=cmpLvl==='chrom';
+    F1.setLbl(!!on&&fib);F2.setLbl(!!on&&fib);
+    F1.setImpact(on&&fib?tgt:'',!!on&&fib);F2.setImpact(on&&fib?tgt:'',!!on&&fib);
     if(on){Object.assign(cmpB,b||{});Object.assign(cmpA,a||{});
-      chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=false});setLevel('chrom');}
-    else chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=true});
-    if(opt.onCompare)opt.onCompare(cmpOn,cmpB.open,cmpA.open);
+      chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=false});
+      gene.traverse(o=>{if(o.userData.lbl&&!o.userData.cmpl)o.visible=false});
+      geneDim(fib?null:tgt);setLevel(cmpLvl);}
+    else{chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=true});
+      gene.traverse(o=>{if(o.userData.lbl&&!o.userData.cmpl)o.visible=true});
+      Object.keys(GCL).forEach(k=>GCL[k].visible=false);geneDim(null);}
+    if(opt.onCompare)opt.onCompare(cmpOn,cmpB.open,cmpA.open,cmpLvl);
   }
   function fitA(hw,hh,asp){const vf=cam.fov*Math.PI/360,dv=hh/Math.tan(vf),hf=Math.atan(Math.tan(vf)*asp);
     return Math.max(dv,hw/Math.tan(hf))*1.06}
@@ -587,24 +642,13 @@ export async function mount(host,opt){
     }));
     if(cmpOn){F1.set(cmpB.open);F2.set(cmpA.open);doTails(F1.nucs,cmpB.ac);doTails(F2.nucs,cmpA.ac);}
     else doTails(nucs,st.acetyl);
-    // methyl
-    meBalls.forEach((b,i)=>{b.visible=(i+1)/meBalls.length<=st.methyl*1.02;
-      if(b.visible)b.position.y=1.25+.08*Math.sin(now/420+i);});
-    // yếu tố phiên mã
-    tfs.forEach((m,i)=>{const on=(i+1)/tfs.length<=st.tf*1.02;m.visible=on;
-      if(on)m.position.y=1.9+.1*Math.sin(now/500+i*1.3);});
-    tfL.visible=st.tf>.1;
-    // phiên mã
     const R=rate();
     if(level==='gene'&&st.tx>.3){
       polT+=dt*R*.26;
       if(polT>=1){polT=0;
-        if(Math.random()>st.mir*.9){const p=new T.Mesh(protGeo,protMat);p.position.set(12.5,2.2,1);p.userData.pid='protein';gene.add(p);proteins.push({m:p,t:0});}}
-      pol.visible=true;mrna.visible=true;mL.visible=polT>.35;polL.visible=polT>.28;
-      pol.position.x=-4.6+polT*17;
-      pol.position.y=1.3+.12*Math.sin(now/200);
-      mGeo.setDrawRange(0,Math.max(6,Math.floor(mGeo.index.count*polT)));
-    }else{pol.visible=false;mrna.visible=false;mL.visible=false;polL.visible=false;}
+        if(!cmpOn&&Math.random()>st.mir*.9){const p=new T.Mesh(protGeo,protMat);p.position.set(12.5,2.2,1);p.userData.pid='protein';gene.add(p);proteins.push({m:p,t:0});}}
+    }
+    if(level==='gene'&&!cmpOn)geneVis(st,now);
     proteins=proteins.filter(p=>{p.t+=dt;p.m.position.y+=dt*1.5;p.m.position.x+=dt*.7;
       p.m.material.opacity=1;p.m.scale.setScalar(1+p.t*.25);
       if(p.t>2.2){gene.remove(p.m);return false}return true});
@@ -640,15 +684,10 @@ export async function mount(host,opt){
         if(foldT>=1){holdT+=dt;if(holdT>2.2){trT=0;foldT=0;holdT=0;protL.visible=false;aas.forEach(m=>m.visible=false)}}}
       else protL.visible=false;
     }
-    const mOn=level==='gene'&&st.mir>.12&&st.tx>.3;
-    mirs.forEach((m,i)=>{const on=mOn&&(i+1)/mirs.length<=st.mir*1.05+.2;m.visible=on;
-      if(on){const t=((now/2600)+i*.25)%1,x=-4.6+t*17*Math.min(1,polT+.2);
-        m.position.set(x,1.6+Math.sin(t*9)*.55+.45,.9+Math.sin(t*6)*.5+.35);}});
-    mirL.visible=mOn&&st.mir>.25;
     spl=lerp(spl,splT,Math.min(1,dt*2.2));
     RG.forEach(r=>{const off=(SPL_OFF[r[0]]||0)*spl,thin=/^intron/.test(r[0]);
       regions[r[0]].position.x=r[1]+off;regLbl[r[0]].position.x=r[1]+off;
-      if(thin){regions[r[0]].scale.x=Math.max(.02,1-spl);regLbl[r[0]].visible=spl<.45}
+      if(thin){regions[r[0]].scale.x=Math.max(.02,1-spl);regLbl[r[0]].visible=!cmpOn&&spl<.45}
       });
     trkLine.scale.x=1-.16*spl;
     RG.forEach(r=>{const m=regions[r[0]],
@@ -656,7 +695,6 @@ export async function mount(host,opt){
       m.material.emissive.setHex(r[3]);
       m.material.emissiveIntensity=on?.3+.3*Math.sin(now/230):0;
       m.scale.set(/^intron/.test(r[0])?Math.max(.02,1-spl):1,on?1.3:1,on?1.3:1);});
-    dmg.visible=st.damage>.12;
     if(dmg.visible){dmg.scale.setScalar(1+.14*Math.sin(now/180));dmg.rotation.x=now/900;}
     // quay chậm khi không kéo
     if(!drag)root.rotation.y+=spin;
@@ -664,13 +702,14 @@ export async function mount(host,opt){
     cam.position.set(0,camY+Math.sin(camRX)*camD*.55,Math.cos(camRX)*camD);
     cam.lookAt(0,camY*.25,0);
     ren.autoClear=false;ren.setScissorTest(false);ren.clear();
-    if(cmpOn&&level==='chrom'){
+    if(cmpOn&&(level==='chrom'||level==='gene')){
       const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight,
-        topPad=56,hh=Math.max(60,Math.floor((h-topPad)/2)-1);
-      const d=fitA(16.4,5.0,w/hh);
+        topPad=56,hh=Math.max(60,Math.floor((h-topPad)/2)-1),isG=level==='gene';
+      const d=fitA(isG?13.6:16.4,isG?5.4:5.0,w/hh);
       cmpCam.aspect=w/hh;cmpCam.updateProjectionMatrix();
-      [[h-topPad-hh,0],[h-topPad-hh*2-4,-420]].forEach(v=>{
-        cmpCam.position.set(0,1.2+v[1],d);cmpCam.lookAt(0,.2+v[1],0);
+      [[h-topPad-hh,0,cmpB],[h-topPad-hh*2-4,isG?0:-420,cmpA]].forEach(v=>{
+        if(isG)geneVis(v[2],now);
+        cmpCam.position.set(0,(isG?.6:1.2)+v[1],d);cmpCam.lookAt(0,(isG?-.2:.2)+v[1],0);
         ren.setViewport(0,v[0],w,hh);ren.setScissor(0,v[0],w,hh);ren.setScissorTest(true);
         ren.clear();ren.render(scene,cmpCam);});
       ren.setScissorTest(false);ren.setViewport(0,0,w,h);ren.setScissor(0,0,w,h);

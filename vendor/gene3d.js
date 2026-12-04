@@ -122,12 +122,37 @@ export async function mount(host,opt){
     const rp=[];for(let i=0;i<=22;i++){const t=i/22;rp.push(new T.Vector3(t*5.2,1.3+Math.sin(t*7)*.5,.8+Math.sin(t*5)*.4));}
     const rnaM=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rp),44,.17,6,false),MAT(PAL.mrna,{emissive:PAL.mrna,emissiveIntensity:.2}));
     rnaM.userData.pid='mrna';g.add(rnaM);
+    const IM={me:[],tf:[],dmg:[],mir:[]};
+    for(let i=0;i<4;i++){const m=new T.Mesh(new T.SphereGeometry(.44,14,12),MAT(0xef5da8,{emissive:0xef5da8,emissiveIntensity:.5}));
+      m.userData.pid='methyl';m.userData.grp='me';m.visible=false;g.add(m);IM.me.push(m);}
+    [[-1.6,0x6fc3dd],[1.6,0x8e7cc3]].forEach(d=>{const m=new T.Mesh(new T.SphereGeometry(.84,16,12),MAT(d[1],{emissive:d[1],emissiveIntensity:.25}));
+      m.scale.set(1,.82,.9);m.userData.pid='tf';m.userData.grp='tf';m.visible=false;g.add(m);IM.tf.push(m);m.userData.dx=d[0];});
+    {const m=new T.Mesh(new T.TorusGeometry(.78,.19,8,16,Math.PI*1.4),MAT(0xe5533d,{emissive:0xe5533d,emissiveIntensity:.55}));
+     m.rotation.x=Math.PI/2;m.userData.pid='damage';m.userData.grp='dmg';m.visible=false;g.add(m);IM.dmg.push(m);}
+    for(let i=0;i<3;i++){const m=new T.Mesh(new T.SphereGeometry(.4,12,10),MAT(0xe04fb0,{emissive:0xe04fb0,emissiveIntensity:.5}));
+      m.userData.pid='mir';m.userData.grp='mir';m.visible=false;g.add(m);IM.mir.push(m);}
     const LS=1.18,CL={
       ao:labelSprite('Đuôi histone còn dấu acetyl · DNA nối dài',0x3fae7a,LS),
       ac:labelSprite('Mất dấu acetyl · nucleosome siết sát',0xe5533d,LS),
       co:labelSprite('Gen đọc được · polymerase chạy · mRNA mọc',0x3fae7a,LS),
       cc:labelSprite('Gen bị vùi · polymerase không bám · không mRNA',0xe5533d,LS)};
-    let lblOn=false;
+    let lblOn=false,impT='',dimOn=false;
+    const DIMS=[];
+    const GRPOF=o=>o.userData.grp||(o.userData.pid==='tail'||o.userData.pid==='mark'?'tail':
+      o.userData.pid==='pol'?'pol':o.userData.pid==='mrna'?'rna':o.userData.pid==='dna'?'link':'nuc');
+    const KEEP={histone:['tail'],promoter:['me','gene'],enhancer:['tf','gene'],dna:['dmg','link'],mrna:['mir','rna','pol']};
+    function applyDim(){
+      if(!DIMS.length)g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color)DIMS.push({o,c:o.material.color.getHex()})});
+      const keep=KEEP[impT];
+      DIMS.forEach(d=>{
+        if(d.o.userData.pid==='mark')return;
+        const grp=d.o.userData.grp||GRPOF(d.o),hot=!dimOn||!keep||keep.indexOf(grp)>=0;
+        d.o.material.color.setHex(d.c);
+        if(!hot){d.o.material.color.lerp(new T.Color(0xb9c1cc),.58);d.o.material.transparent=true;d.o.material.opacity=.62;}
+        else{d.o.material.transparent=false;d.o.material.opacity=1;
+          if(dimOn&&keep&&d.o.material.emissive){d.o.material.emissive.setHex(d.c);d.o.material.emissiveIntensity=.22}}
+      });
+    }
     Object.keys(CL).forEach(k=>{CL[k].visible=false;g.add(CL[k])});
     function layout(open){
     const sp=lerp(1.08,5.3,open),zig=lerp(2.2,.08,open);
@@ -151,6 +176,12 @@ export async function mount(host,opt){
     }
     function mark(open){
       const on=open>.52,x=0,y=-lerp(3.4,2.4,open);
+      const nMe=Math.round(4*(1-open)),nTf=Math.round(2*open);
+      IM.me.forEach((m,i)=>{m.visible=impT==='promoter'&&i<nMe;m.position.set(-1.5+i*1.0,y+.72,1.2)});
+      IM.tf.forEach((m,i)=>{m.visible=impT==='enhancer'&&i<nTf;m.position.set(m.userData.dx,y+1.5,1.2)});
+      IM.dmg.forEach(m=>{m.visible=impT==='dna'&&open<.5;m.position.set(-2.8,y+.5,1.0)});
+      IM.mir.forEach((m,i)=>{m.visible=impT==='mrna'&&on;m.position.set(1.8+i*1.4,y+1.4,1.8)});
+      applyDim();
       ['ao','ac','co','cc'].forEach(k=>CL[k].visible=false);
       if(lblOn){CL[on?'ao':'ac'].visible=true;CL[on?'co':'cc'].visible=true;
         CL.ao.position.set(1.6,4.0,0);CL.ac.position.copy(CL.ao.position);
@@ -162,7 +193,9 @@ export async function mount(host,opt){
       rnaM.position.set(x+1.1,y+1.0,1.5);rnaM.visible=on;
     }
     layout(1);mark(1);g.scale.setScalar(.85);
-    return {g,nucs,setLbl(v){lblOn=!!v;mark(last<0?1:last)},set(v){if(Math.abs(v-last)>.012){last=v;layout(v);mark(v)}}};
+    return {g,nucs,setLbl(v){lblOn=!!v;mark(last<0?1:last)},
+      setImpact(t,d){impT=t||'';dimOn=!!d;mark(last<0?1:last)},
+      set(v){if(Math.abs(v-last)>.012){last=v;layout(v);mark(v)}}};
   }
   const F1=makeFiber(),F2=makeFiber();
   const chrom=F1.g,nucs=F1.nucs;root.add(chrom);
@@ -468,14 +501,15 @@ export async function mount(host,opt){
 
   /* ---- trạng thái ---- */
   const st={open:1,methyl:0,acetyl:1,tf:1,damage:0,tx:1,mir:0},tg=Object.assign({},st);
-  let level='chrom',spin=.0022,t0=performance.now(),raf=0,dead=false;
+  let level='chrom',spin=0,t0=performance.now(),raf=0,dead=false;
   let polT=0,proteins=[],hiK='',spl=0,splT=0,insWas=false;
   let cmpOn=false;const cmpB={open:.5,ac:.5},cmpA={open:.9,ac:.9};
   const cmpCam=new T.PerspectiveCamera(42,1,.1,900);
   function focus(k){hiK=k||''}
-  function compare(on,b,a){
+  function compare(on,b,a,tgt){
     cmpOn=!!on;
     F1.setLbl(!!on);F2.setLbl(!!on);
+    F1.setImpact(on?tgt:'',!!on);F2.setImpact(on?tgt:'',!!on);
     if(on){Object.assign(cmpB,b||{});Object.assign(cmpA,a||{});
       chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=false});setLevel('chrom');}
     else chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=true});
@@ -496,13 +530,13 @@ export async function mount(host,opt){
   }
   function setLevel(L){
     level=L;chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');pack.visible=(L==='pack');
-    if(L==='pack'){root.rotation.y=0;spin=.0016;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
+    if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
     if(L!=='gene')splT=0;
     if(L==='pack'){}else
     if(L==='gene'){root.rotation.y=0;spin=0;camT.d=fit(11.6,5.0);camT.y=.1}
     else if(L==='tran'){root.rotation.y=0;spin=0;camT.d=fit(9.8,4.8);camT.y=.2;trT=0;foldT=0;holdT=0}
-    else{spin=.0022;camT.d=fit(13.5,4.8);camT.y=1.4}
+    else{spin=0;camT.d=fit(13.5,4.8);camT.y=1.4}
     if(opt.onLevel)opt.onLevel(L);
   }
   setLevel('chrom');

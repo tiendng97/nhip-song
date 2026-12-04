@@ -1576,6 +1576,17 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-run button{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .gn-run button:last-child{width:32px;padding:0;font-size:15px}
 .gn-arw{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+.gn-cmp{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gn-cmp[hidden]{display:none}
+.gn-cmp span{position:absolute;left:12px;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface)}
+.gn-cmp .a{top:62px}
+.gn-cmp .b{top:calc(50% + 36px)}
+.gn-cmp i{position:absolute;left:0;right:0;top:calc(50% + 28px);border-top:1px dashed var(--line)}
+.gn-pw td{line-height:1.5}
+.gn-pi{display:inline-block;margin-right:6px;font-size:14px;vertical-align:-1px}
+.gn-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.gn-ar{color:var(--ink-3,#7A8A84);margin:0 2px}
+.gn-see{margin-top:9px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:11.5px;line-height:1.45;color:var(--ink-3,#7A8A84)}
 .gn-ins{position:absolute;right:14px;bottom:14px;width:126px;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px}
 .gn-ins[hidden]{display:none}
 .gn-ins b{font-size:10px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:1px 7px;max-width:150px;text-align:center;line-height:1.25}
@@ -6606,6 +6617,18 @@ function gnTgt(tg){
   return '';
 }
 const GN_TGTT={promoter:"Promoter bị gắn CH₃",histone:"Đuôi histone đổi dấu",enhancer:"Yếu tố phiên mã bám enhancer",dna:"DNA bị đứt",mrna:"microRNA chặn mRNA"};
+function gnFlowTable(id,mode){
+  const F=(GN_FLOW[id]||{})[mode];if(!F)return"";
+  const on=F.res===1,rc=on?"#2f9e6f":"#d1402a";
+  return '<table class="gn-t gn-pw"><tbody>'
+   +'<tr><th>Nguồn</th><td><span class="gn-pi">'+F.ic+'</span>'+esc(F.src.join(" "))+'</td></tr>'
+   +'<tr><th>Tín hiệu</th><td><span class="gn-dot" style="background:'+F.sc+'"></span>'+esc(F.sig)+'</td></tr>'
+   +'<tr><th>Bám vào</th><td>'+esc(GN_TGTT[F.tg]||"")+'</td></tr>'
+   +'<tr><th>Kết quả</th><td><b style="color:'+rc+'">Gen '+(on?"BẬT":"TẮT")+'</b> — '+esc(F.rt.join(" "))+'</td></tr>'
+   +'<tr><th>Chromatin</th><td>'+esc(F.bt)+' <span class="gn-ar">→</span> <b style="color:'+rc+'">'+esc(F.at)+'</b></td></tr>'
+   +'</tbody></table>'
+   +'<div class="gn-see">⬆ Mô hình 3D phía trên đang chia đôi: nửa trên là <b>TRƯỚC</b>, nửa dưới là <b>SAU</b></div>';
+}
 function gnFlow(id,mode){
   const F=(GN_FLOW[id]||{})[mode];if(!F)return"";
   const on=F.res===1,rc=on?"#2f9e6f":"#d1402a";
@@ -7243,7 +7266,7 @@ function gnBody(){
      +'<tr><th>Lớp tác động</th><td class="gn-chips">'+f.ly.map(gnChip).join("")+'</td></tr></tbody></table>'
      +'<div class="gn-md"><button type="button" data-act="gn-fm" data-v="g" aria-pressed="'+(G.mode!=="b")+'">✅ Thuận lợi</button>'
      +'<button type="button" data-act="gn-fm" data-v="b" aria-pressed="'+(G.mode==="b")+'">⚠️ Bất lợi</button></div>'
-     +'<figure class="gn-fig gn-flw">'+gnFlow(f.id,G.mode==="b"?"b":"g")+'</figure>'
+     +gnFlowTable(f.id,G.mode==="b"?"b":"g")
      +'<div class="gn-mb '+(G.mode==="b"?"bad":"good")+'"><b>'+esc(m.t)+'</b><ul>'+m.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></div>';
   }
   if(T==="l"){
@@ -7298,9 +7321,16 @@ function gnSync(){
   d.querySelectorAll("[data-act='gn-lv']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===(ui.gn.lv||"chrom"))));
   const pk=d.querySelector("#gn-pk");if(pk)pk.hidden=ui.gn.lv!=="pack";
   if(ui.gn.lv!=="pack"){const iw=d.querySelector("#gn-ins");if(iw)iw.hidden=true;const aw=d.querySelector("#gn-arw");if(aw)aw.innerHTML=""}
-  const rn=d.querySelector(".gn-run");if(rn)rn.style.display=ui.gn.lv==="pack"?"none":"flex";
+  const rn=d.querySelector(".gn-run");if(rn)rn.style.display=(ui.gn.lv==="pack"||(ui.gn.tab==="f"&&ui.gn.f))?"none":"flex";
 }
 function gnApply(s){const a=ui._gn;if(a&&s)a.setState(s)}
+function gnCmp(){
+  const f=GN_F.find(x=>x.id===ui.gn.f),F=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"];
+  if(!ui._gn||!f||!F)return;
+  gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);
+  ui.gn.lv="chrom";
+  ui._gn.compare(true,{open:F.ba[0],ac:F.ba[0]},{open:F.ba[1],ac:F.ba[1]});
+}
 async function gnMount(){
   const host=document.getElementById("gn-host");if(!host)return;
   try{
@@ -7309,6 +7339,8 @@ async function gnMount(){
     host.innerHTML="";
     ui._gn=await M.mount(host,{
       onAnchor:(x,y)=>{gnArrow(x,y)},
+      onCompare:on=>{const c=document.getElementById("gn-cmp");if(c)c.hidden=!on;
+        const d=document.querySelector(".gn-full");if(d){const r=d.querySelector(".gn-run");if(r)r.style.display=on?"none":"flex";}},
       onInset:i=>{const w=document.getElementById("gn-ins"),t=document.getElementById("gn-inst");
         if(!w)return;if(i<0||!GN_PK[i]){w.hidden=true;return}
         w.hidden=false;if(t)t.textContent="🔍 "+GN_PK[i][0];},
@@ -7334,6 +7366,7 @@ function gnOpen(){
    +'<div class="gn-run"><button type="button" data-act="gn-play" id="gn-play">▶ Chạy cả quá trình</button>'
    +'<button type="button" data-act="gn-rs" aria-label="Về mức bình thường">⟲</button></div>'
    +'<svg class="gn-arw" id="gn-arw"></svg>'
+   +'<div class="gn-cmp" id="gn-cmp" hidden><span class="a">TRƯỚC</span><span class="b">SAU</span><i></i></div>'
    +'<div class="gn-ins" id="gn-ins" hidden><b id="gn-inst"></b><div class="gn-ins-c"></div></div>'
    +'<div class="gn-pk" id="gn-pk" hidden><button type="button" data-act="gn-pk" data-v="-1" aria-label="Bậc trước">‹</button><b id="gn-pkt"></b><button type="button" data-act="gn-pk" data-v="1" aria-label="Bậc sau">›</button></div>'
    +'</div>'
@@ -11438,7 +11471,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v567";
+const APP_BUILD="nhipsong-v568";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -13571,12 +13604,14 @@ document.addEventListener("click",e=>{
    case "gn-open":gnOpen();break;
    case "gn-close":gnClose();break;
    case "gn-play":gnPlay();break;
-   case "gn-rs":{gnStop();if(ui._gn)ui._gn.reset();if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
-   case "gn-lv":{gnStop();if(ui._gn)ui._gn.splice(0);ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
-   case "gn-tab":{ui.gn.tab=el.dataset.v;gnSync();break}
-   case "gn-f":{const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";const f=GN_F.find(x=>x.id===ui.gn.f);if(f){gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);if(ui._gn)ui._gn.setLevel(ui.gn.lv="gene")}else if(ui._gn)ui._gn.reset();gnSync();break}
-   case "gn-fm":{ui.gn.mode=el.dataset.v;const f=GN_F.find(x=>x.id===ui.gn.f);if(f)gnApply(ui.gn.mode==="b"?f.b.s:f.g.s);gnSync();break}
-   case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
+   case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
+   case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
+   case "gn-tab":{ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
+   case "gn-f":{const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";
+     if(ui.gn.f)gnCmp();else if(ui._gn){ui._gn.compare(false);ui._gn.reset()}
+     gnSync();break}
+   case "gn-fm":{ui.gn.mode=el.dataset.v;gnCmp();gnSync();break}
+   case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui._gn)ui._gn.compare(false);if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
    case "gn-pk":{if(ui._gn)ui._gn.packStep((ui.gn.pk||0)+(+el.dataset.v),1);break}
    case "gn-s":{const v=+el.dataset.v;ui.gn.s=ui.gn.s===v?-1:v;gnSync();break}
    case "gn-p":{const v=el.dataset.v;ui.gn.p=ui.gn.p===v?"":v;if(ui._gn)ui._gn.focus(ui.gn.p);gnSync();break}

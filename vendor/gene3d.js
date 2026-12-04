@@ -108,18 +108,18 @@ export async function mount(host,opt){
   const root=new T.Group();scene.add(root);
 
   /* ---- mức 1: nhiễm sắc chất ---- */
-  const chrom=new T.Group();root.add(chrom);
-  const NN=7,nucs=[];
-  for(let i=0;i<NN;i++){const n=nucleosome();chrom.add(n);nucs.push(n);}
-  const linkMat=MAT(PAL.bb2);
-  let linkMesh=null;
-  function layoutChrom(open){
-    const sp=lerp(2.25,4.0,open),zig=lerp(1.15,.22,open);
+  const NN=7;
+  function makeFiber(){
+    const g=new T.Group(),nucs=[];let linkMesh=null,last=-9;
+    for(let i=0;i<NN;i++){const n=nucleosome();g.add(n);nucs.push(n);}
+    const linkMat=MAT(PAL.bb2);
+    function layout(open){
+    const sp=lerp(1.5,4.2,open),zig=lerp(1.7,.18,open);
     nucs.forEach((n,i)=>{
       const x=(i-(NN-1)/2)*sp;
       n.position.set(x,(i%2?1:-1)*zig,(i%3-1)*zig*.5);
       n.rotation.set(.3*Math.sin(i*1.7),i*.9,.25*Math.cos(i*1.3));
-      n.scale.setScalar(lerp(.92,1,open));
+      n.scale.setScalar(lerp(.84,1,open));
     });
     const pts=[];
     nucs.forEach((n,i)=>{
@@ -131,14 +131,20 @@ export async function mount(host,opt){
     pts.push(new T.Vector3(nucs[NN-1].position.x+3,nucs[NN-1].position.y,nucs[NN-1].position.z));
     const cur=new T.CatmullRomCurve3(pts);
     if(linkMesh){linkMesh.geometry.dispose();linkMesh.geometry=new T.TubeGeometry(cur,140,.14,6,false);}
-    else{linkMesh=new T.Mesh(new T.TubeGeometry(cur,140,.14,6,false),linkMat);linkMesh.userData.pid='dna';chrom.add(linkMesh);}
+    else{linkMesh=new T.Mesh(new T.TubeGeometry(cur,140,.14,6,false),linkMat);linkMesh.userData.pid='dna';g.add(linkMesh);}
+    }
+    layout(1);g.scale.setScalar(.85);
+    return {g,nucs,set(v){if(Math.abs(v-last)>.012){last=v;layout(v)}}};
   }
-  layoutChrom(1);chrom.scale.setScalar(.85);
+  const F1=makeFiber(),F2=makeFiber();
+  const chrom=F1.g,nucs=F1.nucs;root.add(chrom);
+  F2.g.position.set(0,-420,0);root.add(F2.g);
+  function layoutChrom(v){F1.set(v)}
   [['Nucleosome (DNA quấn quanh histone)',PAL.bb,-3.2,4.4],
    ['DNA nối (linker DNA)',PAL.bb2,7.4,2.6],
    ['Histone — lõi 8 protein',PAL.his,-7.0,-3.5],
    ['Đuôi histone',PAL.tail,7.2,-3.5]].forEach(d=>{
-    const s=labelSprite(d[0],d[1],.6);s.position.set(d[2],d[3],0);chrom.add(s);});
+    const s=labelSprite(d[0],d[1],.6);s.position.set(d[2],d[3],0);s.userData.clbl=1;chrom.add(s);});
 
   /* ---- mức 2: một gen ---- */
   const gene=new T.Group();gene.visible=false;gene.scale.setScalar(.72);root.add(gene);
@@ -436,7 +442,18 @@ export async function mount(host,opt){
   const st={open:1,methyl:0,acetyl:1,tf:1,damage:0,tx:1,mir:0},tg=Object.assign({},st);
   let level='chrom',spin=.0022,t0=performance.now(),raf=0,dead=false;
   let polT=0,proteins=[],hiK='',spl=0,splT=0,insWas=false;
+  let cmpOn=false;const cmpB={open:.5,ac:.5},cmpA={open:.9,ac:.9};
+  const cmpCam=new T.PerspectiveCamera(42,1,.1,900);
   function focus(k){hiK=k||''}
+  function compare(on,b,a){
+    cmpOn=!!on;
+    if(on){Object.assign(cmpB,b||{});Object.assign(cmpA,a||{});
+      chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=false});setLevel('chrom');}
+    else chrom.children.forEach(o=>{if(o.userData.clbl)o.visible=true});
+    if(opt.onCompare)opt.onCompare(cmpOn);
+  }
+  function fitA(hw,hh,asp){const vf=cam.fov*Math.PI/360,dv=hh/Math.tan(vf),hf=Math.atan(Math.tan(vf)*asp);
+    return Math.max(dv,hw/Math.tan(hf))*1.06}
   function splice(v){splT=v?1:0}
   const protGeo=new T.SphereGeometry(.42,12,10),protMat=MAT(PAL.prot,{emissive:PAL.prot,emissiveIntensity:.25});
 
@@ -499,12 +516,14 @@ export async function mount(host,opt){
     if(dead)return;raf=requestAnimationFrame(frame);
     const now=performance.now(),dt=Math.min(.05,(now-t0)/1000);t0=now;
     for(const kk in tg)st[kk]=lerp(st[kk],tg[kk],Math.min(1,dt*3.2));
-    if(Math.abs(st.open-lastOpen)>.012){layoutChrom(st.open);lastOpen=st.open;}
+    if(!cmpOn&&Math.abs(st.open-lastOpen)>.012){layoutChrom(st.open);lastOpen=st.open;}
     // dấu trên đuôi histone
-    nucs.forEach((n,i)=>n.userData.tails.forEach((tp,j)=>{
-      const on=(j+1)/4<=st.acetyl*1.05;tp.visible=on;
-      if(on){tp.material=acMatOf(st.acetyl);tp.scale.setScalar(1+.12*Math.sin(now/300+i+j));}
+    const doTails=(arr,ac)=>arr.forEach((n,i)=>n.userData.tails.forEach((tp,j)=>{
+      const on=(j+1)/4<=ac*1.05;tp.visible=on;
+      if(on){tp.material=acMatOf(ac);tp.scale.setScalar(1+.12*Math.sin(now/300+i+j));}
     }));
+    if(cmpOn){F1.set(cmpB.open);F2.set(cmpA.open);doTails(F1.nucs,cmpB.ac);doTails(F2.nucs,cmpA.ac);}
+    else doTails(nucs,st.acetyl);
     // methyl
     meBalls.forEach((b,i)=>{b.visible=(i+1)/meBalls.length<=st.methyl*1.02;
       if(b.visible)b.position.y=1.25+.08*Math.sin(now/420+i);});
@@ -582,6 +601,19 @@ export async function mount(host,opt){
     cam.position.set(0,camY+Math.sin(camRX)*camD*.55,Math.cos(camRX)*camD);
     cam.lookAt(0,camY*.25,0);
     ren.autoClear=false;ren.setScissorTest(false);ren.clear();
+    if(cmpOn&&level==='chrom'){
+      const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight,
+        topPad=56,hh=Math.max(60,Math.floor((h-topPad)/2)-1);
+      const d=fitA(12.6,4.2,w/hh);
+      cmpCam.aspect=w/hh;cmpCam.updateProjectionMatrix();
+      [[h-topPad-hh,0],[h-topPad-hh*2-4,-420]].forEach(v=>{
+        cmpCam.position.set(0,1.2+v[1],d);cmpCam.lookAt(0,.2+v[1],0);
+        ren.setViewport(0,v[0],w,hh);ren.setScissor(0,v[0],w,hh);ren.setScissorTest(true);
+        ren.clear();ren.render(scene,cmpCam);});
+      ren.setScissorTest(false);ren.setViewport(0,0,w,h);ren.setScissor(0,0,w,h);
+      if(opt.onTick)opt.onTick(R,st);
+      return;
+    }
     ren.render(scene,cam);
     const insOK=level==='pack'&&pkI>0&&pkMix>=.55;
     if(insOK){
@@ -618,7 +650,7 @@ export async function mount(host,opt){
     getState(){return Object.assign({},st)},
     rate,
     reset(){Object.assign(tg,{open:.8,methyl:.25,acetyl:.7,tf:.85,damage:.05,tx:1,mir:.1})},
-    focus,splice,packStep,packCount:PK.length,
+    focus,splice,compare,packStep,packCount:PK.length,
     spin(v){spin=v?.0022:0},
     resize,
     dispose(){dead=true;cancelAnimationFrame(raf);ro&&ro.disconnect();

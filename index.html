@@ -6788,7 +6788,7 @@ function gnChips(where,cs){
 }
 const GN_STRU=/histone|chromatin|promoter|enhancer|DNA|E-box|CpG|Nhân tế bào/i;
 function gnStPause(){if(ui._gnS){clearTimeout(ui._gnS);ui._gnS=0}ui.gn.pl=0}
-function gnStStop(){gnStPause();if(ui.gn.f)gnCmp();gnSync()}
+function gnStStop(){gnStPause();if(ui._gn)ui._gn.focCap('');if(ui.gn.f)gnCmp();gnSync()}
 function gnStPlay(){
   if(ui.gn.pl){gnStStop();return}
   const F=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"],
@@ -6797,12 +6797,16 @@ function gnStPlay(){
   const good0=F.ba[0]>.5,good1=F.ba[1]>.5;
   let kStru=A.findIndex(r=>GN_STRU.test(r[2]||""));if(kStru<0)kStru=A.length-1;
   ui.gn.pl=1;ui.gn.so=1;
-  if(ui._gn)ui._gn.focSingle(F.tg,good0);
+  if(ui._gn)ui._gn.focSingle(F.tg,good0,false);
   const run=i=>{
     if(!ui.gn.pl)return;
-    if(i>=A.length){ui._gnS=setTimeout(()=>gnStStop(),1200);return}
+    if(i>=A.length){if(ui._gn)ui._gn.focCap("Xong — "+(good1?"gen vẫn đọc được":"gen bị tắt"),good1?0x2f9e6f:0xd1402a);
+      ui._gnS=setTimeout(()=>gnStStop(),2200);return}
     ui.gn.st=i;gnSync();
-    if(ui._gn&&i===kStru)ui._gn.focSingle(F.tg,good1);
+    if(ui._gn){
+      ui._gn.focCap((i+1)+"/"+A.length+" · "+A[i][0]+" — "+(A[i][2]||""),i>=kStru?(good1?0x2f9e6f:0xd1402a):0x2f6fd0);
+      if(i===kStru)ui._gn.focGoal(good1);
+    }
     const el=document.querySelector(".gn-stp li.cur");
     if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
     ui._gnS=setTimeout(()=>run(i+1),2600);
@@ -11695,7 +11699,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v580";
+const APP_BUILD="nhipsong-v581";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

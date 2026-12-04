@@ -705,6 +705,12 @@ export async function mount(host,opt){
       else if(t==='mrna')GCL[(S.mir||0)>.5?'mir1':'mir0'].visible=true;}
   }
   function focus(k){hiK=k||''}
+  function focSingle(tgt,good){
+    const was=cmpOn;cmpOn=false;cmpTgt='';
+    if(was&&opt.onCompare)opt.onCompare(false,0,0,'');
+    if(!tgt||!FOC[tgt]){Object.keys(FOC).forEach(k=>FOC[k].g.visible=false);foc.visible=false;return}
+    focSet(tgt,!!good);setLevel('foc');
+  }
   function compare(on,b,a,tgt){
     cmpOn=!!on;cmpTgt=on&&FOC[tgt]?tgt:'';
     if(on&&!cmpTgt)cmpOn=false;
@@ -727,7 +733,7 @@ export async function mount(host,opt){
   }
   function setLevel(L){
     level=L;chrom.visible=(L==='chrom');gene.visible=(L==='gene');tran.visible=(L==='tran');pack.visible=(L==='pack');foc.visible=(L==='foc');
-    if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(12.4,5.4);camT.y=.2}
+    if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(10.6,5.0);camT.y=.1}
     if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
     if(L!=='gene')splT=0;
@@ -895,7 +901,7 @@ export async function mount(host,opt){
     getState(){return Object.assign({},st)},
     rate,
     reset(){Object.assign(tg,{open:.8,methyl:.25,acetyl:.7,tf:.85,damage:.05,tx:1,mir:.1})},
-    focus,splice,compare,packStep,packCount:PK.length,
+    focus,splice,compare,focSingle,packStep,packCount:PK.length,
     spin(v){spin=v?.0022:0},
     resize,
     dispose(){dead=true;cancelAnimationFrame(raf);ro&&ro.disconnect();

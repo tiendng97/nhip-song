@@ -1602,6 +1602,19 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-sth i{flex:none;font-style:normal;font-size:11px;color:var(--ink-3,#7A8A84)}
 .gn-stb{display:block;width:100%;text-align:left;padding:0;border:none;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .gn-stb.on{color:#2f6fd0}
+.gn-sthw{display:flex;align-items:stretch;gap:6px;margin:14px 0 8px}
+.gn-sthw .gn-sth{margin:0;flex:1 1 auto}
+.gn-spl{flex:none;width:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font-size:14px;cursor:pointer}
+.gn-spl.on{border-color:#2f6fd0;background:rgba(47,111,208,.12);color:#2f6fd0}
+.gn-prg{height:4px;border-radius:2px;background:rgba(127,127,127,.18);overflow:hidden;margin:0 0 10px}
+.gn-prg i{display:block;height:100%;background:#2f6fd0;transition:width .4s ease}
+.gn-stp li.cur>i{border-color:#2f6fd0;color:#2f6fd0;background:rgba(47,111,208,.12)}
+@keyframes gnpop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.gn-mol .m,.gn-mol .w{animation:gnpop .35s ease both}
+.gn-mol .m:nth-child(2){animation-delay:.08s}
+.gn-mol .m:nth-child(3){animation-delay:.16s}
+.gn-mol .m:nth-child(4){animation-delay:.24s}
+.gn-mol .m:nth-child(5){animation-delay:.32s}
 .gn-mol{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .gn-mol .w{font-size:10.5px;padding:2px 7px;border-radius:6px;border:1px dashed var(--line);color:var(--ink-3,#7A8A84)}
 .gn-mol .m{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
@@ -6773,16 +6786,41 @@ function gnChips(where,cs){
     o+='<span class="m '+(cl||"nu")+'">'+esc(cl?t.slice(0,-1):t)+(cl?'<b>'+d+'</b>':'')+'</span>';});
   return o+'</div>';
 }
+const GN_STRU=/histone|chromatin|promoter|enhancer|DNA|E-box|CpG|Nhân tế bào/i;
+function gnStPause(){if(ui._gnS){clearTimeout(ui._gnS);ui._gnS=0}ui.gn.pl=0}
+function gnStStop(){gnStPause();if(ui.gn.f)gnCmp();gnSync()}
+function gnStPlay(){
+  if(ui.gn.pl){gnStStop();return}
+  const F=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"],
+        A=(GN_STEP[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"];
+  if(!F||!A)return;
+  const good0=F.ba[0]>.5,good1=F.ba[1]>.5;
+  let kStru=A.findIndex(r=>GN_STRU.test(r[2]||""));if(kStru<0)kStru=A.length-1;
+  ui.gn.pl=1;ui.gn.so=1;
+  if(ui._gn)ui._gn.focSingle(F.tg,good0);
+  const run=i=>{
+    if(!ui.gn.pl)return;
+    if(i>=A.length){ui._gnS=setTimeout(()=>gnStStop(),1200);return}
+    ui.gn.st=i;gnSync();
+    if(ui._gn&&i===kStru)ui._gn.focSingle(F.tg,good1);
+    const el=document.querySelector(".gn-stp li.cur");
+    if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+    ui._gnS=setTimeout(()=>run(i+1),2600);
+  };
+  ui._gnS=setTimeout(()=>run(0),420);
+}
 function gnSteps(id,mode){
   const A=(GN_STEP[id]||{})[mode];if(!A)return"";
   const op=!!ui.gn.so,cur=ui.gn.st==null?-1:ui.gn.st;
-  let o='<button type="button" class="gn-sth" data-act="gn-so" aria-expanded="'+op+'">'
-   +'<span>Diễn biến từng bước</span><em>'+A.length+' bước</em><i>'+(op?"▾":"▸")+'</i></button>';
+  let o='<div class="gn-sthw"><button type="button" class="gn-sth" data-act="gn-so" aria-expanded="'+op+'">'
+   +'<span>Diễn biến từng bước</span><em>'+A.length+' bước</em><i>'+(op?"▾":"▸")+'</i></button>'
+   +(op?'<button type="button" class="gn-spl'+(ui.gn.pl?" on":"")+'" data-act="gn-sp">'+(ui.gn.pl?"⏹":"▶")+'</button>':'')+'</div>';
   if(!op)return o;
+  if(ui.gn.pl)o+='<div class="gn-prg"><i style="width:'+Math.round(((ui.gn.st+1)/A.length)*100)+'%"></i></div>';
   o+='<ol class="gn-stp">';
   A.forEach((r,i)=>{
     const on=cur===i;
-    o+='<li'+(i===A.length-1?' class="last"':'')+'><i>'+(i+1)+'</i>'
+    o+='<li class="'+(i===A.length-1?"last ":"")+(on?"cur":"")+'"><i>'+(i+1)+'</i>'
      +'<div><button type="button" class="gn-stb'+(on?" on":"")+'" data-act="gn-st" data-v="'+i+'">'+esc(r[0])+'</button>'
      +(on?'<span>'+esc(r[1])+'</span>'+gnChips(r[2],r[3]):'')+'</div></li>';});
   return o+'</ol>';
@@ -7592,7 +7630,7 @@ function gnStep(i){
 function gnPlay(){if(ui.gnRun){gnStop();return}
   ui.gnRun=1;const b=document.getElementById("gn-play");if(b)b.textContent="⏹ Dừng";
   ui.gn.f="";ui.gn.l="";gnSync();gnStep(0)}
-function gnClose(){gnStop();try{ui._gn&&ui._gn.dispose()}catch(e){}ui._gn=null;
+function gnClose(){gnStop();gnStPause();try{ui._gn&&ui._gn.dispose()}catch(e){}ui._gn=null;
   document.querySelectorAll(".gn-full").forEach(x=>x.remove());document.body.style.overflow=""}
 
 const EM_F=[["emb","🧬","Phôi học & IVF",["his","ind","oo","sp","fert","cult","sel","cryo","et","qc","child"]],["sleep","😴","Giấc ngủ",["sl_dur","sl_ins"]],["move","🏃","Vận động",["mv_gl","mv_aer","mv_vig","mv_str","mv_mood"]],["food","🥗","Dinh dưỡng",["nu_if","nu_pat","nu_wt"]],["mind","🧠","Tâm lý & hạnh phúc",["ps_att","ps_inc"]],["fin","💰","Tài chính & đầu tư",["fi_beh","fi_sav"]],["learn","📖","Học & ghi nhớ",["le_tech","le_ai"]],["work","🏥","Làm việc & an toàn",["wk_team","wk_safe","wk_ai"]],["age","⏳","Lão hoá & tuổi thọ",["ag_rep","ag_clk","ag_life"]]];
@@ -11657,7 +11695,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v579";
+const APP_BUILD="nhipsong-v580";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -13792,16 +13830,17 @@ document.addEventListener("click",e=>{
    case "gn-play":gnPlay();break;
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
-   case "gn-tab":{ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
-   case "gn-f":{const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";
+   case "gn-tab":{gnStPause();ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
+   case "gn-f":{gnStPause();const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";ui.gn.st=-1;
      if(ui.gn.f)gnCmp();else if(ui._gn){ui._gn.compare(false);ui._gn.reset()}
      gnSync();break}
-   case "gn-fm":{ui.gn.mode=el.dataset.v;ui.gn.st=-1;gnCmp();gnSync();break}
+   case "gn-fm":{gnStPause();ui.gn.mode=el.dataset.v;ui.gn.st=-1;gnCmp();gnSync();break}
    case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui._gn)ui._gn.compare(false);if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
    case "gn-pk":{if(ui._gn)ui._gn.packStep((ui.gn.pk||0)+(+el.dataset.v),1);break}
    case "gn-s":{const v=+el.dataset.v;ui.gn.s=ui.gn.s===v?-1:v;gnSync();break}
    case "gn-so":{ui.gn.so=!ui.gn.so;gnSync();break}
-   case "gn-st":{const v=+el.dataset.v;ui.gn.st=ui.gn.st===v?-1:v;gnSync();break}
+   case "gn-st":{const v=+el.dataset.v;gnStPause();ui.gn.st=ui.gn.st===v?-1:v;gnSync();break}
+   case "gn-sp":{gnStPlay();break}
    case "gn-p":{const v=el.dataset.v;ui.gn.p=ui.gn.p===v?"":v;if(ui._gn)ui._gn.focus(ui.gn.p);gnSync();break}
    case "em-f":ui.emF=el.dataset.v;ui.emS="";ui.emC="";ui.emA="";render();break;
    case "em-s":ui.emS=el.dataset.v;ui.emC="";ui.emA="";render();break;

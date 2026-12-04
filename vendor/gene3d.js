@@ -545,12 +545,13 @@ export async function mount(host,opt){
    const meT=[];[0,2,4].forEach(i=>{const t=lbT('CH₃',0xef5da8,-7.5+i*.95,.45,1.3);g.add(t);meT.push(t)});
    const dn=enz(-5.2,2.0,1.5,0xef5da8);dn.userData.pid='methyl';g.add(dn);
    const dnL=lbF('DNMT gắn CH₃ lên promoter',0xef5da8,-4.0,3.3);g.add(dnL);
-   const no=xMark(-1.4,.3);g.add(no);
+   const polC=polBall(1.5);polC.position.set(-.4,2.7,1.0);g.add(polC);
+   const no=xMark(-.4,2.7);no.position.z=2.4;g.add(no);
    const noL=lbF('Không bám được → không mRNA',0xe5533d,4.6,-3.5);g.add(noL);
    const blk=new T.Mesh(new T.BoxGeometry(6.0,.4,2.2),MAT(0xe5533d,{emissive:0xe5533d,emissiveIntensity:.3}));
    blk.position.set(-5.2,-.15,.9);g.add(blk);
    const blkL=lbF('Lớp CH₃ bịt kín chỗ polymerase phải bám',0xe5533d,-3.6,-5.0);g.add(blkL);
-   F.on=[pol,rna,polL];F.off=[...me,...meT,dn,dnL,no,noL,blk,blkL];}
+   F.on=[pol,rna,polL];F.off=[...me,...meT,dn,dnL,polC,no,noL,blk,blkL];}
 
   /* B. dấu acetyl trên đuôi histone — cơ chế điện tích */
   {const g=focGrp('histone'),F=FOC.histone,CX=-4.0;
@@ -646,9 +647,10 @@ export async function mount(host,opt){
    const brkL=lbF('Mạch DNA đứt',0xe5533d,-.2,-3.5);g.add(brkL);
    const parp=enz(0,2.0,1.4,0xd6418c);parp.userData.pid='damage';g.add(parp);
    const parpL=lbF('PARP1 + bộ máy sửa chữa tới',0xd6418c,-1.6,3.3);g.add(parpL);
-   const no=xMark(-2.0,.4);g.add(no);
+   const polC=polBall(1.45);polC.position.set(-3.6,2.5,1.0);g.add(polC);
+   const no=xMark(-3.6,2.5);no.position.z=2.4;g.add(no);
    const noL=lbF('Phiên mã dừng tại chỗ hỏng',0xe5533d,5.6,-3.5);g.add(noL);
-   F.on=[dM,pol,rna,polL,okL];F.off=[brk,brkL,parp,parpL,no,noL];}
+   F.on=[dM,pol,rna,polL,okL];F.off=[brk,brkL,parp,parpL,polC,no,noL];}
 
   function focSet(tgt,good){
     Object.keys(FOC).forEach(k=>{FOC[k].g.visible=(k===tgt)});

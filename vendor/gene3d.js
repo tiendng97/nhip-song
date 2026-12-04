@@ -621,7 +621,7 @@ export async function mount(host,opt){
     if(cmpOn&&level==='chrom'){
       const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight,
         topPad=56,hh=Math.max(60,Math.floor((h-topPad)/2)-1);
-      const d=fitA(12.6,4.2,w/hh);
+      const d=fitA(16.4,5.0,w/hh);
       cmpCam.aspect=w/hh;cmpCam.updateProjectionMatrix();
       [[h-topPad-hh,0],[h-topPad-hh*2-4,-420]].forEach(v=>{
         cmpCam.position.set(0,1.2+v[1],d);cmpCam.lookAt(0,.2+v[1],0);

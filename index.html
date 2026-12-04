@@ -1606,8 +1606,10 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-sthw .gn-sth{margin:0;flex:1 1 auto}
 .gn-spl{flex:none;width:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font-size:14px;cursor:pointer}
 .gn-spl.on{border-color:#2f6fd0;background:rgba(47,111,208,.12);color:#2f6fd0}
-.gn-prg{height:4px;border-radius:2px;background:rgba(127,127,127,.18);overflow:hidden;margin:0 0 10px}
-.gn-prg i{display:block;height:100%;background:#2f6fd0;transition:width .4s ease}
+.gn-prg{display:flex;gap:3px;margin:0 0 11px}
+.gn-prg .sg{flex:1 1 0;height:9px;border:none;padding:0;border-radius:3px;background:rgba(127,127,127,.2);cursor:pointer}
+.gn-prg .sg.on{background:rgba(47,111,208,.45)}
+.gn-prg .sg.cur{background:#2f6fd0;box-shadow:0 0 0 2px rgba(47,111,208,.25)}
 .gn-stp li.cur>i{border-color:#2f6fd0;color:#2f6fd0;background:rgba(47,111,208,.12)}
 @keyframes gnpop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .gn-mol .m,.gn-mol .w{animation:gnpop .35s ease both}
@@ -6788,7 +6790,35 @@ function gnChips(where,cs){
 }
 const GN_STRU=/histone|chromatin|promoter|enhancer|DNA|E-box|CpG|Nhân tế bào/i;
 function gnStPause(){if(ui._gnS){clearTimeout(ui._gnS);ui._gnS=0}ui.gn.pl=0}
-function gnStStop(){gnStPause();if(ui._gn)ui._gn.focCap('');if(ui.gn.f)gnCmp();gnSync()}
+function gnStStop(){gnStPause();gnSync()}
+function gnStExit(){gnStPause();ui.gn.st=-1;ui._gnPK='';if(ui._gn)ui._gn.focCap('');if(ui.gn.f)gnCmp();}
+const GN_CDIR={"↑":0xc9821c,"↓":0x2f6fd0,"✓":0x2f9e6f,"✗":0xd1402a};
+function gnPathItems(A,kStru){
+  return A.map((r,i)=>{
+    const cs=(r[3]||"").split("|").filter(Boolean).slice(0,4);
+    return {t:(i+1)+". "+r[0],w:"📍 "+(r[2]||""),c:cs,
+      cc:cs.map(x=>GN_CDIR[x.slice(-1)]||0x6b7785),
+      col:i<kStru?0x6fc3dd:0xa86ed6};});
+}
+function gnStepAt(i,noScroll){
+  const F=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"],
+        A=(GN_STEP[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"];
+  if(!F||!A||!A[i])return;
+  const good0=F.ba[0]>.5,good1=F.ba[1]>.5;
+  let kStru=A.findIndex(r=>GN_STRU.test(r[2]||""));if(kStru<0)kStru=A.length-1;
+  ui.gn.st=i;
+  if(ui._gn){
+    if(i<kStru){
+      if(ui._gnPK!==ui.gn.f+ui.gn.mode){ui._gnPK=ui.gn.f+ui.gn.mode;ui._gn.pathLoad(gnPathItems(A,kStru))}
+      ui._gn.focSingle("",false);ui._gn.focCap("");ui._gn.pathAt(i);
+    }else{
+      ui._gn.focSingle(F.tg,good1,true);
+      ui._gn.focCap((i+1)+"/"+A.length+" · "+A[i][0]+" — "+(A[i][2]||""),good1?0x2f9e6f:0xd1402a);
+    }
+  }
+  gnSync();
+  if(!noScroll){const el=document.querySelector(".gn-stp li.cur");if(el)el.scrollIntoView({block:"center",behavior:"smooth"})}
+}
 function gnStPlay(){
   if(ui.gn.pl){gnStStop();return}
   const F=(GN_FLOW[ui.gn.f]||{})[ui.gn.mode==="b"?"b":"g"],
@@ -6796,22 +6826,15 @@ function gnStPlay(){
   if(!F||!A)return;
   const good0=F.ba[0]>.5,good1=F.ba[1]>.5;
   let kStru=A.findIndex(r=>GN_STRU.test(r[2]||""));if(kStru<0)kStru=A.length-1;
-  ui.gn.pl=1;ui.gn.so=1;
-  if(ui._gn)ui._gn.focSingle(F.tg,good0,false);
+  ui.gn.pl=1;ui.gn.so=1;ui._gnPK="";
   const run=i=>{
     if(!ui.gn.pl)return;
     if(i>=A.length){if(ui._gn)ui._gn.focCap("Xong — "+(good1?"gen vẫn đọc được":"gen bị tắt"),good1?0x2f9e6f:0xd1402a);
-      ui._gnS=setTimeout(()=>gnStStop(),2200);return}
-    ui.gn.st=i;gnSync();
-    if(ui._gn){
-      ui._gn.focCap((i+1)+"/"+A.length+" · "+A[i][0]+" — "+(A[i][2]||""),i>=kStru?(good1?0x2f9e6f:0xd1402a):0x2f6fd0);
-      if(i===kStru)ui._gn.focGoal(good1);
-    }
-    const el=document.querySelector(".gn-stp li.cur");
-    if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+      ui.gn.pl=0;gnSync();return}
+    gnStepAt(i);
     ui._gnS=setTimeout(()=>run(i+1),2600);
   };
-  ui._gnS=setTimeout(()=>run(0),420);
+  ui._gnS=setTimeout(()=>run(ui.gn.st>=0&&ui.gn.st<A.length-1?ui.gn.st+1:0),380);
 }
 function gnSteps(id,mode){
   const A=(GN_STEP[id]||{})[mode];if(!A)return"";
@@ -6820,7 +6843,7 @@ function gnSteps(id,mode){
    +'<span>Diễn biến từng bước</span><em>'+A.length+' bước</em><i>'+(op?"▾":"▸")+'</i></button>'
    +(op?'<button type="button" class="gn-spl'+(ui.gn.pl?" on":"")+'" data-act="gn-sp">'+(ui.gn.pl?"⏹":"▶")+'</button>':'')+'</div>';
   if(!op)return o;
-  if(ui.gn.pl)o+='<div class="gn-prg"><i style="width:'+Math.round(((ui.gn.st+1)/A.length)*100)+'%"></i></div>';
+  o+='<div class="gn-prg">'+A.map((r,i)=>'<button type="button" class="sg'+(i<=ui.gn.st?" on":"")+(i===ui.gn.st?" cur":"")+'" data-act="gn-sg" data-v="'+i+'" aria-label="Bước '+(i+1)+'"></button>').join("")+'</div>';
   o+='<ol class="gn-stp">';
   A.forEach((r,i)=>{
     const on=cur===i;
@@ -11699,7 +11722,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v581";
+const APP_BUILD="nhipsong-v582";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -13834,17 +13857,18 @@ document.addEventListener("click",e=>{
    case "gn-play":gnPlay();break;
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
-   case "gn-tab":{gnStPause();ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
-   case "gn-f":{gnStPause();const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";ui.gn.st=-1;
+   case "gn-tab":{gnStExit();ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
+   case "gn-f":{gnStExit();const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";ui.gn.st=-1;
      if(ui.gn.f)gnCmp();else if(ui._gn){ui._gn.compare(false);ui._gn.reset()}
      gnSync();break}
-   case "gn-fm":{gnStPause();ui.gn.mode=el.dataset.v;ui.gn.st=-1;gnCmp();gnSync();break}
+   case "gn-fm":{gnStExit();ui.gn.mode=el.dataset.v;ui.gn.st=-1;gnCmp();gnSync();break}
    case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui._gn)ui._gn.compare(false);if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
    case "gn-pk":{if(ui._gn)ui._gn.packStep((ui.gn.pk||0)+(+el.dataset.v),1);break}
    case "gn-s":{const v=+el.dataset.v;ui.gn.s=ui.gn.s===v?-1:v;gnSync();break}
-   case "gn-so":{ui.gn.so=!ui.gn.so;gnSync();break}
-   case "gn-st":{const v=+el.dataset.v;gnStPause();ui.gn.st=ui.gn.st===v?-1:v;gnSync();break}
+   case "gn-so":{ui.gn.so=!ui.gn.so;if(!ui.gn.so)gnStExit();gnSync();break}
+   case "gn-st":{const v=+el.dataset.v;gnStPause();if(ui.gn.st===v){ui.gn.st=-1;gnSync()}else gnStepAt(v,true);break}
    case "gn-sp":{gnStPlay();break}
+   case "gn-sg":{gnStPause();gnStepAt(+el.dataset.v,true);break}
    case "gn-p":{const v=el.dataset.v;ui.gn.p=ui.gn.p===v?"":v;if(ui._gn)ui._gn.focus(ui.gn.p);gnSync();break}
    case "em-f":ui.emF=el.dataset.v;ui.emS="";ui.emC="";ui.emA="";render();break;
    case "em-s":ui.emS=el.dataset.v;ui.emC="";ui.emA="";render();break;

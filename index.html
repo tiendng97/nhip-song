@@ -1577,6 +1577,25 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-run button:last-child{width:32px;padding:0;font-size:15px}
 .gn-arw{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .gn-ann{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gn-jo{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--surface)}
+.gn-jim{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0d1117;display:flex;align-items:center;justify-content:center}
+.gn-jim img{width:100%;height:100%;object-fit:cover;display:block;animation:gnKb 18s ease-in-out infinite alternate}
+@keyframes gnKb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.gn-jna{color:#9aa7b4;font-size:12px;text-align:center;line-height:1.7}
+.gn-jtag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.92);color:#1d2430}
+.gn-jrail{display:flex;align-items:center;gap:3px;padding:7px 8px;border-bottom:1px solid var(--line,#e6eae8)}
+.gn-jrail i{flex:1 1 auto;height:2px;background:var(--line,#e6eae8);border-radius:2px}
+.gn-jrail .s{display:flex;align-items:center;gap:3px;font-size:9.5px;color:var(--ink-3,#7A8A84);white-space:nowrap}
+.gn-jrail .s b{font-size:12px;font-weight:400;filter:grayscale(1);opacity:.5}
+.gn-jrail .s.done{color:var(--ink-3,#7A8A84)}
+.gn-jrail .s.done b{filter:none;opacity:.85}
+.gn-jrail .s.cur{color:#2f8fd0;font-weight:600}
+.gn-jrail .s.cur b{filter:none;opacity:1;font-size:14px}
+.gn-jtx{padding:8px 10px 10px}
+.gn-jtx p{margin:0 0 6px;font-size:11.5px;line-height:1.45;color:var(--ink,#22302c)}
+.gn-jch{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.gn-jch span{font-size:9.5px;padding:3px 7px;border-radius:7px;background:var(--chip,#eef3f1);color:var(--ink-2,#485954)}
+.gn-jtx small{font-size:8.5px;color:var(--ink-3,#7A8A84);line-height:1.4;display:block}
 .gn-ann svg{position:absolute;left:0;top:0}
 .gn-al{position:absolute;max-width:104px;font-size:9.5px;line-height:1.25;padding:3px 6px;border-radius:7px;border:1px solid;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .gn-al.l{left:8px;text-align:left}
@@ -6797,7 +6816,7 @@ function gnChips(where,cs){
 const GN_STRU=/histone|chromatin|promoter|enhancer|DNA|E-box|CpG|Đảo CpG/i;
 function gnStPause(){if(ui._gnS){clearTimeout(ui._gnS);ui._gnS=0}ui.gn.pl=0}
 function gnStStop(){gnStPause();gnSync()}
-function gnStExit(){gnStPause();ui.gn.st=-1;ui._gnPK='';if(ui._gn)ui._gn.focCap('');if(ui.gn.f)gnCmp();}
+function gnStExit(){gnStPause();ui.gn.st=-1;ui._gnPK='';gnJouHide();if(ui._gn)ui._gn.focCap('');if(ui.gn.f)gnCmp();}
 const GN_CDIR={"↑":["#c9821c","#fdf1e1"],"↓":["#2f6fd0","#e8f0fc"],"✓":["#2f9e6f","#e6f6ee"],"✗":["#d1402a","#fbeae7"]};
 const GN_WIC={"Máu":"🩸","Máu và tế bào":"🩸","Tuyến nội tiết":"🧠","Màng tế bào":"🚪","Bào tương":"🧪",
  "Nhân tế bào":"🧫","Tế bào cơ":"💪","Não — nhân SCN":"🧠","Trình tự E-box":"🧬","Trên DNA":"🧬",
@@ -6812,6 +6831,60 @@ function gnPathItems(A,kStru,fic){
     return {t:(i+1)+". "+r[0],w:w,d:r[1]||"",c:cs,
       ic:(w==="Ngoài cơ thể"?fic:GN_WIC[w])||"•",
       col:i<kStru?0x2f8fd0:0xa86ed6};});
+}
+
+/* ===== Chặng ngoài nhân: dùng ảnh thật ===== */
+const GN_JOU=[
+ {ic:"🍽️",n:"Bữa ăn",f:"Healthy food.jpg",
+  cr:["Wikimedia Commons","phạm vi công cộng"],
+  cap:"Thức ăn là nguồn nguyên liệu duy nhất để tế bào lấy nhóm methyl, acetyl và năng lượng",
+  ch:["Tinh bột → đường","Đạm → axit amin","Chất béo → axit béo","Vi chất: B9, B12, choline"]},
+ {ic:"🩸",n:"Vào máu",f:"SEM blood cells.jpg",
+  cr:["Bruce Wetzel và Harry Schaefer — National Cancer Institute (Viện Ung thư Quốc gia Mỹ)","phạm vi công cộng"],
+  cap:"Ảnh hiển vi điện tử quét máu người: hồng cầu hình đĩa lõm hai mặt, bạch cầu và tiểu cầu",
+  ch:["Đường vào máu → insulin","Axit amin đi khắp cơ thể","Máu đưa chất tới từng tế bào"]},
+ {ic:"🧪",n:"Vào bào tương",f:"FluorescentCells.jpg",
+  cr:["National Institutes of Health (Viện Y tế Quốc gia Mỹ) — ảnh mẫu ImageJ","phạm vi công cộng"],
+  cap:"Ảnh huỳnh quang tế bào thật: nhân nhuộm xanh lam, khung vi ống xanh lá, sợi actin đỏ",
+  ch:["Chất qua màng vào bào tương","Ty thể sinh NAD⁺ và acetyl-CoA","Chu trình một-carbon tạo SAM"]},
+ {ic:"🧫",n:"Vào nhân",f:"Micrograph of a cell nucleus.png",
+  cr:["National Institute of General Medical Sciences (Viện Khoa học Y học Đại cương Mỹ)","phạm vi công cộng"],
+  cap:"Ảnh hiển vi nhân một tế bào — nơi chứa DNA quấn quanh histone",
+  ch:["SAM mang nhóm methyl vào nhân","Acetyl-CoA mang nhóm acetyl vào nhân","Chạm tới chromatin"]}];
+let GN_JID=0;
+function gnJouShow(k){
+  k=Math.max(0,Math.min(3,k|0));
+  const st=document.querySelector(".gn-full .gn-stage");if(!st)return;
+  const host=st.querySelector(".gn-host"),an=st.querySelector("#gn-ann");
+  if(host)host.style.visibility="hidden";
+  if(an)an.innerHTML="";
+  let d=st.querySelector("#gn-jo");
+  if(!d){d=document.createElement("div");d.id="gn-jo";d.className="gn-jo";st.appendChild(d)}
+  if(d.dataset.k===String(k)){d.style.display="";return}
+  d.dataset.k=String(k);d.style.display="";
+  const J=GN_JOU[k],id="gnjo"+(++GN_JID),f=encodeURIComponent(J.f);
+  d.innerHTML=
+    '<div class="gn-jim" id="'+id+'"><img alt="'+esc(J.cap)+'" referrerpolicy="no-referrer" '
+     +'src="https://en.wikipedia.org/wiki/Special:FilePath/'+f+'?width=1000" '
+     +'onerror="gnJoFail(\''+id+'\','+k+')">'
+     +'<span class="gn-jtag">'+J.ic+' '+esc(J.n)+'</span></div>'
+   +'<div class="gn-jrail">'+GN_JOU.map((x,i)=>
+      '<span class="s'+(i===k?" cur":(i<k?" done":""))+'"><b>'+x.ic+'</b>'+esc(x.n)+'</span>').join('<i></i>')+'</div>'
+   +'<div class="gn-jtx"><p>'+esc(J.cap)+'</p><div class="gn-jch">'
+     +J.ch.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>'
+     +'<small>Nguồn: '+esc(J.cr[0])+' · '+esc(J.cr[1])+' · '
+     +'<a href="https://commons.wikimedia.org/wiki/File:'+f+'" target="_blank" rel="noopener">Wikimedia Commons</a></small></div>';
+}
+window.gnJoFail=function(id,k){
+  const d=document.getElementById(id);if(!d)return;
+  const J=GN_JOU[k];
+  d.innerHTML='<span class="gn-jna">'+J.ic+'<br>'+esc(J.n)+'<br><i>Không tải được ảnh</i></span>'
+    +'<span class="gn-jtag">'+J.ic+' '+esc(J.n)+'</span>';
+};
+function gnJouHide(){
+  const st=document.querySelector(".gn-full .gn-stage");if(!st)return;
+  const d=st.querySelector("#gn-jo");if(d){d.style.display="none";d.dataset.k=""}
+  const host=st.querySelector(".gn-host");if(host)host.style.visibility="";
 }
 function gnJouStage(w){
   if(/Nhân|nhân tế bào/.test(w))return 3;
@@ -6828,9 +6901,9 @@ function gnStepAt(i,noScroll){
   ui.gn.st=i;
   if(ui._gn){
     if(i<kStru){
-      ui._gn.focCap("");ui._gn.focSingle("",false);ui._gn.setLevel("jour");ui._gn.jourAt(gnJouStage(A[i][2]||""));
+      ui._gn.focCap("");ui._gn.focSingle("",false);gnJouShow(gnJouStage(A[i][2]||""));
     }else{
-      ui._gn.focSingle(F.tg,good1,true);ui._gn.focCap("");
+      gnJouHide();ui._gn.focSingle(F.tg,good1,true);ui._gn.focCap("");
     }
     const cp=document.getElementById("gn-cap");
     if(cp)cp.innerHTML='<b>'+(i+1)+"/"+A.length+' · '+esc(A[i][0])+'</b> — '+esc(A[i][1]);
@@ -11764,7 +11837,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v585";
+const APP_BUILD="nhipsong-v586";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

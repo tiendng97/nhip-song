@@ -1621,6 +1621,7 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-fin{margin:14px 0 4px;padding:12px;border-radius:14px;text-align:center;font-size:12px;line-height:1.6;
   color:#f5d566;border:1px solid rgba(240,200,80,.35);background:linear-gradient(180deg,#19200f,#0d1322)}
 .gn-fin b{color:#fff2bf}
+.gym-demo{display:block;margin:6px 0 2px;text-align:center}
 .gn-dg{padding:2px 0 6px}
 .gn-dgi{display:block;width:100%;padding:0;border:1px solid rgba(72,190,230,.3);border-radius:14px;
   overflow:hidden;background:#060b14;cursor:zoom-in;box-shadow:0 0 18px rgba(53,208,230,.12)}
@@ -11345,7 +11346,19 @@ const GYM_BUILTIN={
 };
 function gymExx(name){const u=(gymS().exx||{})[name];if(u)return u;if(GYM_BUILTIN[name])return GYM_BUILTIN[name];const x=GYM_EXDB_BY[name];return x?{en:x.n,vt:x.vt,p:x.p,s:x.s,ins:x.ins,eq:x.eq,lv:x.lv,id:x.id}:null}
 // ảnh thật (free-exercise-db): 18 bài tích hợp sẵn ánh xạ sang bài tương ứng trong kho
-const GYM_PHOTO_MAP={"Squat":"Barbell Squat","Đạp chân":"Leg Press","Duỗi đùi":"Leg Extensions","Gập đùi":"Lying Leg Curls","Đẩy ngang":"Barbell Bench Press - Medium Grip","Đẩy nghiêng":"Barbell Incline Bench Press - Medium Grip","Bướm":"Dumbbell Flyes","Kéo xô trước":"Wide-Grip Lat Pulldown","Chèo tạ":"Bent Over Barbell Row","Đẩy vai":"Barbell Shoulder Press","Nâng ngang":"Side Lateral Raise","Cuốn tạ tay trước":"Dumbbell Bicep Curl","Duỗi tay sau":"Triceps Pushdown"};
+const GYM_PHOTO_NOTE={
+ "Bổ củi đứng (không dụng cụ)":"ảnh thật của cùng động tác, bản dùng cáp",
+ "Gập thân sang bên đứng":"ảnh thật của cùng động tác, bản cầm tạ đơn",
+ "Xoay thân đứng":"ảnh thật của cùng động tác xoay thân, bản dùng cáp",
+ "Gập cơ liên sườn đứng (cùi chỏ chạm gối)":"ảnh thật của động tác cùi chỏ chạm gối, bản nằm sàn",
+ "Gập bụng xe đạp đứng":"ảnh thật của động tác cùi chỏ chạm gối, bản nằm sàn"};
+const GYM_PHOTO_MAP={
+ "Bổ củi đứng (không dụng cụ)":"Standing Cable Wood Chop",
+ "Gập thân sang bên đứng":"Dumbbell Side Bend",
+ "Xoay thân đứng":"Cable Russian Twists",
+ "Gập cơ liên sườn đứng (cùi chỏ chạm gối)":"Elbow to Knee",
+ "Gập bụng xe đạp đứng":"Elbow to Knee",
+ "Squat":"Barbell Squat","Đạp chân":"Leg Press","Duỗi đùi":"Leg Extensions","Gập đùi":"Lying Leg Curls","Đẩy ngang":"Barbell Bench Press - Medium Grip","Đẩy nghiêng":"Barbell Incline Bench Press - Medium Grip","Bướm":"Dumbbell Flyes","Kéo xô trước":"Wide-Grip Lat Pulldown","Chèo tạ":"Bent Over Barbell Row","Đẩy vai":"Barbell Shoulder Press","Nâng ngang":"Side Lateral Raise","Cuốn tạ tay trước":"Dumbbell Bicep Curl","Duỗi tay sau":"Triceps Pushdown"};
 function gymPhotoId(name){const u=gymExx(name);if(u&&u.id)return u.id;const en=GYM_PHOTO_MAP[name];if(!en||!GYM_EXDB)return null;const x=GYM_EXDB.find(y=>y.n===en);return x?x.id:null}
 // sơ đồ máy tạ đĩa: nhìn trước (hướng tay cầm) + nhìn ngang (hướng kéo)
 function gymMachDiag(kind){const out=kind==="front",C="#e5533d",B="#2f7fd8",K="currentColor";
@@ -11376,7 +11389,13 @@ function gymRdf1Diag(){const K="currentColor",C="#e5533d",B="#2f7fd8",SK="#e2bf9
    +'<text x="62" y="129" text-anchor="middle" font-size="7.5" fill="'+K+'" opacity=".75">'+(end?'Tay ngang vai, ra sau ngang thân':'Tay bắt chéo trước ngực')+'</text></svg>'};
   return '<div class="gym-mdiag"><figure>'+fig(0,'① Bắt đầu')+'</figure><figure>'+fig(1,'② Kết thúc')+'</figure></div><p class="gym-mdn">Nhìn từ trước. <b style="color:#e5533d">Tay đỏ</b> = tay tập (tay xa cột cáp); tay kia chống hông giữ thân không xoay. Ròng rọc đặt ngang vai.</p><div class="gym-mdl"><a class="btn sm" href="https://www.motra.com/exercises/cableUprightRearDeltFlySingleArm" target="_blank" rel="noopener">🖼 Ảnh + video đúng bài (Motra)</a><a class="btn sm" href="https://www.youtube.com/results?search_query=single+arm+cable+rear+delt+fly+standing" target="_blank" rel="noopener">▶ YouTube</a></div>'}
 const GYM_MDIAG={"Kéo xô máy tạ đĩa":"front","Chèo cao máy tạ đĩa":"high","Bướm ngược cáp 1 tay":"rdf1"};
-function gymPhotos(name){const id=gymPhotoId(name);if(!id)return "";const u="./vendor/img/"+encodeURIComponent(id);const st=gymIsStr(name),self=st||!gymGuideOf(name);return '<div class="gym-photos"><figure class="gym-ph-anim'+(self?' self':'')+'"><div data-act="gym-photo-anim" data-v="'+esc(id)+'" style="cursor:zoom-in"><img src="'+u+'_0.webp" loading="lazy" alt="Tư thế bắt đầu"><img src="'+u+'_1.webp" loading="lazy" alt="Tư thế kết thúc" class="b"></div><figcaption><span class="ph0">Bắt đầu</span> ⇄ <span class="ph1">Kết thúc</span>'+(st?'':' · ảnh thật, đổi theo pha mô phỏng')+'</figcaption></figure></div>'}
+function gymPhotos(name){const id=gymPhotoId(name);if(!id)return "";const u="./vendor/img/"+encodeURIComponent(id);const st=gymIsStr(name),self=st||!gymGuideOf(name);return '<div class="gym-photos"><figure class="gym-ph-anim'+(self?' self':'')+'"><div data-act="gym-photo-anim" data-v="'+esc(id)+'" style="cursor:zoom-in"><img src="'+u+'_0.webp" loading="lazy" alt="Tư thế bắt đầu"><img src="'+u+'_1.webp" loading="lazy" alt="Tư thế kết thúc" class="b"></div><figcaption><span class="ph0">Bắt đầu</span> ⇄ <span class="ph1">Kết thúc</span>'+(st?'':' · '+(GYM_PHOTO_NOTE[name]||'ảnh thật, đổi theo pha mô phỏng'))+'</figcaption></figure></div>'}
+/* Bài chưa có ảnh thật: mở video người thật trên YouTube theo tên tiếng Anh */
+function gymDemoLink(name){
+  if(gymPhotoId(name))return "";
+  const u=gymExx(name),en=(u&&u.en)||name;
+  return '<a class="btn sm gym-demo" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='
+    +encodeURIComponent(en+" exercise form")+'">▶ Xem video người thật ('+esc(en)+')</a>'}
 setInterval(()=>{document.querySelectorAll('.gym-ph-anim.self').forEach(f=>f.classList.toggle('end'))},1100);
 // ảnh thật đổi theo pha của mô phỏng (0<i<N-1 → tư thế kết thúc)
 function gymPhotoPhase(i,N){const end=i>0&&i<N-1;document.querySelectorAll('.gym-ph-anim').forEach(f=>f.classList.toggle('end',end))}
@@ -11445,7 +11464,7 @@ function gymGuideSheet(ex){
     +'<a class="btn sm" href="'+gymExLink(ex)+'" target="_blank" rel="noopener">▶ Xem video hướng dẫn</a>';
   }
   ["main","bad","good"].forEach(gymAnimStop);
-  $("#overlay").innerHTML='<div class="scrim" data-act="close-sheet"><div class="sheet wide gym-guide" role="dialog" aria-modal="true" aria-labelledby="gg-h" data-ex="'+esc(ex)+'"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="gg-h">'+esc(ex)+((gymExx(ex)||{}).en&&(gymExx(ex)||{}).en!==ex?'<small class="gym-en">🇬🇧 '+esc(gymExx(ex).en)+'</small>':'')+((gymExx(ex)||{}).vt?'<em class="gym-vt" style="font-weight:500">'+esc(gymExx(ex).vt)+'</em>':'')+'</h3>'+favBtn(ex,'fv-big')+'<button type="button" class="icon-btn" data-act="close-sheet" aria-label="Đóng">'+icon("x")+'</button></div>'+gymPhotos(ex)+(GYM_MDIAG[ex]?(GYM_MDIAG[ex]==='rdf1'?gymRdf1Diag():gymMachDiag(GYM_MDIAG[ex])):'')+'<div class="gym-g-body">'+body+'</div></div></div>';
+  $("#overlay").innerHTML='<div class="scrim" data-act="close-sheet"><div class="sheet wide gym-guide" role="dialog" aria-modal="true" aria-labelledby="gg-h" data-ex="'+esc(ex)+'"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="gg-h">'+esc(ex)+((gymExx(ex)||{}).en&&(gymExx(ex)||{}).en!==ex?'<small class="gym-en">🇬🇧 '+esc(gymExx(ex).en)+'</small>':'')+((gymExx(ex)||{}).vt?'<em class="gym-vt" style="font-weight:500">'+esc(gymExx(ex).vt)+'</em>':'')+'</h3>'+favBtn(ex,'fv-big')+'<button type="button" class="icon-btn" data-act="close-sheet" aria-label="Đóng">'+icon("x")+'</button></div>'+gymPhotos(ex)+gymDemoLink(ex)+(GYM_MDIAG[ex]?(GYM_MDIAG[ex]==='rdf1'?gymRdf1Diag():gymMachDiag(GYM_MDIAG[ex])):'')+'<div class="gym-g-body">'+body+'</div></div></div>';
   if(g){gymAnatMount(document.getElementById("gg-anat"),ex).then(()=>{});gymMoveMount(document.getElementById("gg-anim"),ex).then(()=>gymGuidePlay(ex,"all"))}
   gymGuideCols();
 }
@@ -12004,7 +12023,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v594";
+const APP_BUILD="nhipsong-v595";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

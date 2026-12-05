@@ -10853,6 +10853,82 @@ const GYM_TPL=(()=>{
     if(k==="bench"){return R.press({kind:"flat",h:"bar",close:true})}
     const f=x=>one(Object.assign({torso:10,h:h==="cable1"?"cable1":"cable",eq:"cableTop",arm:10,aab:4},x),o);
     return {steps:[S("Chuẩn bị","Khuỷu sát sườn, cẳng tay ngang.",f({fore:95})),S("Duỗi","Đẩy xuống tới thẳng tay, siết 1 giây.",f({fore:10})),S("Gập","Gập về chậm tới ngang.",f({fore:100}))],lv:[.25,1,.5],wrong:[["Khuỷu rời sườn","Khuỷu kẹp sát thân."],["Ngả người đè xuống","Thân cố định."]]}};
+  /* Bài bụng tư thế đứng — dựng hình người theo góc khớp, không cần nằm sàn */
+  R.stand=o=>{const k=o.kind||"knee";
+    const HEAD={arm:85,aab:-50,fore:165,fab:-75},HIP={arm:22,fore:125,aab:30,fab:45},
+          OVER={arm:170,fore:176,aab:8},FRONT={arm:88,fore:92,aab:6,fab:4};
+    const P=(...o)=>Object.assign({thigh:0,shin:0,lab:7},...o);
+    const T={tempo:"Pha siết 1 giây · dừng 1 giây · về 2 giây",
+             breath:"Thở ra khi siết bụng, hít vào khi về tư thế đứng. Không nín thở."};
+    const G=(steps,lv,wrong)=>Object.assign({steps,lv,wrong},T);
+    if(k==="knee")return G([
+      S("Đứng thẳng","Chân rộng bằng hông, hai tay giơ cao, bụng siết nhẹ.",P(OVER)),
+      S("Nâng gối","Kéo gối lên ngang hông, hạ hai tay xuống hai bên gối.",P({thigh:100,shin:-82,thighL:0,shinL:0,torso:10,arm:42,fore:58,aab:12})),
+      S("Hạ","Hạ chân chậm, đổi bên.",P({thigh:32,shin:-22,thighL:0,shinL:0,arm:115,fore:145,aab:10}))],
+      [.2,1,.5],[["Ngả người ra sau","Giữ thân thẳng, chỉ gối đi lên."],["Dùng đà","Nâng bằng bụng, dừng 1 nhịp ở trên."]]);
+    if(k==="oblique")return G([
+      S("Đứng thẳng","Hai tay sau đầu, cùi chỏ mở rộng.",P(HEAD)),
+      S("Gập sang bên","Nâng gối phải, gập thân sang phải cho cùi chỏ chạm gối.",P(HEAD,{thigh:78,shin:-68,thighL:0,shinL:0,tside:-28,lab:16,labL:7})),
+      S("Về","Duỗi thân về thẳng, giữ bụng siết.",P(HEAD,{thigh:26,shin:-18,thighL:0,shinL:0,tside:-10}))],
+      [.2,1,.5],[["Cúi về trước","Gập sang bên theo mặt phẳng dọc, không gập trước."],["Giật cổ","Tay chỉ đặt hờ, không kéo đầu."]]);
+    if(k==="obliqueleg")return G([
+      S("Chuẩn bị","Tay phải sau đầu, tay trái chống hông.",P({arm:85,aab:-50,fore:165,fab:-75,armL:20,foreL:125,aabL:30})),
+      S("Siết","Nâng chân phải sang ngang, gập thân sang phải.",P({arm:85,aab:-50,fore:165,fab:-75,armL:20,foreL:125,aabL:30,lab:42,labL:6,tside:-26})),
+      S("Về","Hạ chân có kiểm soát.",P({arm:85,aab:-50,fore:165,fab:-75,armL:20,foreL:125,aabL:30,lab:20,labL:6,tside:-10}))],
+      [.2,1,.5],[["Nghiêng cả thân theo chân","Giữ hông vuông, chỉ gập phần sườn."]]);
+    if(k==="sideleg")return G([
+      S("Đứng thẳng","Có thể vịn nhẹ ghế để giữ thăng bằng.",P(HIP)),
+      S("Nâng ngang","Nâng chân sang ngang, chân thẳng, mũi chân hướng trước.",P(HIP,{lab:44,labL:6})),
+      S("Hạ","Hạ chậm, không thả rơi.",P(HIP,{lab:20,labL:6}))],
+      [.2,1,.5],[["Nghiêng thân sang bên kia","Giữ thân thẳng, lực từ hông và sườn."],["Xoay mũi chân lên trần","Giữ mũi chân hướng trước để đúng cơ."]]);
+    if(k==="kick")return G([
+      S("Chuẩn bị","Siết bụng, thân hơi ngả sau một chút.",P(FRONT,{torso:-8})),
+      S("Đá ra trước","Đá chân thẳng ra trước, tay đưa về phía mũi chân.",P({thigh:72,shin:8,thighL:0,shinL:0,torso:-14,arm:88,fore:92})),
+      S("Hạ","Hạ chân, đổi bên theo nhịp.",P(FRONT,{thigh:24,shin:-6,thighL:0,shinL:0,torso:-8}))],
+      [.2,1,.5],[["Võng lưng dưới","Siết bụng giữ khung sườn úp xuống."]]);
+    if(k==="highknee")return G([
+      S("Gối phải lên","Nâng gối phải cao ngang hông, tay trái đánh lên.",P({thigh:102,shin:-80,thighL:-14,shinL:-18,arm:40,fore:60,armL:120,foreL:60})),
+      S("Gối trái lên","Đổi chân nhanh, tiếp đất bằng nửa bàn chân trước.",P({thighL:102,shinL:-80,thigh:-14,shin:-18,armL:40,foreL:60,arm:120,fore:60}))],
+      [1,1],[["Gù lưng","Giữ ngực mở, mắt nhìn thẳng."],["Tiếp đất bằng gót","Tiếp đất nửa bàn trước để nhẹ khớp gối."]]);
+    if(k==="march")return G([
+      S("Gối phải lên","Nâng gối phải ngang hông, tay vung ngược chiều.",P({thigh:88,shin:-70,arm:35,fore:70,armL:105,foreL:70})),
+      S("Gối trái lên","Đổi chân theo nhịp đi bộ, chậm và đều.",P({thighL:88,shinL:-70,armL:35,foreL:70,arm:105,fore:70}))],
+      [1,1],[["Đi quá nhanh","Đây là bài ít tác động khớp, giữ nhịp vừa."]]);
+    if(k==="sidebend")return G([
+      S("Đứng thẳng","Chân rộng bằng vai, một tay sau đầu.",P({arm:85,aab:-50,fore:165,fab:-75,armL:8,foreL:6})),
+      S("Gập sang bên","Gập thân sang bên, không xoay và không ngả trước.",P({arm:85,aab:-50,fore:165,fab:-75,armL:8,foreL:6,tside:-30})),
+      S("Kéo về","Siết cơ liên sườn kéo thân về thẳng.",P({arm:85,aab:-50,fore:165,fab:-75,armL:8,foreL:6,tside:-8}))],
+      [.2,1,.5],[["Ngả người ra trước","Gập đúng mặt phẳng dọc, vai không đưa trước."]]);
+    if(k==="twist")return G([
+      S("Xoay phải","Hông cố định hướng trước, xoay thân trên sang phải.",P(FRONT,{tyaw:-46})),
+      S("Xoay trái","Xoay chậm sang trái, lực từ bụng không phải quán tính.",P(FRONT,{tyaw:46}))],
+      [1,1],[["Xoay cả hông","Khoá hông hướng trước, chỉ xoay thân trên."],["Vung tay lấy đà","Giữ tay cố định so với ngực."]]);
+    if(k==="cross")return G([
+      S("Vươn chéo","Hai tay vươn chéo lên cao bên phải.",P({arm:166,fore:172,aab:26,armL:150,foreL:168,aabL:-6})),
+      S("Kéo gối chéo","Kéo gối trái chéo qua thân, tay kéo xuống gặp gối.",P({thigh:0,shin:0,thighL:96,shinL:-78,torso:18,tyaw:26,arm:48,fore:62,aab:-14,armL:48,foreL:62,aabL:14})),
+      S("Về","Trở lại tư thế vươn, đổi bên.",P({thigh:0,shin:0,thighL:34,shinL:-24,torso:8,arm:120,fore:140}))],
+      [.25,1,.5],[["Chỉ cúi xuống","Phải xoay chéo thì cơ liên sườn mới làm việc."]]);
+    if(k==="bike")return G([
+      S("Cùi chỏ phải – gối trái","Tay sau đầu, xoay thân đưa cùi chỏ phải sang gối trái.",P(HEAD,{thigh:0,shin:0,thighL:88,shinL:-72,tyaw:30,tside:16})),
+      S("Cùi chỏ trái – gối phải","Đổi bên liên tục theo nhịp đạp xe.",P(HEAD,{thigh:88,shin:-72,thighL:0,shinL:0,tyaw:-30,tside:-16}))],
+      [1,1],[["Giật cổ bằng tay","Tay đặt hờ, xoay bằng thân trên."]]);
+    if(k==="toe")return G([
+      S("Dang tay","Chân rộng hơn vai, hai tay dang ngang.",P({arm:92,aab:84,fore:92,fab:84,lab:18})),
+      S("Chạm mũi chân","Gập hông, xoay đưa tay phải chạm mũi chân trái.",P({torso:72,tyaw:34,arm:150,fore:160,aab:30,armL:30,foreL:40,aabL:40,lab:18})),
+      S("Về","Đứng thẳng rồi đổi bên.",P({torso:22,arm:92,aab:84,fore:92,fab:84,lab:18}))],
+      [.2,1,.5],[["Gù lưng","Giữ lưng thẳng, gối hơi chùng."]]);
+    if(k==="chop")return G([
+      S("Cao bên phải","Hai tay đan nhau đưa chéo lên cao qua vai phải.",P({tyaw:-34,arm:158,fore:168,aab:26,armL:158,foreL:168,aabL:10})),
+      S("Bổ chéo xuống","Kéo tay chéo xuống hông trái, xoay thân và bàn chân sau theo.",P({tyaw:38,torso:34,arm:26,fore:34,aab:-16,armL:26,foreL:34,aabL:-30,thigh:18,shin:-12,lab:20})),
+      S("Về","Đưa tay lên lại có kiểm soát, làm hết một bên rồi đổi.",P({tyaw:-10,torso:12,arm:110,fore:140,armL:110,foreL:140}))],
+      [.25,1,.5],[["Chỉ dùng tay","Lực đến từ xoay thân và siết bụng."],["Khoá gối","Gối hơi chùng theo nhịp xoay."]]);
+    if(k==="vacuum")return Object.assign(G([
+      S("Thở ra hết","Đứng thẳng, hai tay chống hông, thở ra hết hơi.",P(HIP)),
+      S("Hóp bụng","Kéo rốn vào trong và lên phía sườn hết mức, giữ 10–20 giây.",P(HIP,{curve:-.5,torso:4})),
+      S("Thả","Thả ra, hít vào bình thường rồi lặp lại.",P(HIP))],
+      [.3,1,.3],[["Gồng vai và nín thở gắng sức","Chỉ hóp bụng, vai thả lỏng."],["Tập khi vừa ăn no","Tập lúc bụng rỗng."]]),
+      {breath:"Thở ra hết hơi rồi mới hóp bụng. Giữ 10–20 giây, thở nông, không gắng nín."});
+    return null};
   R.abs=o=>{const k=o.kind||"crunch";
     const hands={arm:80,aab:-45,fore:165,fab:-75};
     if(k==="situp"){const rot=o.decline?-100:-90;const f=x=>Object.assign({rot,torso:0,thigh:60,shin:-75,eq:o.decline?"bench":"floor"},hands,x);return {steps:[S("Chuẩn bị","Nằm, gối gập, chân cố định, tay sau gáy/trước ngực.",f({})),S("Ngồi dậy","Cuộn thân lên tới gần đùi.",f({torso:85})),S("Hạ","Hạ chậm từng đốt sống.",f({torso:30}))],lv:[.15,1,.6],wrong:[["Kéo cổ bằng tay","Tay chỉ đỡ nhẹ."]]}}
@@ -11063,6 +11139,12 @@ const GYM_CX=(()=>{
 // ---------- Gán mẫu cho từng bài theo tên tiếng Anh + dụng cụ ----------
 const GYM_RULES=[
  // [regex (tên thường), mẫu, tuỳ chọn]  — xét từ trên xuống, luật đầu tiên khớp được dùng
+ [/standing oblique crunch with side leg/,"stand",{kind:"obliqueleg"}],[/standing oblique crunch/,"stand",{kind:"oblique"}],
+ [/standing knee tuck|standing knee raise/,"stand",{kind:"knee"}],[/standing side leg raise/,"stand",{kind:"sideleg"}],
+ [/standing kick-?out/,"stand",{kind:"kick"}],[/standing high knees/,"stand",{kind:"highknee"}],[/standing march/,"stand",{kind:"march"}],
+ [/standing side bend/,"stand",{kind:"sidebend"}],[/standing torso twist/,"stand",{kind:"twist"}],[/standing cross-?body knee/,"stand",{kind:"cross"}],
+ [/standing bicycle crunch/,"stand",{kind:"bike"}],[/standing alternating toe touch/,"stand",{kind:"toe"}],
+ [/standing wood ?chop/,"stand",{kind:"chop"}],[/standing abdominal vacuum/,"stand",{kind:"vacuum"}],
  [/pirate ship|car driver|spell caster|judo flip|bosu|wipers|pronation|supination|bent press/,null],
  [/turkish get-up.*squat/,"tgu",{squat:true,one:true}],[/turkish get-up/,"tgu",{one:true}],[/windmill/,"windmill",{}],[/halo/,"halo",{}],[/figure 8|pass between/,"fig8",{}],
  [/landmine 180/,"landmine",{}],[/linear jammer/,"landmine",{kind:"jam"}],[/handstand push/,"hs",{}],[/isometric neck.*side/,"neck",{side:true}],[/isometric neck/,"neck",{}],
@@ -11922,7 +12004,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v593";
+const APP_BUILD="nhipsong-v594";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

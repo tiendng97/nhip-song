@@ -1621,7 +1621,8 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-fin{margin:14px 0 4px;padding:12px;border-radius:14px;text-align:center;font-size:12px;line-height:1.6;
   color:#f5d566;border:1px solid rgba(240,200,80,.35);background:linear-gradient(180deg,#19200f,#0d1322)}
 .gn-fin b{color:#fff2bf}
-.gym-demo{display:block;margin:6px 0 2px;text-align:center}
+.gym-demo{display:block;width:100%;margin:6px 0 2px;text-align:center}
+.gym-ph-anim figcaption .lnk{background:none;border:0;padding:0;color:#c0564a;text-decoration:underline;font:inherit;cursor:pointer}
 .gn-dg{padding:2px 0 6px}
 .gn-dgi{display:block;width:100%;padding:0;border:1px solid rgba(72,190,230,.3);border-radius:14px;
   overflow:hidden;background:#060b14;cursor:zoom-in;box-shadow:0 0 18px rgba(53,208,230,.12)}
@@ -11347,12 +11348,28 @@ const GYM_BUILTIN={
 function gymExx(name){const u=(gymS().exx||{})[name];if(u)return u;if(GYM_BUILTIN[name])return GYM_BUILTIN[name];const x=GYM_EXDB_BY[name];return x?{en:x.n,vt:x.vt,p:x.p,s:x.s,ins:x.ins,eq:x.eq,lv:x.lv,id:x.id}:null}
 // ảnh thật (free-exercise-db): 18 bài tích hợp sẵn ánh xạ sang bài tương ứng trong kho
 const GYM_PHOTO_NOTE={
+ "Nâng chân sang ngang đứng":"ảnh thật của cùng động tác nâng chân ngang khi đứng",
+ "Đá chân ra trước đứng":"ảnh thật của cùng động tác đá chân ra trước khi đứng",
+ "Chạm mũi chân đứng":"ảnh thật của cùng động tác, bản giãn cơ",
+ "Gập liên sườn kèm nâng chân ngang":"ảnh thật của động tác gập sườn kèm nâng chân, bản nằm nghiêng",
+ "Nâng gối đứng siết bụng":"ảnh thật của động tác nâng chân khi đứng, bản duỗi thẳng chân",
+ "Đưa gối chéo thân đứng":"ảnh thật của động tác đưa chéo thân, bản nằm sàn",
+ "Leo núi (Mountain Climber)":"ảnh thật của cùng động tác",
+ "Bướm ngược cáp 1 tay":"ảnh thật của cùng động tác, bản hai tay",
  "Bổ củi đứng (không dụng cụ)":"ảnh thật của cùng động tác, bản dùng cáp",
  "Gập thân sang bên đứng":"ảnh thật của cùng động tác, bản cầm tạ đơn",
  "Xoay thân đứng":"ảnh thật của cùng động tác xoay thân, bản dùng cáp",
  "Gập cơ liên sườn đứng (cùi chỏ chạm gối)":"ảnh thật của động tác cùi chỏ chạm gối, bản nằm sàn",
  "Gập bụng xe đạp đứng":"ảnh thật của động tác cùi chỏ chạm gối, bản nằm sàn"};
 const GYM_PHOTO_MAP={
+ "Nâng chân sang ngang đứng":"Side Leg Raises",
+ "Đá chân ra trước đứng":"Front Leg Raises",
+ "Chạm mũi chân đứng":"Standing Toe Touches",
+ "Gập liên sườn kèm nâng chân ngang":"Side Jackknife",
+ "Nâng gối đứng siết bụng":"Front Leg Raises",
+ "Đưa gối chéo thân đứng":"Cross-Body Crunch",
+ "Leo núi (Mountain Climber)":"Spider Crawl",
+ "Bướm ngược cáp 1 tay":"Cable Rear Delt Fly",
  "Bổ củi đứng (không dụng cụ)":"Standing Cable Wood Chop",
  "Gập thân sang bên đứng":"Dumbbell Side Bend",
  "Xoay thân đứng":"Cable Russian Twists",
@@ -11389,10 +11406,56 @@ function gymRdf1Diag(){const K="currentColor",C="#e5533d",B="#2f7fd8",SK="#e2bf9
    +'<text x="62" y="129" text-anchor="middle" font-size="7.5" fill="'+K+'" opacity=".75">'+(end?'Tay ngang vai, ra sau ngang thân':'Tay bắt chéo trước ngực')+'</text></svg>'};
   return '<div class="gym-mdiag"><figure>'+fig(0,'① Bắt đầu')+'</figure><figure>'+fig(1,'② Kết thúc')+'</figure></div><p class="gym-mdn">Nhìn từ trước. <b style="color:#e5533d">Tay đỏ</b> = tay tập (tay xa cột cáp); tay kia chống hông giữ thân không xoay. Ròng rọc đặt ngang vai.</p><div class="gym-mdl"><a class="btn sm" href="https://www.motra.com/exercises/cableUprightRearDeltFlySingleArm" target="_blank" rel="noopener">🖼 Ảnh + video đúng bài (Motra)</a><a class="btn sm" href="https://www.youtube.com/results?search_query=single+arm+cable+rear+delt+fly+standing" target="_blank" rel="noopener">▶ YouTube</a></div>'}
 const GYM_MDIAG={"Kéo xô máy tạ đĩa":"front","Chèo cao máy tạ đĩa":"high","Bướm ngược cáp 1 tay":"rdf1"};
-function gymPhotos(name){const id=gymPhotoId(name);if(!id)return "";const u="./vendor/img/"+encodeURIComponent(id);const st=gymIsStr(name),self=st||!gymGuideOf(name);return '<div class="gym-photos"><figure class="gym-ph-anim'+(self?' self':'')+'"><div data-act="gym-photo-anim" data-v="'+esc(id)+'" style="cursor:zoom-in"><img src="'+u+'_0.webp" loading="lazy" alt="Tư thế bắt đầu"><img src="'+u+'_1.webp" loading="lazy" alt="Tư thế kết thúc" class="b"></div><figcaption><span class="ph0">Bắt đầu</span> ⇄ <span class="ph1">Kết thúc</span>'+(st?'':' · '+(GYM_PHOTO_NOTE[name]||'ảnh thật, đổi theo pha mô phỏng'))+'</figcaption></figure></div>'}
+/* Ảnh người thật do người dùng tự thêm — lưu riêng trên máy này, không đưa vào dữ liệu đồng bộ */
+function exPhAll(){try{return JSON.parse(localStorage.getItem("ns_exph")||"{}")}catch(e){return {}}}
+function exPhGet(n){const o=exPhAll()[n];return (o&&o.length)?o:null}
+function exPhSave(n,arr){const o=exPhAll();if(arr&&arr.length)o[n]=arr;else delete o[n];
+  try{localStorage.setItem("ns_exph",JSON.stringify(o));return true}
+  catch(e){toast("Không lưu được: hết dung lượng trên máy");return false}}
+function exPhShrink(file,max){return new Promise((res,rej)=>{
+  const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();
+    im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));
+      const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      let d="";try{d=c.toDataURL("image/webp",.82)}catch(e){d=""}
+      if(!d||d.length<200)d=c.toDataURL("image/jpeg",.82);
+      res(d)};
+    im.onerror=rej;im.src=fr.result};
+  fr.onerror=rej;fr.readAsDataURL(file)})}
+function exPhPick(name){
+  const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.multiple=true;
+  inp.style.display="none";document.body.appendChild(inp);
+  inp.addEventListener("change",async()=>{
+    const fs=[...inp.files].slice(0,2);inp.remove();
+    if(!fs.length)return;
+    toast("Đang xử lý ảnh…");
+    try{
+      const arr=[];for(const f of fs)arr.push(await exPhShrink(f,760));
+      if(arr.length===1){const cur=exPhGet(name);if(cur&&cur[0])arr.unshift(cur[0])}
+      if(exPhSave(name,arr.slice(0,2))){toast("Đã lưu ảnh cho bài này");gymGuideSheet(name)}
+    }catch(e){toast("Ảnh không đọc được")}
+  });
+  inp.click();
+}
+function gymPhotoMine(name){
+  const a=exPhGet(name);if(!a)return "";
+  const two=a.length>1;
+  return '<div class="gym-photos"><figure class="gym-ph-anim'+(two?' self':'')+'">'
+   +'<div data-act="gym-photo-anim" data-v="mine" style="cursor:zoom-in"><img src="'+a[0]+'" alt="Tư thế bắt đầu">'
+   +(two?'<img src="'+a[1]+'" alt="Tư thế kết thúc" class="b">':'')+'</div>'
+   +'<figcaption>'+(two?'<span class="ph0">Bắt đầu</span> ⇄ <span class="ph1">Kết thúc</span> · ':'')
+   +'ảnh của bạn · <button type="button" class="lnk" data-act="gym-exph-del" data-v="'+esc(name)+'">xoá</button></figcaption></figure></div>';
+}
+function gymPhotoBtn(name){
+  const mine=exPhGet(name);
+  return '<button type="button" class="btn sm gym-demo" data-act="gym-exph" data-v="'+esc(name)+'">📷 '
+   +(mine?'Đổi ảnh của tôi':'Thêm ảnh người thật của tôi')+'</button>';
+}
+function gymPhotos(name){if(exPhGet(name))return gymPhotoMine(name);const id=gymPhotoId(name);if(!id)return "";const u="./vendor/img/"+encodeURIComponent(id);const st=gymIsStr(name),self=st||!gymGuideOf(name);return '<div class="gym-photos"><figure class="gym-ph-anim'+(self?' self':'')+'"><div data-act="gym-photo-anim" data-v="'+esc(id)+'" style="cursor:zoom-in"><img src="'+u+'_0.webp" loading="lazy" alt="Tư thế bắt đầu"><img src="'+u+'_1.webp" loading="lazy" alt="Tư thế kết thúc" class="b"></div><figcaption><span class="ph0">Bắt đầu</span> ⇄ <span class="ph1">Kết thúc</span>'+(st?'':' · '+(GYM_PHOTO_NOTE[name]||'ảnh thật, đổi theo pha mô phỏng'))+'</figcaption></figure></div>'}
 /* Bài chưa có ảnh thật: mở video người thật trên YouTube theo tên tiếng Anh */
 function gymDemoLink(name){
-  if(gymPhotoId(name))return "";
+  if(gymPhotoId(name)||exPhGet(name))return "";
   const u=gymExx(name),en=(u&&u.en)||name;
   return '<a class="btn sm gym-demo" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='
     +encodeURIComponent(en+" exercise form")+'">▶ Xem video người thật ('+esc(en)+')</a>'}
@@ -11464,7 +11527,7 @@ function gymGuideSheet(ex){
     +'<a class="btn sm" href="'+gymExLink(ex)+'" target="_blank" rel="noopener">▶ Xem video hướng dẫn</a>';
   }
   ["main","bad","good"].forEach(gymAnimStop);
-  $("#overlay").innerHTML='<div class="scrim" data-act="close-sheet"><div class="sheet wide gym-guide" role="dialog" aria-modal="true" aria-labelledby="gg-h" data-ex="'+esc(ex)+'"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="gg-h">'+esc(ex)+((gymExx(ex)||{}).en&&(gymExx(ex)||{}).en!==ex?'<small class="gym-en">🇬🇧 '+esc(gymExx(ex).en)+'</small>':'')+((gymExx(ex)||{}).vt?'<em class="gym-vt" style="font-weight:500">'+esc(gymExx(ex).vt)+'</em>':'')+'</h3>'+favBtn(ex,'fv-big')+'<button type="button" class="icon-btn" data-act="close-sheet" aria-label="Đóng">'+icon("x")+'</button></div>'+gymPhotos(ex)+gymDemoLink(ex)+(GYM_MDIAG[ex]?(GYM_MDIAG[ex]==='rdf1'?gymRdf1Diag():gymMachDiag(GYM_MDIAG[ex])):'')+'<div class="gym-g-body">'+body+'</div></div></div>';
+  $("#overlay").innerHTML='<div class="scrim" data-act="close-sheet"><div class="sheet wide gym-guide" role="dialog" aria-modal="true" aria-labelledby="gg-h" data-ex="'+esc(ex)+'"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="gg-h">'+esc(ex)+((gymExx(ex)||{}).en&&(gymExx(ex)||{}).en!==ex?'<small class="gym-en">🇬🇧 '+esc(gymExx(ex).en)+'</small>':'')+((gymExx(ex)||{}).vt?'<em class="gym-vt" style="font-weight:500">'+esc(gymExx(ex).vt)+'</em>':'')+'</h3>'+favBtn(ex,'fv-big')+'<button type="button" class="icon-btn" data-act="close-sheet" aria-label="Đóng">'+icon("x")+'</button></div>'+gymPhotos(ex)+gymDemoLink(ex)+gymPhotoBtn(ex)+(GYM_MDIAG[ex]?(GYM_MDIAG[ex]==='rdf1'?gymRdf1Diag():gymMachDiag(GYM_MDIAG[ex])):'')+'<div class="gym-g-body">'+body+'</div></div></div>';
   if(g){gymAnatMount(document.getElementById("gg-anat"),ex).then(()=>{});gymMoveMount(document.getElementById("gg-anim"),ex).then(()=>gymGuidePlay(ex,"all"))}
   gymGuideCols();
 }
@@ -12023,7 +12086,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v595";
+const APP_BUILD="nhipsong-v596";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -14168,6 +14231,8 @@ document.addEventListener("click",e=>{
    case "gn-play":gnPlay();break;
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
+   case "gym-exph":{exPhPick(el.dataset.v);break}
+   case "gym-exph-del":{const n=el.dataset.v;if(confirm("Xoá ảnh của bài này?")){exPhSave(n,null);gymGuideSheet(n)}break}
    case "gn-zoom":{gnZoom();break}
    case "gn-tab":{gnStExit();ui.gn.tab=el.dataset.v;if(el.dataset.v!=="f"&&ui._gn)ui._gn.compare(false);else if(ui.gn.f)gnCmp();gnSync();break}
    case "gn-f":{gnStExit();const v=el.dataset.v;ui.gn.f=ui.gn.f===v?"":v;ui.gn.l="";ui.gn.st=-1;

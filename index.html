@@ -11246,11 +11246,11 @@ function gymAnim(id,host,poses,opt){
 // ---------- Kho bài tập mở rộng (free-exercise-db, public domain) ----------
 let GYM_EXDB=null,GYM_EXDB_P=null;
 let GYM_EXDB_BY={};
-function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=7").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
+function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=8").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
 // Gộp toàn bộ kho vào thư viện (một lần); về sau người dùng xoá bài nào thì không tự thêm lại
 function gymIsHold(ex){if(!ex)return false;const t=ex+' '+((typeof gymExx==='function'&&gymExx(ex)||{}).en||'');return /plank|hold\b|giữ|wall sit|ngồi tựa tường|dead hang|treo xà|hollow|l-sit|isometric|tĩnh|vacuum|hóp bụng|side bridge/i.test(t)&&!/giãn|stretch/i.test(t)}
 function gymIsStr(ex){const x=GYM_EXDB_BY&&GYM_EXDB_BY[ex];if(x)return x.g==='Giãn cơ';const g=gymS().lib.find(y=>y.ex.includes(ex));return !!g&&g.g==='Giãn cơ'}
-function gymExdbMerge(){const G=gymS();if(!GYM_EXDB||(G.exdbMerged||0)>=2)return false;const v0=G.exdbMerged||0;let n=0;GYM_EXDB.forEach(x=>{if(v0>=1&&x.g!=='Giãn cơ')return;const name=x.vn||x.n;let grp=G.lib.find(g=>g.g===x.g);if(!grp){grp={g:x.g,ex:[]};G.lib.push(grp)}if(!grp.ex.includes(name)){grp.ex.push(name);n++}});G.exdbMerged=2;return true}
+function gymExdbMerge(){const G=gymS();if(!GYM_EXDB||(G.exdbMerged||0)>=3)return false;const v0=G.exdbMerged||0;let n=0;GYM_EXDB.forEach(x=>{if(v0>=2&&!x.new3)return;if(v0===1&&x.g!=='Giãn cơ'&&!x.new3)return;const name=x.vn||x.n;let grp=G.lib.find(g=>g.g===x.g);if(!grp){grp={g:x.g,ex:[]};G.lib.push(grp)}if(!grp.ex.includes(name)){grp.ex.push(name);n++}});G.exdbMerged=3;return true}
 // Chi tiết bài: bản lưu (exx) hoặc tra từ kho
 const GYM_BUILTIN={
  "Burpee":{en:"Burpee",eq:"Thân mình",lv:"Trung bình",g:"Toàn thân",p:["Cơ ngực lớn (đầu ức)","Cơ thẳng đùi","Cơ mông lớn"],s:["Cơ delta trước","Cơ tam đầu (đầu ngoài)","Cơ thẳng bụng","Cơ bụng chân (trong)"],ins:["Đứng thẳng, chân rộng bằng hông.","Ngồi xổm, đặt hai tay xuống sàn trước mặt.","Bật hai chân ra sau về tư thế chống đẩy (người thẳng, siết bụng).","Hít đất 1 lần (tuỳ chọn).","Bật hai chân về sát tay.","Bật nhảy lên, vỗ tay trên đầu, tiếp đất nhẹ và lặp lại."]},
@@ -11922,7 +11922,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v592";
+const APP_BUILD="nhipsong-v593";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -12180,6 +12180,10 @@ const GYM_PRESETS={
   {name:"Thân dưới A",items:[["Squat",4,"6–10"],["Romanian deadlift",3,"8–12"],["Đạp chân",3,"10–12"],["Gập đùi",3,"10–15"],["Nhón bắp chân đứng",4,"12–15"],["Plank",3,"45 giây"]]},
   {name:"Thân trên B",items:[["Đẩy nghiêng",4,"8–12"],["Kéo xà",3,"6–10"],["Đẩy vai tạ đơn",3,"8–12"],["Chèo cáp ngồi",3,"10–12"],["Nâng ngang",3,"12–15"],["Cuốn búa",3,"10–12"]]},
   {name:"Thân dưới B",items:[["Deadlift",3,"5–8"],["Lunge tạ đơn",3,"10/chân"],["Duỗi đùi",3,"12–15"],["Hip thrust",3,"10–12"],["Nhón bắp chân đứng",4,"12–15"],["Nâng chân treo",3,"10–15"]]}]},
+ stab:{name:"Bụng đứng – không cần sàn (3 buổi)",days:[2,4,6],progs:[
+  {name:"Bụng đứng – nền tảng",items:[["Đi bộ nâng gối tại chỗ",2,"60 giây"],["Nâng gối đứng siết bụng",3,"20"],["Gập cơ liên sườn đứng (cùi chỏ chạm gối)",3,"20/bên"],["Nâng chân sang ngang đứng",3,"15/bên"],["Gập thân sang bên đứng",3,"20/bên"],["Hóp bụng đứng (vacuum)",3,"15 giây"]]},
+  {name:"Eo & liên sườn đứng",items:[["Đi bộ nâng gối tại chỗ",2,"60 giây"],["Xoay thân đứng",3,"30"],["Bổ củi đứng (không dụng cụ)",3,"12/bên"],["Gập liên sườn kèm nâng chân ngang",3,"15/bên"],["Chạm mũi chân đứng",3,"20"],["Gập thân sang bên đứng",3,"20/bên"]]},
+  {name:"Cardio nhẹ + core đứng",items:[["Chạy nâng gối cao tại chỗ",4,"30 giây"],["Gập bụng xe đạp đứng",3,"20"],["Đưa gối chéo thân đứng",3,"20"],["Đá chân ra trước đứng",3,"16"],["Đi bộ nâng gối tại chỗ",2,"60 giây"]]}]},
  fb:{name:"Toàn thân A/B (3 buổi)",days:[1,3,5],progs:[
   {name:"Toàn thân A",items:[["Squat",3,"6–10"],["Đẩy ngang",3,"6–10"],["Chèo tạ",3,"8–12"],["Nâng ngang",3,"12–15"],["Plank",3,"45 giây"]]},
   {name:"Toàn thân B",items:[["Deadlift",3,"5–8"],["Đẩy vai",3,"8–12"],["Kéo xà",3,"6–10"],["Lunge tạ đơn",3,"10/chân"],["Gập bụng",3,"15"]]}]}};
@@ -13384,7 +13388,7 @@ function gymPlanTab(G){
   const psp=ui.gymSport&&SPORTS[ui.gymSport]?ui.gymSport:"gym";ui.gymPlanSport=psp;const pd=ui.gymPlanDays||[];
   const pl=G.plan.filter(p=>p.sport===psp),progs=G.programs||[],gym=psp==="gym",ORD=[1,2,3,4,5,6,0];
   const RK={run:["🏃","Chạy"],walk:["🚶","Đi bộ"],mach:["🏭","Máy chạy"]},rk=RK[ui.wpKind]?ui.wpKind:"walk";
-  const SH={ppl:"Đẩy·Kéo·Chân",ul:"Trên·Dưới",fb:"Toàn thân"},wpp=progs.some(p=>p.id===ui.wpProg)?ui.wpProg:(ui.wpProg===''?'':(progs[0]||{}).id||'');
+  const SH={ppl:"Đẩy·Kéo·Chân",ul:"Trên·Dưới",fb:"Toàn thân",stab:"Bụng đứng"},wpp=progs.some(p=>p.id===ui.wpProg)?ui.wpProg:(ui.wpProg===''?'':(progs[0]||{}).id||'');
   let h='';
   if(gym)h+='<div class="wp-sc">'
     +progs.map(pg=>'<span class="wp-pg"><button type="button" data-act="pg-edit" data-id="'+pg.id+'" title="Sửa: '+esc(gymProgSummary(G,pg))+'">📋 '+esc(pg.name)+'</button><button type="button" class="go" data-act="gym-start" data-v="'+pg.id+'" data-d="'+(ui.gymDay||today())+'" title="Tập ngay">▶</button></span>').join('')

@@ -373,46 +373,46 @@ export async function mount(host,opt){
      if(kind==='hb')return new T.Vector3(x,0,0);
      return new T.Vector3(x,R*Math.cos(aa),R*Math.sin(aa))};
    PKANN[0]=[
-    {t:'Gốc phosphate',s:'quả cầu cam',c:'#ef8a3c',p:PA(4,0),d:[
-      ['Là gì','Một cụm nguyên tử nhỏ: giữa là một nguyên tử phosphor, quanh nó là bốn nguyên tử oxy. Viết gọn là PO₄'],
-      ['Nằm ở đâu','Ở mặt ngoài sợi DNA, xen kẽ với các khối đường để tạo thành hai dải chạy dọc hai bên'],
-      ['Điểm đặc biệt','Nó mang điện âm, nên cả sợi DNA mang điện âm và bị lõi protein mang điện dương hút chặt lấy'],
-      ['Nhớ để làm gì','Nhờ mang điện âm mà trong phòng xét nghiệm người ta kéo được DNA đi trong gel để phân tích']]},
-    {t:'Đường deoxyribose',s:'khối 5 cạnh',c:'#8d9e2a',p:PA(5,0),d:[
-      ['Là gì','Một phân tử đường rất nhỏ, dạng vòng năm cạnh'],
-      ['Nối với ai','Một phía nối với gốc phosphate, phía kia giữ lấy một chữ cái di truyền'],
-      ['Điểm đặc biệt','So với đường trong RNA thì nó thiếu một nguyên tử oxy. Chữ deoxy nghĩa là mất oxy'],
-      ['Nhớ để làm gì','Thiếu đúng nguyên tử oxy đó làm DNA bền hơn RNA rất nhiều, nên cơ thể dùng DNA để cất giữ thông tin cả đời']]},
-    {t:'Khung đường–phosphate',s:'hai dải ngoài cùng',c:'#c07a2c',p:PA(10,1),d:[
-      ['Là gì','Hai dải chạy dọc phía ngoài, do đường và phosphate nối luân phiên nhau tạo thành'],
-      ['Ví như','Giống hai sợi dây hai bên của một cái thang dây, còn các chữ cái di truyền là bậc thang ở giữa'],
-      ['Điểm đặc biệt','Hai dải chạy ngược chiều nhau, nên sợi DNA có đầu trên và đầu dưới phân biệt rõ'],
-      ['Nhớ để làm gì','Khung nằm ngoài và ưa nước nên DNA tan được trong dịch tế bào; protein điều khiển gen bám vào khe giữa hai dải']]},
-    {t:'Chữ G (guanine)',s:'trụ xanh dương',c:'#4a86e8',p:PA(9,0,'base'),d:[
-      ['Là gì','Một trong bốn chữ cái tạo nên mã di truyền, tên đầy đủ là guanine'],
-      ['Luôn đi với','Luôn bắt cặp với chữ C ở mạch đối diện, giữ nhau bằng 3 mối nối'],
-      ['Hình dạng','Thuộc loại phân tử to, khung có hai vòng'],
-      ['Nhớ để làm gì','Đoạn nào nhiều G và C thì hai mạch dính nhau chặt hơn, cần nhiệt cao hơn mới tách ra được']]},
-    {t:'Chữ C (cytosine)',s:'trụ vàng cam',c:'#d08f22',p:PA(9,1,'base'),d:[
-      ['Là gì','Một trong bốn chữ cái di truyền, tên đầy đủ là cytosine'],
-      ['Luôn đi với','Luôn bắt cặp với chữ G, giữ nhau bằng 3 mối nối'],
-      ['Hình dạng','Thuộc loại phân tử nhỏ, khung chỉ có một vòng'],
-      ['Nhớ để làm gì','Đây chính là chữ cái mà cơ thể gắn thêm một mẩu nhỏ gọi là nhóm methyl lên. Gắn vào thì gen ở đó thường bị tắt bớt. Đó là cách ăn uống và lối sống tác động lên gen']]},
-    {t:'Chữ A (adenine)',s:'trụ xanh lục',c:'#2f9e6f',p:PA(15,0,'base'),d:[
-      ['Là gì','Một trong bốn chữ cái di truyền, tên đầy đủ là adenine'],
-      ['Luôn đi với','Luôn bắt cặp với chữ T, giữ nhau bằng 2 mối nối'],
-      ['Hình dạng','Thuộc loại phân tử to, khung có hai vòng'],
-      ['Nhớ để làm gì','Chữ A cũng là một phần của ATP, chất mang năng lượng cho mọi hoạt động của tế bào']]},
-    {t:'Chữ T (thymine)',s:'trụ đỏ',c:'#e5533d',p:PA(15,1,'base'),d:[
-      ['Là gì','Một trong bốn chữ cái di truyền, tên đầy đủ là thymine'],
-      ['Luôn đi với','Luôn bắt cặp với chữ A, giữ nhau bằng 2 mối nối'],
-      ['Hình dạng','Thuộc loại phân tử nhỏ, khung chỉ có một vòng'],
-      ['Nhớ để làm gì','RNA không dùng chữ T mà thay bằng chữ U. Đây là một khác biệt cơ bản giữa DNA và RNA']]},
-    {t:'Mối nối giữa hai chữ',s:'thanh xám ở giữa',c:'#7a8794',p:PA(9,0,'hb'),d:[
-      ['Là gì','Lực hút nhẹ giữ hai chữ cái ở hai mạch dính vào nhau. Tên khoa học là liên kết hydro'],
-      ['Mạnh yếu ra sao','Cặp A–T có 2 mối, cặp G–C có 3 mối. Mỗi mối rất yếu nhưng hàng triệu mối cộng lại thì cả sợi rất chắc'],
-      ['Vì sao phải yếu','Yếu thì tế bào mới kéo tách hai mạch ra được mỗi khi cần sao chép hay đọc gen, xong lại khép vào như kéo khoá'],
-      ['Nhớ để làm gì','Đoạn nhiều A–T dễ mở hơn, nên thường là nơi tế bào bắt đầu mở sợi DNA ra']]}];
+    {t:'Gốc phosphate',s:'Quả cầu màu cam',c:'#ef8a3c',p:PA(4,0),d:[
+      ['Là gì?','Một nhóm gồm 1 nguyên tử phosphor (P) liên kết với 4 nguyên tử oxy (O), biểu diễn đơn giản là PO₄.'],
+      ['Nằm ở đâu?','Nằm ở phía ngoài chuỗi xoắn kép DNA, liên kết xen kẽ với các phân tử đường deoxyribose, tạo thành hai khung xương đường – phosphate của DNA.'],
+      ['Điểm đặc biệt','Mang điện tích âm, khiến DNA mang điện âm và có khả năng tương tác với các protein histone mang điện dương, giúp DNA quấn quanh histone và đóng gói trong nhân tế bào.'],
+      ['Ứng dụng thực tế','Nhờ mang điện tích âm, DNA di chuyển về phía cực dương trong điện trường. Đây là cơ sở của kỹ thuật điện di gel, giúp phân tách và phân tích các đoạn DNA theo kích thước.']]},
+    {t:'Đường deoxyribose',s:'Khối 5 cạnh màu vàng chanh',c:'#8d9e2a',p:PA(5,0),d:[
+      ['Là gì?','Một phân tử đường 5 carbon (C₅H₁₀O₄), có cấu trúc vòng gồm 4 nguyên tử carbon và 1 nguyên tử oxy.'],
+      ['Nằm ở đâu?','Nằm xen kẽ với gốc phosphate trên khung xương của DNA. Carbon số 1 gắn với base nitơ, carbon số 3 và số 5 gắn với hai gốc phosphate hai bên.'],
+      ['Điểm đặc biệt','So với đường ribose của RNA, nó thiếu một nhóm hydroxyl (–OH) ở carbon số 2. Tiền tố "deoxy" chính là chỉ việc thiếu nguyên tử oxy này.'],
+      ['Ứng dụng thực tế','Thiếu nhóm –OH đó khiến DNA bền vững hơn RNA nhiều lần, nên cơ thể dùng DNA để lưu trữ thông tin di truyền lâu dài còn RNA chỉ là bản sao tạm thời. Đây cũng là lý do mẫu DNA trong pháp y vẫn phân tích được sau hàng chục năm.']]},
+    {t:'Khung đường – phosphate',s:'Hai dải chạy dọc phía ngoài',c:'#c07a2c',p:PA(10,1),d:[
+      ['Là gì?','Hai mạch khung của DNA, do các phân tử đường deoxyribose và gốc phosphate nối luân phiên nhau bằng liên kết phosphodiester tạo thành.'],
+      ['Nằm ở đâu?','Nằm ở mặt ngoài chuỗi xoắn kép, bao lấy các cặp base nằm phía trong. Có thể hình dung như hai sợi dây hai bên của một chiếc thang dây xoắn, còn các cặp base là bậc thang.'],
+      ['Điểm đặc biệt','Hai mạch chạy ngược chiều nhau, một mạch theo chiều 5′ → 3′ thì mạch kia 3′ → 5′. Do xoắn không đối xứng nên bề mặt DNA hình thành rãnh lớn và rãnh nhỏ.'],
+      ['Ứng dụng thực tế','Rãnh lớn là nơi các yếu tố phiên mã và protein điều hoà nhận diện trình tự rồi bám vào để bật hoặc tắt gen. Nhiều thuốc điều trị ung thư cũng được thiết kế để chèn vào các rãnh này.']]},
+    {t:'Base G (guanine)',s:'Trụ màu xanh dương',c:'#4a86e8',p:PA(9,0,'base'),d:[
+      ['Là gì?','Một trong bốn base nitơ của DNA, công thức C₅H₅N₅O.'],
+      ['Nằm ở đâu?','Gắn vào carbon số 1 của đường deoxyribose và hướng vào phía trong chuỗi xoắn kép.'],
+      ['Điểm đặc biệt','Thuộc nhóm purine, khung phân tử gồm hai vòng. Luôn bắt cặp với cytosine (C) bằng 3 liên kết hydro, nhiều hơn cặp A – T một liên kết.'],
+      ['Ứng dụng thực tế','Vùng DNA giàu G và C bền nhiệt hơn nên cần nhiệt độ cao hơn mới tách được hai mạch. Khi thiết kế mồi cho phản ứng PCR, người ta phải tính tỉ lệ GC để chọn nhiệt độ bắt cặp phù hợp.']]},
+    {t:'Base C (cytosine)',s:'Trụ màu vàng cam',c:'#d08f22',p:PA(9,1,'base'),d:[
+      ['Là gì?','Một trong bốn base nitơ của DNA, công thức C₄H₅N₃O.'],
+      ['Nằm ở đâu?','Gắn vào đường deoxyribose, nằm phía trong chuỗi xoắn kép, đối diện với guanine ở mạch kia.'],
+      ['Điểm đặc biệt','Thuộc nhóm pyrimidine, khung phân tử chỉ có một vòng. Bắt cặp với G bằng 3 liên kết hydro. Enzym DNMT có thể gắn thêm nhóm methyl (–CH₃) vào carbon số 5, tạo thành 5-methylcytosine.'],
+      ['Ứng dụng thực tế','Mức methyl hoá cytosine tại các đảo CpG ở vùng promoter quyết định gen được bật hay tắt. Đây là cơ chế chính để dinh dưỡng và lối sống tác động lên biểu hiện gen, đồng thời là cơ sở của các xét nghiệm tuổi sinh học.']]},
+    {t:'Base A (adenine)',s:'Trụ màu xanh lục',c:'#2f9e6f',p:PA(15,0,'base'),d:[
+      ['Là gì?','Một trong bốn base nitơ của DNA, công thức C₅H₅N₅.'],
+      ['Nằm ở đâu?','Gắn vào đường deoxyribose và hướng vào trung tâm chuỗi xoắn kép.'],
+      ['Điểm đặc biệt','Thuộc nhóm purine, khung phân tử gồm hai vòng. Luôn bắt cặp với thymine (T) bằng 2 liên kết hydro.'],
+      ['Ứng dụng thực tế','Adenine còn là thành phần của ATP, phân tử mang năng lượng chính của tế bào, và của các chất mang điện tử NAD⁺ và FAD. Vùng giàu A – T dễ tách mạch nên thường là điểm khởi đầu sao chép DNA.']]},
+    {t:'Base T (thymine)',s:'Trụ màu đỏ',c:'#e5533d',p:PA(15,1,'base'),d:[
+      ['Là gì?','Một trong bốn base nitơ của DNA, công thức C₅H₆N₂O₂.'],
+      ['Nằm ở đâu?','Gắn vào đường deoxyribose, nằm phía trong chuỗi xoắn kép, đối diện với adenine ở mạch kia.'],
+      ['Điểm đặc biệt','Thuộc nhóm pyrimidine, khung phân tử một vòng, có sẵn một nhóm methyl ở carbon số 5. Bắt cặp với A bằng 2 liên kết hydro.'],
+      ['Ứng dụng thực tế','RNA không dùng thymine mà thay bằng uracil. Hai thymine nằm cạnh nhau dễ bị tia cực tím làm dính lại thành dimer thymine, dạng tổn thương DNA phổ biến nhất khi phơi nắng và là lý do cần chống nắng.']]},
+    {t:'Liên kết hydro',s:'Thanh xám ở giữa',c:'#7a8794',p:PA(9,0,'hb'),d:[
+      ['Là gì?','Lực hút yếu giữa nguyên tử hydro của base này với nguyên tử nitơ hoặc oxy của base đối diện.'],
+      ['Nằm ở đâu?','Ở trung tâm chuỗi xoắn kép, nối hai base nằm đối diện nhau trên hai mạch.'],
+      ['Điểm đặc biệt','Cặp A – T có 2 liên kết, cặp G – C có 3 liên kết. Mỗi liên kết rất yếu so với liên kết cộng hoá trị, nhưng hàng triệu liên kết cộng lại đủ giữ hai mạch ổn định.'],
+      ['Ứng dụng thực tế','Nhờ yếu nên enzym helicase tách được hai mạch khi sao chép và phiên mã. Nguyên lý này cũng được dùng trong PCR: nâng nhiệt để tách hai mạch, hạ nhiệt để mồi bắt cặp trở lại.']]}];
    const pg=new T.SphereGeometry(.3,12,10),sg=new T.CylinderGeometry(.36,.36,.26,5),
      bg=new T.CylinderGeometry(.28,.28,1,6),hg=new T.CylinderGeometry(.07,.07,1,5);
    const sp=[[],[]];

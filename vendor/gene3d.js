@@ -510,7 +510,7 @@ export async function mount(host,opt){
    lb(g,"Cánh dài (q)",MP.arm,2.0,-6.4,0,.5);
    pkAdd(g,new T.Vector3(1.6,3.0,0));}
 
-  let pkI=0,pkPrev=-1,pkMix=1,pkAuto=1,pkHold=0;
+  let pkI=0,pkPrev=-1,pkMix=1,pkAuto=0,pkHold=0;
   const PKD=[17,16,18,17.5,20],INS=126;
   const insCam=new T.PerspectiveCamera(42,1,.1,400);
   const _av=new T.Vector3();
@@ -1156,7 +1156,7 @@ export async function mount(host,opt){
     if(L==='path'){root.rotation.y=0;spin=0;camT.d=fit(5.0,3.1);camT.y=0}
     if(L==='jour'){root.rotation.y=0;spin=0;camRX=.1;camT.d=fit(JD[jouI][0],JD[jouI][1]);camT.y=JY[jouI];jour.position.x=-JX[jouI]}
     if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(12.6,7.4);camT.y=.4}
-    if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkAuto=1;pkHold=0;
+    if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
     if(L!=='gene')splT=0;
     if(L==='gene'){root.rotation.y=0;spin=0;camT.d=fit(11.6,5.0);camT.y=.1}
@@ -1330,7 +1330,7 @@ export async function mount(host,opt){
     getState(){return Object.assign({},st)},
     rate,
     reset(){Object.assign(tg,{open:.8,methyl:.25,acetyl:.7,tf:.85,damage:.05,tx:1,mir:.1})},
-    _dbg(){return {jx:jour.position.x,ji:jouI,d:camT.d,y:camT.y,st:JOU.st.map(S=>({x:S.g.position.x,s:S.g.scale.x,n:S.ms.length,o:S.ms.map(m=>+m.material.opacity.toFixed(2)).slice(0,4),v:S.ms.map(m=>m.visible).slice(0,4)}))}},focus,splice,compare,focSingle,focCap,focGoal(v){fgT=v?1:0},jourAt,pathLoad,pathAt,packStep,packCount:PK.length,
+    _dbg(){return {jx:jour.position.x,ji:jouI,d:camT.d,y:camT.y,st:JOU.st.map(S=>({x:S.g.position.x,s:S.g.scale.x,n:S.ms.length,o:S.ms.map(m=>+m.material.opacity.toFixed(2)).slice(0,4),v:S.ms.map(m=>m.visible).slice(0,4)}))}},packAuto(v){pkAuto=v?1:0;pkHold=0},focus,splice,compare,focSingle,focCap,focGoal(v){fgT=v?1:0},jourAt,pathLoad,pathAt,packStep,packCount:PK.length,
     spin(v){spin=v?.0022:0},
     resize,
     dispose(){dead=true;cancelAnimationFrame(raf);ro&&ro.disconnect();

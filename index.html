@@ -7853,6 +7853,7 @@ const GN_SEQ=[
  [null,null,"Xong · Lượng protein này quyết định chức năng tế bào — xem tab ➡️ Hệ quả",0]
 ];
 function gnStop(){if(ui._gnT){clearTimeout(ui._gnT);ui._gnT=0}ui.gnRun=0;
+  if(ui._gn&&ui._gn.packAuto)ui._gn.packAuto(0);
   const b=document.getElementById("gn-play");if(b)b.textContent="▶ Chạy cả quá trình";
   const c=document.getElementById("gn-cap");if(c)c.textContent="Kéo xoay · 2 ngón phóng to · chạm một thành phần để xem giải thích"}
 function gnStep(i){
@@ -7863,10 +7864,11 @@ function gnStep(i){
   c.textContent=st[2];
   const d=document.querySelector(".gn-full");
   if(d)d.querySelectorAll("[data-act='gn-lv']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===ui.gn.lv)));
-  if(st[3])ui._gnT=setTimeout(()=>gnStep(i+1),st[3]);else{ui.gnRun=0;const b=document.getElementById("gn-play");if(b)b.textContent="▶ Chạy lại"}
+  if(st[3])ui._gnT=setTimeout(()=>gnStep(i+1),st[3]);else{ui.gnRun=0;if(ui._gn&&ui._gn.packAuto)ui._gn.packAuto(0);const b=document.getElementById("gn-play");if(b)b.textContent="▶ Chạy lại"}
 }
 function gnPlay(){if(ui.gnRun){gnStop();return}
   ui.gnRun=1;const b=document.getElementById("gn-play");if(b)b.textContent="⏹ Dừng";
+  if(ui._gn)ui._gn.packAuto(1);
   ui.gn.f="";ui.gn.l="";gnSync();gnStep(0)}
 function gnClose(){gnStop();gnStPause();try{ui._gn&&ui._gn.dispose()}catch(e){}ui._gn=null;
   document.querySelectorAll(".gn-full").forEach(x=>x.remove());document.body.style.overflow=""}
@@ -12112,7 +12114,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v599";
+const APP_BUILD="nhipsong-v600";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

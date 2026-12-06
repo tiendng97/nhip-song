@@ -363,7 +363,7 @@ export async function mount(host,opt){
   function leader(g,a,b,c){const d=new T.Vector3().subVectors(b,a),L=d.length();
     const m=new T.Mesh(new T.CylinderGeometry(.045,.045,L,5),MAT(c,{emissive:c,emissiveIntensity:.2}));
     m.position.copy(a).addScaledVector(d,.5);
-    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());m.userData.lead=1;g.add(m)}
+    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(m)}
   function lb(g,txt,col,x,y,z,sz){const s=labelSprite(txt,col,sz||.56);s.position.set(x,y,z||0);s.userData.txt=txt;s.userData.col=col;g.add(s);return s}
 
   /* ===== 1. DNA xoắn kép ===== */
@@ -374,45 +374,45 @@ export async function mount(host,opt){
      return new T.Vector3(x,R*Math.cos(aa),R*Math.sin(aa))};
    PKANN[0]=[
     {t:'Gốc phosphate',s:'quả cầu cam',c:'#ef8a3c',p:PA(4,0),d:[
-      ['Công thức','PO₄³⁻ — một nguyên tử phosphor ở giữa, bốn nguyên tử oxy bao quanh'],
-      ['Điện tích','Mang điện âm, nên cả phân tử DNA tích điện âm và bị lõi histone tích điện dương hút'],
-      ['Vai trò','Nối carbon số 5 của đường này với carbon số 3 của đường kế tiếp bằng liên kết phosphodiester'],
-      ['Ứng dụng','Chính điện tích âm này giúp tách DNA theo kích thước khi chạy điện di']]},
+      ['Là gì','Một cụm nguyên tử nhỏ: giữa là một nguyên tử phosphor, quanh nó là bốn nguyên tử oxy. Viết gọn là PO₄'],
+      ['Nằm ở đâu','Ở mặt ngoài sợi DNA, xen kẽ với các khối đường để tạo thành hai dải chạy dọc hai bên'],
+      ['Điểm đặc biệt','Nó mang điện âm, nên cả sợi DNA mang điện âm và bị lõi protein mang điện dương hút chặt lấy'],
+      ['Nhớ để làm gì','Nhờ mang điện âm mà trong phòng xét nghiệm người ta kéo được DNA đi trong gel để phân tích']]},
     {t:'Đường deoxyribose',s:'khối 5 cạnh',c:'#8d9e2a',p:PA(5,0),d:[
-      ['Công thức','C₅H₁₀O₄ — đường 5 carbon, vòng 5 cạnh gồm 4 carbon và 1 oxy'],
-      ['Đặc trưng','Thiếu nhóm OH ở carbon số 2 (deoxy nghĩa là mất oxy), khác với ribose của RNA'],
-      ['Hệ quả','Thiếu nhóm OH đó làm DNA bền hơn RNA nhiều lần, hợp để lưu trữ thông tin lâu dài'],
-      ['Vai trò','Mỗi đường mang một base ở carbon số 1 và nối với phosphate ở carbon 3 và 5']]},
-    {t:'Khung đường–phosphate',s:'dải ngoài cùng',c:'#c07a2c',p:PA(2,1),d:[
-      ['Cấu tạo','Đường và phosphate nối luân phiên nhau tạo thành hai dải chạy dọc ngoài chuỗi xoắn'],
-      ['Chiều','Hai mạch chạy ngược chiều nhau, một mạch 5 tới 3 thì mạch kia 3 tới 5'],
-      ['Tính chất','Nằm ở mặt ngoài, ưa nước, nên chuỗi xoắn tan tốt trong dịch tế bào'],
-      ['Rãnh','Hai dải xoắn không đối xứng nên tạo rãnh lớn và rãnh nhỏ, nơi protein điều hoà bám vào']]},
-    {t:'Base G (guanine)',s:'trụ xanh dương',c:'#4a86e8',p:PA(9,0,'base'),d:[
-      ['Công thức','C₅H₅N₅O'],
-      ['Nhóm','Purine — khung hai vòng, phân tử lớn'],
-      ['Bắt cặp','Luôn bắt cặp với C bằng 3 liên kết hydro'],
-      ['Đặc trưng','Vùng giàu G và C bền nhiệt hơn, cần nhiệt độ cao hơn để tách hai mạch']]},
-    {t:'Base C (cytosine)',s:'trụ vàng cam',c:'#d08f22',p:PA(9,1,'base'),d:[
-      ['Công thức','C₄H₅N₃O'],
-      ['Nhóm','Pyrimidine — khung một vòng, phân tử nhỏ'],
-      ['Bắt cặp','Luôn bắt cặp với G bằng 3 liên kết hydro'],
-      ['Đặc trưng','Đây chính là base nhận nhóm methyl ở carbon số 5 tạo thành 5-methylcytosine, dấu ấn tắt gen quan trọng nhất']]},
-    {t:'Base A (adenine)',s:'trụ xanh lục',c:'#2f9e6f',p:PA(15,0,'base'),d:[
-      ['Công thức','C₅H₅N₅'],
-      ['Nhóm','Purine — khung hai vòng'],
-      ['Bắt cặp','Luôn bắt cặp với T bằng 2 liên kết hydro'],
-      ['Đặc trưng','Cũng là thành phần của ATP, phân tử mang năng lượng của tế bào']]},
-    {t:'Base T (thymine)',s:'trụ đỏ',c:'#e5533d',p:PA(15,1,'base'),d:[
-      ['Công thức','C₅H₆N₂O₂'],
-      ['Nhóm','Pyrimidine — khung một vòng'],
-      ['Bắt cặp','Luôn bắt cặp với A bằng 2 liên kết hydro'],
-      ['Đặc trưng','Có sẵn nhóm methyl ở carbon số 5; RNA không dùng T mà dùng uracil']]},
-    {t:'Liên kết hydro',s:'thanh xám ở giữa',c:'#7a8794',p:PA(9,0,'hb'),d:[
-      ['Bản chất','Lực hút yếu giữa một nguyên tử hydro và một nguyên tử nitơ hoặc oxy ở base đối diện'],
-      ['Số lượng','Cặp A–T có 2 liên kết, cặp G–C có 3 liên kết'],
-      ['Vì sao yếu lại tốt','Đủ yếu để enzym tách hai mạch khi sao chép và phiên mã, nhưng đủ nhiều để cả chuỗi vẫn bền'],
-      ['Hệ quả','Vùng nhiều A–T dễ mở hơn, thường nằm ở nơi bắt đầu sao chép']]}];
+      ['Là gì','Một phân tử đường rất nhỏ, dạng vòng năm cạnh'],
+      ['Nối với ai','Một phía nối với gốc phosphate, phía kia giữ lấy một chữ cái di truyền'],
+      ['Điểm đặc biệt','So với đường trong RNA thì nó thiếu một nguyên tử oxy. Chữ deoxy nghĩa là mất oxy'],
+      ['Nhớ để làm gì','Thiếu đúng nguyên tử oxy đó làm DNA bền hơn RNA rất nhiều, nên cơ thể dùng DNA để cất giữ thông tin cả đời']]},
+    {t:'Khung đường–phosphate',s:'hai dải ngoài cùng',c:'#c07a2c',p:PA(2,1),d:[
+      ['Là gì','Hai dải chạy dọc phía ngoài, do đường và phosphate nối luân phiên nhau tạo thành'],
+      ['Ví như','Giống hai sợi dây hai bên của một cái thang dây, còn các chữ cái di truyền là bậc thang ở giữa'],
+      ['Điểm đặc biệt','Hai dải chạy ngược chiều nhau, nên sợi DNA có đầu trên và đầu dưới phân biệt rõ'],
+      ['Nhớ để làm gì','Khung nằm ngoài và ưa nước nên DNA tan được trong dịch tế bào; protein điều khiển gen bám vào khe giữa hai dải']]},
+    {t:'Chữ G (guanine)',s:'trụ xanh dương',c:'#4a86e8',p:PA(9,0,'base'),d:[
+      ['Là gì','Một trong bốn chữ cái tạo nên mã di truyền, tên đầy đủ là guanine'],
+      ['Luôn đi với','Luôn bắt cặp với chữ C ở mạch đối diện, giữ nhau bằng 3 mối nối'],
+      ['Hình dạng','Thuộc loại phân tử to, khung có hai vòng'],
+      ['Nhớ để làm gì','Đoạn nào nhiều G và C thì hai mạch dính nhau chặt hơn, cần nhiệt cao hơn mới tách ra được']]},
+    {t:'Chữ C (cytosine)',s:'trụ vàng cam',c:'#d08f22',p:PA(9,1,'base'),d:[
+      ['Là gì','Một trong bốn chữ cái di truyền, tên đầy đủ là cytosine'],
+      ['Luôn đi với','Luôn bắt cặp với chữ G, giữ nhau bằng 3 mối nối'],
+      ['Hình dạng','Thuộc loại phân tử nhỏ, khung chỉ có một vòng'],
+      ['Nhớ để làm gì','Đây chính là chữ cái mà cơ thể gắn thêm một mẩu nhỏ gọi là nhóm methyl lên. Gắn vào thì gen ở đó thường bị tắt bớt. Đó là cách ăn uống và lối sống tác động lên gen']]},
+    {t:'Chữ A (adenine)',s:'trụ xanh lục',c:'#2f9e6f',p:PA(15,0,'base'),d:[
+      ['Là gì','Một trong bốn chữ cái di truyền, tên đầy đủ là adenine'],
+      ['Luôn đi với','Luôn bắt cặp với chữ T, giữ nhau bằng 2 mối nối'],
+      ['Hình dạng','Thuộc loại phân tử to, khung có hai vòng'],
+      ['Nhớ để làm gì','Chữ A cũng là một phần của ATP, chất mang năng lượng cho mọi hoạt động của tế bào']]},
+    {t:'Chữ T (thymine)',s:'trụ đỏ',c:'#e5533d',p:PA(15,1,'base'),d:[
+      ['Là gì','Một trong bốn chữ cái di truyền, tên đầy đủ là thymine'],
+      ['Luôn đi với','Luôn bắt cặp với chữ A, giữ nhau bằng 2 mối nối'],
+      ['Hình dạng','Thuộc loại phân tử nhỏ, khung chỉ có một vòng'],
+      ['Nhớ để làm gì','RNA không dùng chữ T mà thay bằng chữ U. Đây là một khác biệt cơ bản giữa DNA và RNA']]},
+    {t:'Mối nối giữa hai chữ',s:'thanh xám ở giữa',c:'#7a8794',p:PA(9,0,'hb'),d:[
+      ['Là gì','Lực hút nhẹ giữ hai chữ cái ở hai mạch dính vào nhau. Tên khoa học là liên kết hydro'],
+      ['Mạnh yếu ra sao','Cặp A–T có 2 mối, cặp G–C có 3 mối. Mỗi mối rất yếu nhưng hàng triệu mối cộng lại thì cả sợi rất chắc'],
+      ['Vì sao phải yếu','Yếu thì tế bào mới kéo tách hai mạch ra được mỗi khi cần sao chép hay đọc gen, xong lại khép vào như kéo khoá'],
+      ['Nhớ để làm gì','Đoạn nhiều A–T dễ mở hơn, nên thường là nơi tế bào bắt đầu mở sợi DNA ra']]}];
    const pg=new T.SphereGeometry(.3,12,10),sg=new T.CylinderGeometry(.36,.36,.26,5),
      bg=new T.CylinderGeometry(.28,.28,1,6),hg=new T.CylinderGeometry(.07,.07,1,5);
    const sp=[[],[]];
@@ -1210,7 +1210,7 @@ export async function mount(host,opt){
     if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(12.6,7.4);camT.y=.4}
     if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
-    if(annOn)PK.forEach(G=>G.traverse(o=>{if(o.userData.lbl||o.userData.lead)o.visible=false}));
+    if(annOn)PK.forEach(G=>G.traverse(o=>{if(o.userData.lbl)o.visible=false}));
     if(L!=='gene')splT=0;
     if(L==='gene'){root.rotation.y=0;spin=0;camT.d=fit(11.6,5.0);camT.y=.1}
     else if(L==='tran'){root.rotation.y=0;spin=0;camT.d=fit(9.8,4.8);camT.y=.2;trT=0;foldT=0;holdT=0}

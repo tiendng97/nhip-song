@@ -373,11 +373,7 @@ export async function mount(host,opt){
      if(kind==='hb')return new T.Vector3(x,0,0);
      return new T.Vector3(x,R*Math.cos(aa),R*Math.sin(aa))};
    PKANN[0]=[
-    {t:'Gốc phosphate',s:'Quả cầu màu cam',c:'#ef8a3c',p:PA(4,0),d:[
-      ['Là gì?','Một nhóm gồm 1 nguyên tử phosphor (P) liên kết với 4 nguyên tử oxy (O), biểu diễn đơn giản là PO₄.'],
-      ['Nằm ở đâu?','Nằm ở phía ngoài chuỗi xoắn kép DNA, liên kết xen kẽ với các phân tử đường deoxyribose, tạo thành hai khung xương đường – phosphate của DNA.'],
-      ['Điểm đặc biệt','Mang điện tích âm, khiến DNA mang điện âm và có khả năng tương tác với các protein histone mang điện dương, giúp DNA quấn quanh histone và đóng gói trong nhân tế bào.'],
-      ['Ứng dụng thực tế','Nhờ mang điện tích âm, DNA di chuyển về phía cực dương trong điện trường. Đây là cơ sở của kỹ thuật điện di gel, giúp phân tách và phân tích các đoạn DNA theo kích thước.']]},
+    {t:'Gốc phosphate',s:'Quả cầu màu cam',c:'#ef8a3c',p:PA(4,0),d:[['#doc','phos']]},
     {t:'Đường deoxyribose',s:'Khối năm cạnh',c:'#8d9e2a',p:PA(5,0),d:[
       ['Là gì?','Một phân tử đường gồm 5 nguyên tử carbon, thường tồn tại dưới dạng vòng năm cạnh, có công thức hoá học C₅H₁₀O₄.'],
       ['Nối với ai?','Liên kết với các gốc phosphate để tạo thành khung xương DNA, đồng thời gắn với một trong bốn base nitơ (A, T, G, C) mang thông tin di truyền.'],

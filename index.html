@@ -1608,6 +1608,32 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-f2n{margin:9px 0 0 !important;padding:8px 10px;border-radius:10px;background:rgba(53,208,230,.08);
   font-size:11.5px !important;line-height:1.5;color:var(--ink-2) !important}
 .gn-f2n b{color:#35d0e6}
+.gd-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:2px 0 8px}
+.gd-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink-3);font:inherit;cursor:pointer}
+.gd-tabs i{font-style:normal;font-size:15px;line-height:1.1}
+.gd-tabs small{font-size:8.5px;opacity:.7}
+.gd-tabs span{font-size:9.5px;white-space:nowrap}
+.gd-tabs button[aria-pressed="true"]{border-color:#ef8a3c;background:rgba(239,138,60,.14);color:#ffd2ad}
+.gd-sub{font-size:11px;font-weight:700;color:#e9f2ff;padding:0 0 4px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.gd-h{margin:10px 0 3px;font-size:11.5px;color:#8fb6d8}
+.gd-p{margin:4px 0 !important;font-size:11.5px !important;line-height:1.55;color:var(--ink-2) !important}
+.gd-card{margin:7px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.gd-card b{display:block;font-size:11px;color:#e9f2ff;margin-bottom:2px}
+.gd-card span{font-size:11px;line-height:1.5;color:var(--ink-2)}
+.gd-tree{margin:4px 0 6px;text-align:center}
+.gd-top{display:inline-block;padding:6px 14px;border-radius:10px;background:rgba(239,138,60,.16);border:1px solid #ef8a3c}
+.gd-top b{display:block;font-size:12px;color:#ffb27a}.gd-top span{font-size:10px;color:var(--ink-2)}
+.gd-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.gd-cols i{display:block;font-style:normal;color:#35d0e6;font-size:12px;line-height:1.3}
+.gd-pr,.gd-ro{padding:6px 4px;border-radius:9px;min-height:44px}
+.gd-pr{background:rgba(255,255,255,.06)}.gd-ro{background:rgba(53,208,230,.1)}
+.gd-pr b,.gd-ro b{display:block;font-size:10.5px;color:#e9f2ff}.gd-ro b{color:#7fe3f0}
+.gd-pr span,.gd-ro span{font-size:9.5px;color:var(--ink-3);line-height:1.3}
+.gd-gl{margin:9px 0 0;border-radius:10px;background:rgba(255,255,255,.035);padding:0 10px}
+.gd-gl summary{font-size:11px;font-weight:700;color:#8fb6d8;padding:7px 0;cursor:pointer}
+.gd-gl dl{padding-bottom:8px}
+.gd-ref{margin:0;padding:0 0 8px 18px;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
 .gn-adx{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
   border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink-2);
   font-size:11px;line-height:1;cursor:pointer}
@@ -7791,9 +7817,154 @@ const GN_FIG2={
     +'<text x="120" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#f2a79b">Dễ bị đứt liên kết hơn</text></svg></div>';
  })()
 };
+/* ===== Tài liệu chi tiết nhiều mục (mở trong bảng chú thích) ===== */
+const GN_DOC=(()=>{
+  const C={P:'#ef8a3c',O:'#e5533d',S:'#b9cf3f',A:'#3fae7a',T:'#e5533d',G:'#4a86e8',ln:'#cfdcec',mu:'#8fa6c2',pos:'#5aa9ff',neg:'#ff7a66',ok:'#35d0e6'};
+  const at=(x,y,el,col,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/><text x="'+x+'" y="'+(y+r*.36)+'" text-anchor="middle" font-size="'+Math.round(r*1.05)+'" font-weight="700" fill="#fff">'+el+'</text>';
+  const L=(x1,y1,x2,y2,c,w,da)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||C.ln)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(da?' stroke-dasharray="'+da+'"':'')+'/>';
+  const tx=(x,y,s,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.f||11)+'"'+(o.b?' font-weight="700"':'')+' fill="'+(o.c||C.mu)+'">'+s+'</text>'};
+  const sug=(x,y,r,lab)=>{r=r||15;const p=[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*2*Math.PI/5;return (x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
+    return '<polygon points="'+p+'" fill="'+C.S+'"/>'+(lab?tx(x,y+4,lab,{f:8.5,b:1,c:'#26300a'}):'')};
+  const arr=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=7;
+    return L(x1,y1,x2-Math.cos(a)*3,y2-Math.sin(a)*3,c,2)+'<polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-.45))+','+(y2-h*Math.sin(a-.45))+' '+(x2-h*Math.cos(a+.45))+','+(y2-h*Math.sin(a+.45))+'" fill="'+(c||C.ln)+'"/>'};
+  const sv=(w,h,body)=>'<svg viewBox="0 0 '+w+' '+h+'" class="gn-f2">'+body+'</svg>';
+  const po4=(x,y,r,minus)=>{const d=r*2.5;
+    return L(x,y-d,x,y+d,C.ln,2)+L(x-d,y,x+d,y,C.ln,2)+L(x-4,y-d+r,x-4,y-r,C.ln,1.6)
+      +at(x,y-d,'O',C.O,r*.72)+at(x-d,y,'O',C.O,r*.72)+at(x+d,y,'O',C.O,r*.72)+at(x,y+d,'O',C.O,r*.72)
+      +at(x,y,'P',C.P,r)+(minus?tx(x+r*1.5,y+d+4,'−',{f:18,b:1,c:C.neg,a:'start'}):'')};
+
+  const fStruct=sv(340,140,
+     po4(58,62,15,1)+tx(58,134,'1 P + 4 O',{f:10.5})
+    +arr(112,62,148,62,C.ok)
+    +[0,1,2].map(i=>{const x=180+i*60;return L(x,62,x,92,C.ln,2)+sug(x,62,15)
+       +'<rect x="'+(x-12)+'" y="92" width="24" height="20" rx="5" fill="'+[C.A,C.T,C.G][i]+'"/>'+tx(x,106,'ATG'[i],{f:11,b:1,c:'#fff'})}).join('')
+    +L(195,62,225,62,C.ln,2)+L(255,62,285,62,C.ln,2)+at(210,62,'P',C.P,10)+at(270,62,'P',C.P,10)
+    +tx(240,134,'Khung đường – phosphate',{f:10.5}));
+
+  const fBond=sv(340,130,
+     L(50,62,290,62,C.ln,2.2)+L(150,22,150,102,C.ln,2.2)+L(145,26,145,50,C.ln,1.6)
+    +sug(34,62,18)+sug(306,62,18)+tx(34,96,'Đường',{f:10.5})+tx(306,96,'Đường',{f:10.5})
+    +tx(72,52,'C3′',{f:10.5,b:1,c:C.ok})+tx(268,52,'C5′',{f:10.5,b:1,c:C.ok})
+    +at(100,62,'O',C.O,10)+at(200,62,'O',C.O,10)+at(150,22,'O',C.O,10)+at(150,102,'O',C.O,10)+at(150,62,'P',C.P,15)
+    +tx(166,108,'−',{f:18,b:1,c:C.neg,a:'start'})
+    +tx(170,126,'C–O–P–O–C · hai liên kết ester, một cầu nối',{f:10}));
+
+  const fSynth=sv(340,140,
+     sug(30,48,17)+L(47,48,74,48,C.ln,2)+tx(62,38,'3′–OH',{f:10.5,b:1,c:C.ok})+tx(30,82,'Đầu chuỗi',{f:10})
+    +arr(86,48,224,48,C.ok)+tx(155,38,'DNA polymerase',{f:10.5,b:1,c:C.ok})
+    +L(250,48,292,48,C.ln,2)+at(250,48,'P',C.P,11)+tx(250,26,'α',{f:11,b:1,c:C.P})+sug(308,48,17)+tx(336,82,'Nucleotide mới',{f:10,a:'end'})
+    +L(250,48,222,90,C.P,1.6,'3 3')+L(206,98,238,98,C.ln,2)+at(206,98,'P',C.P,10)+at(238,98,'P',C.P,10)
+    +arr(222,112,222,124,C.P)+tx(222,138,'2 phosphate rời đi (PPi)',{f:10}));
+
+  const h2o=(x,y,rot)=>{const r=(rot||0)*Math.PI/180,pt=(dx,dy)=>[x+dx*Math.cos(r)-dy*Math.sin(r),y+dx*Math.sin(r)+dy*Math.cos(r)];
+    const a=pt(13,-9),b=pt(13,9);
+    return L(x,y,a[0],a[1],C.ln,1.6)+L(x,y,b[0],b[1],C.ln,1.6)+at(a[0],a[1],'H','#dfe7f2',5).replace('fill="#fff"','fill="#22324a"')+at(b[0],b[1],'H','#dfe7f2',5).replace('fill="#fff"','fill="#22324a"')+at(x,y,'O',C.O,7.5)};
+  const fWater=sv(340,130,
+     L(60,62,92,40,C.ln,2)+L(60,62,92,84,C.ln,2)+at(92,40,'H','#dfe7f2',10).replace('fill="#fff"','fill="#22324a"')+at(92,84,'H','#dfe7f2',10).replace('fill="#fff"','fill="#22324a"')+at(60,62,'O',C.O,15)
+    +tx(38,40,'δ−',{f:12,b:1,c:C.neg})+tx(114,36,'δ+',{f:12,b:1,c:C.pos})+tx(114,96,'δ+',{f:12,b:1,c:C.pos})
+    +L(104,62,196,62,C.ok,1.6,'4 4')+tx(150,54,'Hút trái dấu',{f:10.5,b:1,c:C.ok})
+    +po4(248,62,13,0)+tx(208,50,'−',{f:18,b:1,c:C.neg})
+    +tx(76,124,'Nước H₂O',{f:10.5})+tx(248,124,'Phosphate',{f:10.5}));
+
+  let hy='';for(let i=0;i<6;i++){const x=34+i*54;hy+=at(x,60,'−',C.neg,9)+h2o(x-4,24,90)+h2o(x+4,96,-90)}
+  const fHyd=sv(340,122,'<rect x="8" y="50" width="324" height="20" rx="10" fill="rgba(239,138,60,.18)" stroke="'+C.P+'" stroke-width="1"/>'+hy
+    +tx(170,120,'Nước định hướng quanh bề mặt mang điện âm',{f:10}));
+
+  let hs='';for(let i=0;i<5;i++){const x=30+i*30;hs+=at(x,38,'−',C.neg,9)+L(x,49,x,71,C.ok,1.4,'3 3')+at(x,82,'+',C.pos,9)}
+  let nk='';for(let i=0;i<8;i++){const a=i*Math.PI/4;nk+=tx(262+22*Math.cos(a),62+22*Math.sin(a)+4,'+',{f:12,b:1,c:C.pos})}
+  const fHis=sv(340,136,hs+tx(90,18,'DNA (phosphate)',{f:10})+tx(90,112,'Histone (lysine, arginine)',{f:10})
+    +'<circle cx="262" cy="62" r="32" fill="rgba(90,169,255,.14)" stroke="'+C.pos+'" stroke-width="1.2"/>'+nk
+    +'<path d="M225.6 41 A 42 42 0 1 1 220.6 69.3" fill="none" stroke="'+C.P+'" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>'
+    +'<path d="M214.7 70.3 A 48 48 0 1 1 296.5 95.3" fill="none" stroke="'+C.P+'" stroke-width="4.5" stroke-linecap="round" opacity=".55"/>'
+    +tx(262,128,'Nucleosome (~1,65 vòng)',{f:10}));
+
+  const fStab=sv(340,120,
+     '<circle cx="34" cy="54" r="18" fill="#7d8ea8"/>'+tx(34,58,'OH⁻',{f:11.5,b:1,c:'#fff'})+arr(54,54,104,54,'#7d8ea8')+L(72,42,88,66,C.neg,3)+L(88,42,72,66,C.neg,3)
+    +at(130,54,'P',C.P,16)+tx(150,40,'−',{f:18,b:1,c:C.neg,a:'start'})+tx(82,98,'Khó tấn công',{f:10.5,b:1,c:C.neg})
+    +L(184,20,184,104,'#2a3a52',1.5,'4 5')
+    +'<rect x="204" y="36" width="58" height="36" rx="18" fill="rgba(53,208,230,.16)" stroke="'+C.ok+'" stroke-width="1.5"/>'+tx(233,58,'Enzyme',{f:11,b:1,c:C.ok})
+    +arr(266,54,294,54,C.ok)+at(312,54,'P',C.P,13)
+    +tx(262,98,'Cắt hoặc nối đúng chỗ',{f:10.5,b:1,c:C.ok}));
+
+  const phos={t:'Phosphate trong DNA',tabs:[
+   {k:'01',ic:'🧩',n:'Tổng quan',h:'Cấu trúc, đặc tính và vai trò sinh học',b:[
+     ['tree',['Nhóm phosphate','Cầu nối hoá học + điện âm'],[['1. Liên kết','Hai phân tử đường','Giữ trình tự DNA','Lưu trữ thông tin'],['2. Điện tích âm','Tương tác điện','Nước và histone','Hydrat hoá, đóng gói'],['3. Độ bền','Khó tự thuỷ phân','Bảo vệ DNA','Enzyme vẫn cắt/nối được']]],
+     ['h','Cấu tạo và vị trí trong DNA'],['fig',fStruct],
+     ['p','Phosphate nối các đường bằng liên kết cộng hoá trị, đồng thời vẫn mang điện âm ở pH sinh lý. Ba đặc tính trên giải thích vì sao DNA có thể lưu giữ thông tin, tương tác với môi trường tế bào và được bảo vệ.'],
+     ['gl',[['Nguyên tử và electron','Nguyên tử là đơn vị cấu tạo vật chất; electron mang điện âm, proton trong hạt nhân mang điện dương. Khi số electron nhiều hơn số proton, hệ mang điện âm.'],
+       ['Liên kết cộng hoá trị','Hai nguyên tử dùng chung một hoặc nhiều cặp electron để liên kết với nhau. Ví dụ O–H trong nước; C–O–P trong DNA. Nét liền biểu diễn liên kết, không phải một thanh vật chất.'],
+       ['Nucleotide và base nitơ','Nucleotide là đơn vị gồm đường deoxyribose, base (A, T, G hoặc C) và phosphate. Base là phần thay đổi tạo nên trình tự thông tin di truyền.'],
+       ['pH sinh lý','Mức độ axit/kiềm thường gặp trong cơ thể; dịch ngoại bào khoảng pH 7,4. Điện tích của một nhóm hoá học phụ thuộc môi trường pH.']]]]},
+   {k:'02',ic:'🔗',n:'Liên kết',h:'Liên kết phosphodiester 3′–5′ và tổng hợp DNA',b:[
+     ['p','Phosphate không phải một quả cầu đơn lẻ: nó có một phosphor ở giữa và bốn oxy. Hai oxy làm cầu nối tới hai phân tử đường; nhóm vẫn còn mang điện âm.'],
+     ['fig',fBond],
+     ['h','Vị trí liên kết: carbon 3′ và 5′'],
+     ['p','Hai vị trí carbon 3′ và 5′ của deoxyribose có nhóm –OH trước khi tham gia chuỗi. Các vị trí này cho phép mỗi đường nối tiếp đường trước và đường sau qua phosphate.'],
+     ['h','Cơ chế tổng hợp DNA'],['fig',fSynth],
+     ['p','DNA polymerase xúc tác nhóm 3′–OH tấn công phosphate gần đường nhất (phosphate α) của nucleotide mới. Hai phosphate ngoài rời đi, còn phosphate α tạo cầu nối mới. Phản ứng được thúc đẩy nhờ năng lượng hoá học của dNTP và thuỷ phân PPi.'],
+     ['note','Không phải phosphate tự do tự gắn hai đường. Sơ đồ trên giản lược phản ứng do enzyme xúc tác; cấu trúc phosphate thực tế dạng tứ diện.'],
+     ['gl',[['Carbon 3′ và 5′; nhóm hydroxyl (–OH)','Số có dấu phẩy chỉ vị trí carbon của đường, không phải số thứ tự nucleotide. –OH gồm oxy gắn hydro; oxy của nhóm này tham gia tạo liên kết với phosphate.'],
+       ['Phosphodiester','Một phosphate liên kết qua oxy với hai nhóm hữu cơ. Trong DNA, hai đầu là carbon 3′ của đường này và carbon 5′ của đường kế tiếp.'],
+       ['DNA polymerase và dNTP','Polymerase là enzyme tăng tốc phản ứng nối nucleotide. dNTP (deoxynucleoside triphosphate — nucleotide mang ba phosphate): phosphate α nằm sát đường, hai phosphate ngoài tách ra thành PPi (pyrophosphate — hai phosphate dính nhau).'],
+       ['Thuỷ phân','Phản ứng dùng nước để làm đứt liên kết hoá học. Thuỷ phân PPi thành hai phosphate vô cơ giúp thúc đẩy phản ứng tổng hợp DNA.']]]]},
+   {k:'03',ic:'💧',n:'Nước',h:'Phân cực điện tích và lớp hydrat hoá',b:[
+     ['p','Nước có hai đầu điện tích khác nhau: oxy hút electron mạnh hơn hydro, tạo đầu δ− ở oxy và đầu δ+ ở hydro. Phosphate trong DNA có điện âm thực sự.'],
+     ['fig',fWater],
+     ['h','Lớp hydrat hoá quanh DNA'],['fig',fHyd],
+     ['p','Nhiều phosphate nằm ở mặt ngoài DNA → nhiều điểm tương tác với nước. Lớp nước này luôn chuyển động và trao đổi với môi trường. Các ion dương trong dịch tế bào còn che chắn lực đẩy giữa các phosphate. Nhờ vậy DNA tồn tại được trong môi trường nước, nhưng không có nghĩa DNA hoàn toàn tự do hoà tan khi đã đóng gói với protein.'],
+     ['note','Điện âm → hút đầu δ+ của nước → lớp hydrat hoá. Khung không mang điện vẫn có thể ưa nước nếu có nhóm hoá học phù hợp; phosphate không phải cách duy nhất.'],
+     ['gl',[['Phân cực điện tích (δ+ và δ−)','Electron trong nước không phân bố đều: oxy hút electron mạnh hơn hydro. Ký hiệu δ biểu thị điện tích một phần; cả phân tử nước vẫn trung hoà.'],
+       ['Ion','Nguyên tử hoặc nhóm nguyên tử mang điện do mất hay nhận electron, hoặc do thay đổi trạng thái proton hoá. Ví dụ Na⁺, Mg²⁺ và phosphate trong DNA.'],
+       ['Tương tác tĩnh điện và liên kết hydro','Điện tích trái dấu hút nhau, cùng dấu đẩy nhau. Hydro mang δ+ của nước tương tác với oxy của phosphate qua liên kết hydro; đây không phải liên kết cộng hoá trị mới.'],
+       ['Hydrat hoá và che chắn điện tích','Hydrat hoá là nước bao quanh chất tan. Ion dương tập trung gần DNA làm giảm lực đẩy điện giữa các đoạn DNA mang điện âm.']]]]},
+   {k:'04',ic:'🛡️',n:'Đóng gói',h:'Tương tác histone và độ bền liên kết',b:[
+     ['h','Tương tác DNA – histone'],
+     ['p','Histone có nhiều lysine và arginine mang điện dương. Lực hút trái dấu với phosphate góp phần giúp DNA quấn quanh lõi protein.'],
+     ['fig',fHis],
+     ['p','Khoảng 147 cặp base quấn quanh 8 histone. DNA dài khoảng 2 m trong một tế bào lưỡng bội điển hình được xếp gọn trong nhân chỉ rộng vài micromet. Lực hút điện là một phần cơ chế, không phải toàn bộ.'],
+     ['h','Độ bền của liên kết phosphodiester'],['fig',fStab],
+     ['p','Điện âm làm tác nhân nucleophile như OH⁻ khó tấn công phosphor. DNA còn thiếu nhóm 2′–OH nên tránh được con đường tự cắt đặc trưng của RNA. Nuclease hoạt hoá nước và thường dùng ion kim loại để cắt; ligase dùng năng lượng để nối lại.'],
+     ['note','Bền trong điều kiện bình thường ≠ không thể xử lý. Enzyme giúp tế bào vượt rào cản phản ứng khi cần sửa chữa, sao chép và tái tổ chức DNA.'],
+     ['gl',[['Histone và amino acid','Histone là protein đóng gói DNA. Protein được tạo từ amino acid; lysine và arginine thường có nhóm mang điện dương ở pH sinh lý.'],
+       ['Nucleosome và cặp base','Nucleosome là đơn vị gồm DNA quấn quanh lõi tám histone. Một cặp base gồm hai base bổ sung trên hai mạch DNA (A–T hoặc G–C).'],
+       ['Nucleophile và thuỷ phân','Nucleophile là tác nhân cho cặp electron để tạo liên kết mới, ví dụ OH⁻. Khi tấn công phosphor, phản ứng có thể làm đứt liên kết; điện âm làm phản ứng này khó xảy ra.'],
+       ['Enzyme: nuclease và ligase','Enzyme là chất xúc tác sinh học, làm giảm rào cản năng lượng phản ứng. Nuclease cắt liên kết DNA; ligase nối các đầu DNA thích hợp.']]]]},
+   {k:'05',ic:'🎯',n:'Tổng hợp',h:'Tại sao phosphate phù hợp với DNA?',b:[
+     ['h','So sánh độ bền hoá học: DNA và RNA'],['fig2','sugar'],
+     ['two',[['DNA · 2′–H','Ít tự cắt mạch hơn'],['RNA · 2′–OH','Có đường phản ứng tự cắt']]],
+     ['p','Cả hai đều có phosphate. Nhưng RNA có thêm nhóm 2′–OH, có thể tấn công phosphate kề bên và làm đứt mạch. DNA thiếu nhóm này nên ổn định hoá học hơn trong nhiều điều kiện.'],
+     ['card','Có thể thay phosphate không?','Có. PNA (peptide nucleic acid — axit nucleic khung peptide) là phân tử tổng hợp có khung giống protein thay cho khung đường – phosphate, vẫn nhận diện được trình tự base. Vậy phosphate không phải lựa chọn duy nhất về mặt hoá học.'],
+     ['card','Giới hạn của giải thích tiến hoá','Các lợi thế hoá học của phosphate đã được nghiên cứu, nhưng chưa thể khẳng định chính xác con đường tiến hoá ban đầu dẫn đến việc dùng phosphate trong DNA.'],
+     ['note','Phosphate vừa giữ thông tin theo trật tự, vừa tạo khung DNA ổn định, tương thích với môi trường tế bào và vẫn để enzyme xử lý được.'],
+     ['gl',[['Ổn định hoá học','Liên kết bền về động học (kinetic — tốc độ phản ứng) có tốc độ tự phân huỷ thấp trong điều kiện xác định; không đồng nghĩa với không thể bị phá vỡ.'],
+       ['Giải thích tiến hoá','Các đặc tính có lợi về hoá học giúp lý giải mức độ phù hợp của phosphate; chúng không phải bằng chứng trực tiếp về trình tự sự kiện trong nguồn gốc sự sống.']]],
+     ['ref',['Westheimer FH. Why nature chose phosphates. Science (1987). doi:10.1126/science.2434996','Why nature really chose phosphate. PMC7032660','Why nature chose phosphate to modify proteins. PMC3415839','How prebiotic chemistry and early life chose phosphate. PMC6462974','Primitive genetic polymers. PMC2982173']]]}
+  ]};
+  return {phos};
+})();
+let gnDocTab=0;
+function gnDocHtml(key){
+  const D=GN_DOC[key];if(!D)return '';
+  const T=D.tabs[Math.min(gnDocTab,D.tabs.length-1)];
+  const blk=b=>{const [k,v,w]=b;
+    if(k==='h')return '<h4 class="gd-h">'+esc(v)+'</h4>';
+    if(k==='p')return '<p class="gd-p">'+esc(v)+'</p>';
+    if(k==='fig')return '<div class="gn-f2w">'+v+'</div>';
+    if(k==='fig2')return '<div class="gn-f2w">'+(GN_FIG2[v]||'')+'</div>';
+    if(k==='note')return '<p class="gn-f2n"><b>Ghi nhớ:</b> '+esc(v)+'</p>';
+    if(k==='two')return '<div class="gn-f2t">'+v.map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div>';
+    if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
+    if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
+      +w.map(c=>'<div><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></div>').join('')+'</div></div>';
+    if(k==='gl')return '<details class="gd-gl"><summary>📖 Chú giải thuật ngữ</summary><dl>'+v.map(g=>'<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>').join('')+'</dl></details>';
+    if(k==='ref')return '<details class="gd-gl"><summary>📚 Tài liệu tham khảo</summary><ol class="gd-ref">'+v.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol></details>';
+    return ''};
+  return '<div class="gd-tabs">'+D.tabs.map((t,i)=>'<button type="button" data-act="gn-doc" data-v="'+i+'" aria-pressed="'+(t===T)+'"><i>'+t.ic+'</i><small>'+t.k+'</small><span>'+esc(t.n)+'</span></button>').join('')+'</div>'
+   +'<div class="gd-sub">'+T.k+' · '+esc(T.h)+'</div>'+T.b.map(blk).join('');
+}
 let gnAnnSig="",gnAnnSel=-1,gnAnnL=[];
 function gnAnnPick(i){
-  gnAnnSel=(gnAnnSel===i?-1:i);
+  gnAnnSel=(gnAnnSel===i?-1:i);gnDocTab=0;
   const host=document.querySelector(".gn-full #gn-ann");if(!host)return;
   host.querySelectorAll(".gn-al").forEach((e,k)=>e.classList.toggle("on",k===gnAnnSel));
   gnAnnDetail();
@@ -7809,7 +7980,7 @@ function gnAnnDetail(){
   d.style.borderColor=a.c;
   d.innerHTML='<b style="color:'+a.c+'">'+esc(a.t)+(a.s?' <i>· '+esc(a.s)+'</i>':'')+'</b>'
    +(a.d&&a.d.length?'<dl>'+a.d.map(r=>{
-       if(r[0]==='#fig')return '<div class="gn-f2w">'+(GN_FIG2[r[1]]||'')+'</div>';
+       if(r[0]==='#doc')return gnDocHtml(r[1]);if(r[0]==='#fig')return '<div class="gn-f2w">'+(GN_FIG2[r[1]]||'')+'</div>';
        if(r[0]==='#two')return '<div class="gn-f2t">'+r[1].map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join("")+'</div>';
        if(r[0]==='#note')return '<p class="gn-f2n"><b>Hiểu đơn giản:</b> '+esc(r[1])+'</p>';
        return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>'
@@ -12221,7 +12392,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v609";
+const APP_BUILD="nhipsong-v610";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -14393,6 +14564,7 @@ document.addEventListener("click",e=>{
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
    case "gn-ann":{gnAnnPick(+el.dataset.v);break}
+   case "gn-doc":{gnDocTab=+el.dataset.v;gnAnnDetail();break}
    case "gym-exph":{exPhPick(el.dataset.v);break}
    case "gym-exph-del":{const n=el.dataset.v;if(confirm("Xoá ảnh của bài này?")){exPhSave(n,null);gymGuideSheet(n)}break}
    case "gn-zoom":{gnZoom();break}

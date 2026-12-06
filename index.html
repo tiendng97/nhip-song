@@ -1629,7 +1629,12 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gym-homef.on{background:#2f9e6f;border-color:#2f9e6f;color:#fff}
 .gym-homef.on small{opacity:.9}
 .gym-ph-anim figcaption .lnk{background:none;border:0;padding:0;color:#c0564a;text-decoration:underline;font:inherit;cursor:pointer}
-.gn-dg{padding:2px 0 6px}
+.gn-dg{padding:2px 0 10px;margin-bottom:8px}
+.gn-dg>summary{cursor:pointer;list-style:none;padding:9px 11px;border-radius:12px;font-size:12.5px;font-weight:600;
+  border:1px solid rgba(72,190,230,.3);background:linear-gradient(180deg,#101e33,#0b1424);margin-bottom:8px}
+.gn-dg>summary::-webkit-details-marker{display:none}
+.gn-dg>summary::after{content:"▾";float:right;opacity:.7}
+.gn-dg[open]>summary::after{content:"▴"}
 .gn-dgi{display:block;width:100%;padding:0;border:1px solid rgba(72,190,230,.3);border-radius:14px;
   overflow:hidden;background:#060b14;cursor:zoom-in;box-shadow:0 0 18px rgba(53,208,230,.12)}
 .gn-dgi img{display:block;width:100%;height:auto}
@@ -1767,9 +1772,9 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-st b{display:block;font-size:12.5px}
 .gn-st span{display:block;font-size:10.5px;line-height:1.4;color:var(--ink-3,#7A8A84);margin-top:1px}
 .gn-sa{text-align:center;font-size:12px;color:var(--ink-3,#7A8A84);line-height:1.3}
-.gn-tabs{grid-template-columns:repeat(6,1fr)}
+.gn-tabs{grid-template-columns:repeat(5,1fr)}
 .gn-panel{flex:1 1 58%;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--surface)}
-.gn-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);flex:none}
+.gn-tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);flex:none}
 .gn-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:none;border-right:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:10.5px;cursor:pointer}
 .gn-tabs button:last-child{border-right:none}
 .gn-tabs button i{font-style:normal;font-size:15px;line-height:1}
@@ -7661,16 +7666,6 @@ function gnTile(ic,lb,act,v,on){return '<button type="button" class="gn-tile'+(o
 
 function gnBody(){
   const G=ui.gn,T=G.tab;
-  if(T==="d"){
-    return '<div class="gn-dg">'
-     +'<button type="button" class="gn-dgi" data-act="gn-zoom"><img src="img/so-do-gen.jpg?v='+APP_BUILD+'" alt="Sơ đồ từ thức ăn đến bật tắt gen"></button>'
-     +'<p class="gn-dgh">Chạm vào ảnh để phóng to và kéo xem từng phần</p>'
-     +'<div class="gn-key"><h4>🎯 4 ý cần nhớ</h4><ol>'
-     +GN_KEY.map(k=>'<li><i></i><span>'+esc(k)+'</span></li>').join("")
-     +'</ol><div class="gn-onoff"><span class="on">ON<em>biểu hiện cao</em></span>'
-     +'<span class="off">OFF<em>biểu hiện thấp</em></span></div></div>'
-     +'<p class="gn-fin">Thức ăn không viết lại trình tự DNA.<br><b>Nó chủ yếu ảnh hưởng cách tế bào đọc các gen sẵn có.</b></p></div>';
-  }
   if(T==="s"){
     return '<div class="gn-scl">'+GN_SCALE.map((r,i)=>{
       const op=G.s===i;
@@ -7680,11 +7675,19 @@ function gnBody(){
      +'<div class="gn-sum"><b>Một gen nằm ở đâu</b><ol><li>Gen là một đoạn trên sợi DNA, trung bình 10–100 nghìn cặp base</li><li>Người có khoảng 20 000 gen mã hoá protein</li><li>Toàn bộ exon chỉ chiếm 1–2% DNA, phần còn lại phần lớn là vùng điều hoà</li></ol></div>';
   }
   if(T==="f"){
+    const sodo='<details class="gn-dg" open><summary>🗺 Sơ đồ: từ thức ăn đến bật/tắt gen</summary>'
+     +'<button type="button" class="gn-dgi" data-act="gn-zoom"><img src="img/so-do-gen.jpg?v='+APP_BUILD+'" alt="Sơ đồ từ thức ăn đến bật tắt gen" loading="lazy"></button>'
+     +'<p class="gn-dgh">Chạm vào ảnh để phóng to và kéo xem từng phần</p>'
+     +'<div class="gn-key"><h4>🎯 4 ý cần nhớ</h4><ol>'
+     +GN_KEY.map(k=>'<li><i></i><span>'+esc(k)+'</span></li>').join("")
+     +'</ol><div class="gn-onoff"><span class="on">ON<em>biểu hiện cao</em></span>'
+     +'<span class="off">OFF<em>biểu hiện thấp</em></span></div></div>'
+     +'<p class="gn-fin">Thức ăn không viết lại trình tự DNA.<br><b>Nó chủ yếu ảnh hưởng cách tế bào đọc các gen sẵn có.</b></p></details>';
     const row='<div class="gn-row">'+GN_F.map(f=>gnTile(f.ic,f.t,"gn-f",f.id,G.f===f.id)).join("")+'</div>';
     const f=GN_F.find(x=>x.id===G.f);
-    if(!f)return row+'<p class="gn-hint">Chạm một yếu tố để xem nó đi vào gen bằng đường nào, rồi chọn <b>thuận lợi</b> hay <b>bất lợi</b> để mô hình chạy theo.</p>';
+    if(!f)return sodo+row+'<p class="gn-hint">Chạm một yếu tố để xem nó đi vào gen bằng đường nào, rồi chọn <b>thuận lợi</b> hay <b>bất lợi</b> để mô hình chạy theo.</p>';
     const m=G.mode==="b"?f.b:f.g;
-    return row+'<div class="gn-d"><div class="gn-dh"><i>'+f.ic+'</i><b>'+esc(f.t)+'</b></div>'
+    return sodo+row+'<div class="gn-d"><div class="gn-dh"><i>'+f.ic+'</i><b>'+esc(f.t)+'</b></div>'
      +'<table class="gn-t"><tbody><tr><th>Cơ chế</th><td>'+esc(f.mech)+'</td></tr>'
      +'<tr><th>Lớp tác động</th><td class="gn-chips">'+f.ly.map(gnChip).join("")+'</td></tr></tbody></table>'
      +'<div class="gn-md"><button type="button" data-act="gn-fm" data-v="g" aria-pressed="'+(G.mode!=="b")+'">✅ Thuận lợi</button>'
@@ -7831,7 +7834,7 @@ function gnOpen(){
    +'</div>'
    +'<div class="gn-panel"><div class="gn-bar"><div class="gn-cap" id="gn-cap">Kéo xoay · 2 ngón phóng to · chạm một thành phần để xem giải thích</div>'
    +'<div class="gn-meter"><span>Biểu hiện gen</span><b id="gn-mv">—</b><div class="gn-mbar"><i id="gn-mb"></i></div></div></div><div class="gn-tabs">'
-   +[["d","🗺","Sơ đồ"],["s","🪜","Tầng cấu trúc"],["f","🌱","Yếu tố ngoài"],["l","🔧","Lớp điều hoà"],["p","🧩","Thành phần"],["o","➡️","Hệ quả"]]
+   +[["s","🪜","Tầng cấu trúc"],["f","🌱","Yếu tố ngoài"],["l","🔧","Lớp điều hoà"],["p","🧩","Thành phần"],["o","➡️","Hệ quả"]]
      .map(t=>'<button type="button" data-act="gn-tab" data-v="'+t[0]+'" aria-pressed="'+(t[0]==="f")+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>').join("")
    +'</div><div class="gn-body" id="gn-body"></div></div>';
   document.body.appendChild(d);
@@ -12109,7 +12112,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v598";
+const APP_BUILD="nhipsong-v599";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

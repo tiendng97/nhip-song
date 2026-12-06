@@ -383,7 +383,7 @@ export async function mount(host,opt){
       ['Nối với ai','Một phía nối với gốc phosphate, phía kia giữ lấy một chữ cái di truyền'],
       ['Điểm đặc biệt','So với đường trong RNA thì nó thiếu một nguyên tử oxy. Chữ deoxy nghĩa là mất oxy'],
       ['Nhớ để làm gì','Thiếu đúng nguyên tử oxy đó làm DNA bền hơn RNA rất nhiều, nên cơ thể dùng DNA để cất giữ thông tin cả đời']]},
-    {t:'Khung đường–phosphate',s:'hai dải ngoài cùng',c:'#c07a2c',p:PA(2,1),d:[
+    {t:'Khung đường–phosphate',s:'hai dải ngoài cùng',c:'#c07a2c',p:PA(10,1),d:[
       ['Là gì','Hai dải chạy dọc phía ngoài, do đường và phosphate nối luân phiên nhau tạo thành'],
       ['Ví như','Giống hai sợi dây hai bên của một cái thang dây, còn các chữ cái di truyền là bậc thang ở giữa'],
       ['Điểm đặc biệt','Hai dải chạy ngược chiều nhau, nên sợi DNA có đầu trên và đầu dưới phân biệt rõ'],

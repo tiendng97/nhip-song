@@ -4494,6 +4494,14 @@ details.cover summary::-webkit-details-marker{display:none}
 .gn-full.adoc .gn-adet{flex:1 1 auto;margin-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .gn-adx{position:sticky;float:right;z-index:3;top:0;margin:-4px -26px 0 0}
 .gd-tabs{position:sticky;top:-10px;clear:both;z-index:2;margin:-2px -4px 8px;padding:4px;background:#0b1423;border-radius:10px}
+.gd-flow{margin:8px 0;text-align:center}
+.gd-flow>i{display:block;font-style:normal;color:#8fb6d8;font-size:13px;line-height:1.5}
+.gd-flow .f1{padding:8px 10px;border-radius:10px;background:rgba(229,83,61,.1);border:1px solid rgba(229,83,61,.45)}
+.gd-flow .f1 b{display:block;font-size:12px;color:#ffb3a8}.gd-flow .f1 span{font-size:11px;color:var(--ink-2)}
+.gd-flow .f2{padding:8px;border-radius:10px;border:1px solid var(--line);background:#0a1220;font-size:12.5px;font-weight:700;color:#e9f2ff}
+.gd-flow .f3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.gd-flow .f3 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:#0a1220;color:inherit;font:inherit;cursor:pointer}
+.gd-flow .f3 em{font-style:normal;font-size:17px}.gd-flow .f3 b{font-size:11px;color:#e9f2ff}.gd-flow .f3 span{font-size:10px;color:var(--ink-3);line-height:1.3}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -9090,10 +9098,18 @@ const GN_DOC=(()=>{
      L(50,62,290,62,C.ln,2.2)+L(150,22,150,102,C.ln,2.2)+L(145,26,145,50,C.ln,1.6)
     +sug(34,62,18)+sug(306,62,18)+tx(34,96,'Đường',{f:10.5})+tx(306,96,'Đường',{f:10.5})
     +tx(72,52,'C3′',{f:10.5,b:1,c:C.ok})+tx(268,52,'C5′',{f:10.5,b:1,c:C.ok})
-    +at(100,62,'O',C.O,10)+at(200,62,'O',C.O,10)+at(150,22,'O',C.O,10)+at(150,102,'O',C.O,10)+at(150,62,'P',C.P,15)
+    +at(100,62,'O','#2f9e6f',10)+at(200,62,'O','#2f9e6f',10)+at(150,22,'O',C.O,10)+at(150,102,'O',C.O,10)+at(150,62,'P',C.P,15)
     +tx(166,108,'−',{f:18,b:1,c:C.neg,a:'start'})
     +tx(170,126,'C–O–P–O–C · hai liên kết ester, một cầu nối',{f:10}));
 
+  const fBond2=sv(340,182,
+     '<rect x="98" y="4" width="104" height="156" rx="12" fill="rgba(229,83,61,.07)" stroke="'+C.O+'" stroke-width="1.3" stroke-dasharray="5 4"/>'
+    +L(46,78,294,78,C.ln,2.2)+L(150,38,150,118,C.ln,2.2)+L(145,42,145,66,C.ln,1.6)
+    +sug(28,78,17)+sug(312,78,17)+tx(28,110,'Đường',{f:10.5})+tx(312,110,'Đường',{f:10.5})
+    +at(74,78,'O','#2f9e6f',11)+at(226,78,'O','#2f9e6f',11)+tx(74,104,'O cầu nối',{f:9.5,c:'#7fe0a8'})+tx(226,104,'O cầu nối',{f:9.5,c:'#7fe0a8'})
+    +at(150,38,'O',C.O,11)+at(150,118,'O',C.O,11)+at(150,78,'P',C.P,15)+tx(166,124,'−',{f:18,b:1,c:C.neg,a:'start'})
+    +tx(150,20,'O không cầu nối',{f:9.5,b:1,c:'#ff8f80'})+tx(150,150,'O không cầu nối',{f:9.5,b:1,c:'#ff8f80'})
+    +tx(170,177,'Mô hình phẳng; thực tế phosphate có dạng tứ diện',{f:9.5}));
   const fSynth=sv(340,140,
      sug(30,48,17)+L(47,48,74,48,C.ln,2)+tx(62,38,'3′–OH',{f:10.5,b:1,c:C.ok})+tx(30,82,'Đầu chuỗi',{f:10})
     +arr(86,48,224,48,C.ok)+tx(155,38,'DNA polymerase',{f:10.5,b:1,c:C.ok})
@@ -9162,23 +9178,28 @@ const GN_DOC=(()=>{
        ['DNA polymerase và dNTP','Polymerase là enzyme tăng tốc phản ứng nối nucleotide. dNTP (deoxynucleoside triphosphate — nucleotide mang ba phosphate): phosphate α nằm sát đường, hai phosphate ngoài tách ra thành PPi (pyrophosphate — hai phosphate dính nhau).'],
        ['Thuỷ phân','Phản ứng dùng nước để làm đứt liên kết hoá học. Thuỷ phân PPi thành hai phosphate vô cơ giúp thúc đẩy phản ứng tổng hợp DNA.']]]]},
    {k:'2',ic:'⚡',n:'Điện tích âm',h:'Điện tích âm: phosphate hút nước và histone',b:[
-     ['h','2.1. Phosphate trong DNA khác phosphate tự do thế nào?'],
-     ['fig',fBond],
-     ['p','Trong DNA, phosphate đã dùng hai oxy để tạo hai liên kết ester với hai phân tử đường. Một oxy gắn với phosphor bằng liên kết đôi. Oxy cuối cùng không gắn gì thêm và giữ một điện tích âm.'],
-     ['two',[['Phosphate tự do','Tối đa 3 điện tích âm (PO₄³⁻). Ở pH 7,4 của cơ thể chủ yếu là dạng 1− và 2−.'],['Phosphate trong DNA','Đúng 1 điện tích âm cho mỗi nucleotide, vì hai oxy đã dùng để nối đường.']]],
-     ['p','Oxy mang điện âm này nhả H⁺ rất dễ, nên ở pH của tế bào nó hầu như luôn mang điện âm. Cả mạch DNA vì vậy là một chuỗi dài điện âm, mỗi nucleotide một điện tích. Điện âm này hút mọi thứ mang điện dương quanh DNA, trước hết là nước và histone.'],
-     ['h','2.2. Với nước → DNA tan được trong tế bào'],
+     ['h','2.1. Phosphate nối hai đường, vậy hai oxy còn lại làm gì?'],
+     ['p','Phosphor (P) liên kết với 4 nguyên tử oxy, chia thành hai loại:'],
+     ['two',[['2 oxy cầu nối','Nối P với hai phân tử đường (carbon 3′ và 5′).'],['2 oxy không cầu nối','Không nối với đường. Đây là nơi điện tích âm nằm chủ yếu.']]],
+     ['fig',fBond2],
+     ['flow',['Hai oxy không cầu nối','Điện tích âm phân bố chủ yếu trên hai oxy này.'],'Nhóm phosphate mang điện âm (−1)',[['💧','Tương tác với nước','Giúp DNA ưa nước','gd-a22'],['🧲','Hút histone','Hỗ trợ đóng gói DNA','gd-a23'],['🛡️','Tăng độ bền','Hạn chế tự đứt mạch','gd-s3']]],
+     ['p','Hai oxy không cầu nối không phải “đầu nối bỏ trống”: chúng vẫn liên kết với P. Điện tích −1 cũng không nằm cố định trên một oxy mà trải đều giữa hai oxy này, nhờ hiện tượng cộng hưởng electron. Hình trên vẽ một nối đôi và một O⁻ chỉ là cách vẽ quy ước.'],
+     ['two',[['Phosphate tự do','Tối đa 3 điện tích âm (PO₄³⁻). Ở pH 7,4 của cơ thể chủ yếu là dạng 1− và 2−.'],['Phosphate trong DNA','Đúng 1 điện tích âm mỗi nucleotide, vì hai oxy đã dùng để nối đường.']]],
+     ['p','Ở pH của tế bào, điện tích này hầu như luôn có mặt. Cả mạch DNA vì vậy là một chuỗi dài điện âm, mỗi nucleotide một điện tích — đó là gốc của ba tác dụng ở các mục tiếp theo.'],
+     ['h','2.2. Với nước → DNA tan được trong tế bào','gd-a22'],
      ['p','Nước có hai đầu điện tích khác nhau: oxy hút electron mạnh hơn hydro, tạo đầu δ− ở oxy và đầu δ+ ở hydro. Phosphate trong DNA có điện âm thực sự.'],
      ['fig',fWater],
      ['fig',fHyd],
      ['p','Nhiều phosphate nằm ở mặt ngoài DNA → nhiều điểm tương tác với nước. Lớp nước này luôn chuyển động và trao đổi với môi trường. Các ion dương trong dịch tế bào còn che chắn lực đẩy giữa các phosphate. Nhờ vậy DNA tồn tại được trong môi trường nước, nhưng không có nghĩa DNA hoàn toàn tự do hoà tan khi đã đóng gói với protein.'],
-     ['h','2.3. Với histone → DNA quấn gọn trong nhân'],
+     ['h','2.3. Với histone → DNA quấn gọn trong nhân','gd-a23'],
      ['p','Histone có nhiều lysine và arginine mang điện dương. Lực hút trái dấu với phosphate góp phần giúp DNA quấn quanh lõi protein.'],
      ['fig',fHis],
      ['p','Khoảng 147 cặp base quấn quanh 8 histone. DNA dài khoảng 2 m trong một tế bào lưỡng bội điển hình được xếp gọn trong nhân chỉ rộng vài micromet. Lực hút điện là một phần cơ chế, không phải toàn bộ.'],
      ['note','Điện âm → hút đầu δ+ của nước → lớp hydrat hoá. Khung không mang điện vẫn có thể ưa nước nếu có nhóm hoá học phù hợp; phosphate không phải cách duy nhất.'],
      ['res','Kết quả','DNA vừa sống được trong môi trường nước, vừa đóng gói gọn trong nhân tế bào.'],
-     ['gl',[['Phân cực điện tích (δ+ và δ−)','Electron trong nước không phân bố đều: oxy hút electron mạnh hơn hydro. Ký hiệu δ biểu thị điện tích một phần; cả phân tử nước vẫn trung hoà.'],
+     ['gl',[['Oxy cầu nối và không cầu nối','Oxy cầu nối nằm giữa P và đường, làm “cầu” nối hai bên. Oxy không cầu nối chỉ gắn với P, quay ra ngoài.'],
+       ['Cộng hưởng electron','Khi một cặp electron có thể nằm ở nhiều vị trí tương đương, nó trải đều trên các vị trí đó. Ở phosphate trong DNA, điện tích −1 chia đều cho hai oxy không cầu nối, nên mỗi oxy mang khoảng −½.'],
+       ['Phân cực điện tích (δ+ và δ−)','Electron trong nước không phân bố đều: oxy hút electron mạnh hơn hydro. Ký hiệu δ biểu thị điện tích một phần; cả phân tử nước vẫn trung hoà.'],
        ['Ion','Nguyên tử hoặc nhóm nguyên tử mang điện do mất hay nhận electron, hoặc do thay đổi trạng thái proton hoá. Ví dụ Na⁺, Mg²⁺ và phosphate trong DNA.'],
        ['Tương tác tĩnh điện và liên kết hydro','Điện tích trái dấu hút nhau, cùng dấu đẩy nhau. Hydro mang δ+ của nước tương tác với oxy của phosphate qua liên kết hydro; đây không phải liên kết cộng hoá trị mới.'],
        ['Hydrat hoá và che chắn điện tích','Hydrat hoá là nước bao quanh chất tan. Ion dương tập trung gần DNA làm giảm lực đẩy điện giữa các đoạn DNA mang điện âm.'],
@@ -9210,7 +9231,8 @@ let gnDocTab=0;
 function gnDocHtml(key){
   const D=GN_DOC[key];if(!D)return '';
   const blk=b=>{const [k,v,w]=b;
-    if(k==='h')return '<h4 class="gd-h">'+esc(v)+'</h4>';
+    if(k==='h')return '<h4 class="gd-h"'+(w?' id="'+w+'"':'')+'>'+esc(v)+'</h4>';
+    if(k==='flow')return '<div class="gd-flow"><div class="f1"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><i>↓</i><div class="f2">'+esc(w)+'</div><i>↓</i><div class="f3">'+b[3].map(c=>'<button type="button" data-act="gn-doc" data-v="'+c[3]+'"><em>'+c[0]+'</em><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></button>').join('')+'</div></div>';
     if(k==='p')return '<p class="gd-p">'+esc(v)+'</p>';
     if(k==='fig')return '<div class="gn-f2w">'+v+'</div>';
     if(k==='fig2')return '<div class="gn-f2w">'+(GN_FIG2[v]||'')+'</div>';
@@ -9228,7 +9250,7 @@ function gnDocHtml(key){
   return '<div class="gd-tabs">'+D.tabs.map((t,i)=>'<button type="button" data-act="gn-doc" data-v="'+i+'"><i>'+t.ic+'</i><span>'+(num(t)&&num(t)!=='✓'?num(t)+'. ':'')+esc(t.n)+'</span></button>').join('')+'</div>'
    +D.tabs.map((t,i)=>'<section class="gd-sec" id="gd-s'+i+'"><div class="gd-sub">'+(num(t)?'<em>'+num(t)+'</em>':'<em>'+t.ic+'</em>')+'<span>'+esc(t.h)+'</span></div>'+t.b.map(blk).join('')+'</section>').join('');
 }
-function gnDocGo(i){const d=document.querySelector(".gn-full .gn-adet"),s=d&&d.querySelector("#gd-s"+i);if(s){const tb=d.querySelector(".gd-tabs"),h=tb?tb.offsetHeight:0;d.scrollTo({top:s.offsetTop-h-4,behavior:"smooth"})}}
+function gnDocGo(i){const d=document.querySelector(".gn-full .gn-adet"),s=d&&d.querySelector(/^\d+$/.test(i)?"#gd-s"+i:"#"+i);if(s){const tb=d.querySelector(".gd-tabs"),h=tb?tb.offsetHeight:0;d.scrollTo({top:s.offsetTop-h-4,behavior:"smooth"})}}
 let gnAnnSig="",gnAnnSel=-1,gnAnnL=[];
 function gnAnnPick(i){
   gnAnnSel=(gnAnnSel===i?-1:i);
@@ -13659,7 +13681,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v614";
+const APP_BUILD="nhipsong-v615";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -15831,7 +15853,7 @@ document.addEventListener("click",e=>{
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
    case "gn-ann":{gnAnnPick(+el.dataset.v);break}
-   case "gn-doc":{gnDocGo(+el.dataset.v);break}
+   case "gn-doc":{gnDocGo(el.dataset.v);break}
    case "gym-exph":{exPhPick(el.dataset.v);break}
    case "gym-exph-del":{const n=el.dataset.v;if(confirm("Xoá ảnh của bài này?")){exPhSave(n,null);gymGuideSheet(n)}break}
    case "gn-zoom":{gnZoom();break}

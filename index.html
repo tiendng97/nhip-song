@@ -12221,7 +12221,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v606";
+const APP_BUILD="nhipsong-v607";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -12945,10 +12945,10 @@ function gymDayAnalysis(G,d){if(ui.daRef)d=ui.daRef;const {L,dr,sx,dn}=ggData(G,
     const u=gymExx(a.ex)||{},db=GYM_EXDB_BY[a.ex]||{},cm=GYM_CORE_META[a.ex]||[];const eq=u.eq||cm[0]||'Khác';EQ[eq]=(EQ[eq]||0)+1;const lv=u.lv||cm[1]||'Chưa rõ';LV[lv]=(LV[lv]||0)+1;const mc=db.mec||cm[2];if(mc)MEC[mc]++;
     const lg=C.lg,pg=lg==="Toàn thân"?"Toàn thân":lg==="Chân"?"Chân":lg==="Bụng"?"Core":lg==="Lưng"?"Kéo":lg==="Ngực"||lg==="Vai"?"Đẩy":lg==="Tay"?(/cuốn|curl|nhị đầu/i.test(a.ex+' '+(u.en||''))?"Kéo":"Đẩy"):"Toàn thân";if(lg!=="Giãn cơ"&&!gymIsStr(a.ex)){PAT[pg]+=n;(PX[pg]=PX[pg]||[]).push(a)}});
   // tuần (gồm hôm nay)
-  const ws=rs,WMS={},WMV={},WGS={},WGV={},WD={};
+  const ws=rs,WMS={},WMV={},WGS={},WGV={},WD={},WX={};
   G.sessions.filter(x=>x.sport==="gym"&&x.date>=rs&&x.date<=re&&x.date!==d).forEach(x=>(x.items||[]).forEach(i=>{const ts=rvSets(i),n=ts.length?nHQ(ts):(+i.s||0),v=ts.reduce((s,t)=>s+(+t.k||0)*(t.u?0:(+t.r||0)),0),C=daContrib(i.ex,n,v,G.lib,setsINOL(ts,B1[i.ex]));
-    Object.entries(C.mus).forEach(([k,o])=>{WMS[k]=(WMS[k]||0)+o.s;WMV[k]=(WMV[k]||0)+o.v;WMI[k]=(WMI[k]||0)+o.i});Object.entries(C.grp).forEach(([g,o])=>{WGS[g]=(WGS[g]||0)+o.s;WGV[g]=(WGV[g]||0)+o.v;WGI[g]=(WGI[g]||0)+o.i;(WD[g]=WD[g]||new Set()).add(x.date)})}));
-  Object.entries(MS).forEach(([k,v])=>WMS[k]=(WMS[k]||0)+v);Object.entries(MV).forEach(([k,v])=>WMV[k]=(WMV[k]||0)+v);Object.entries(GS).forEach(([g,v])=>{WGS[g]=(WGS[g]||0)+v;(WD[g]=WD[g]||new Set()).add(d)});Object.entries(GV).forEach(([g,v])=>WGV[g]=(WGV[g]||0)+v);Object.entries(MI).forEach(([k,v])=>WMI[k]=(WMI[k]||0)+v);Object.entries(GI).forEach(([g,v])=>WGI[g]=(WGI[g]||0)+v);
+    Object.entries(C.mus).forEach(([k,o])=>{WMS[k]=(WMS[k]||0)+o.s;WMV[k]=(WMV[k]||0)+o.v;WMI[k]=(WMI[k]||0)+o.i});Object.entries(C.grp).forEach(([g,o])=>{WGS[g]=(WGS[g]||0)+o.s;WGV[g]=(WGV[g]||0)+o.v;WGI[g]=(WGI[g]||0)+o.i;(WX[g]=WX[g]||[]).push({ex:i.ex,date:x.date,r:o.r,s:o.s});(WD[g]=WD[g]||new Set()).add(x.date)})}));
+  Object.entries(MS).forEach(([k,v])=>WMS[k]=(WMS[k]||0)+v);Object.entries(MV).forEach(([k,v])=>WMV[k]=(WMV[k]||0)+v);Object.entries(GS).forEach(([g,v])=>{WGS[g]=(WGS[g]||0)+v;(WD[g]=WD[g]||new Set()).add(d)});Object.entries(GX).forEach(([g,L])=>L.forEach(x=>(WX[g]=WX[g]||[]).push({ex:x.a.ex,date:d,r:x.r,s:x.s})));Object.entries(GV).forEach(([g,v])=>WGV[g]=(WGV[g]||0)+v);Object.entries(MI).forEach(([k,v])=>WMI[k]=(WMI[k]||0)+v);Object.entries(GI).forEach(([g,v])=>WGI[g]=(WGI[g]||0)+v);
   const WL=hp==="month"||hp==="year"?'TB/tuần':'Tuần',f0=(G.sessions.filter(x=>x.sport==="gym"&&(x.items||[]).length).map(x=>x.date).sort()[0])||rs,rs2=f0>rs?f0:rs,nW=hp==="month"||hp==="year"?Math.max(1,(diffDays(d<re?d:re,rs2)+1)/7):1;if(nW!==1)[WMS,WMV,WGS,WGV,WMI,WGI].forEach(o=>Object.keys(o).forEach(k=>o[k]=o[k]/nW));
   const met="sets",hm=hp==="day"?"day":"week";
   const pick=(a,b,c,d2,e,f)=>met==="sets"?(hm==="week"?b:a):met==="vol"?(hm==="week"?d2:c):(hm==="week"?f:e);
@@ -12994,6 +12994,14 @@ function gymDayAnalysis(G,d){if(ui.daRef)d=ui.daRef;const {L,dr,sx,dn}=ggData(G,
     D['g:'+g]='<h4>'+gymGrpIco(g)+' '+esc(g)+'</h4><p class="db-p">Hôm nay <b>'+r1(GS[g]||0)+' set tính</b> · tuần <b>'+ws2+'/12–20 set</b> '+wi+' '+wl+' · '+(WD[g]?WD[g].size:0)+' buổi/tuần'+(last?' · lần trước '+last.slice(8,10)+'/'+last.slice(5,7)+' ('+diffDays(d,last)+' ngày)':'')+'</p>'
      +(names.length?'<table class="db-t"><tr><th>Cơ</th><th>Hôm nay</th><th>'+WL+'</th></tr>'+names.map(k=>{const a=subD.find(x=>x.k===k),b=subW.find(x=>x.k===k),c=subV.find(x=>x.k===k);return '<tr title="'+esc(((a||b).ns||[]).join(', '))+'"><td>'+esc(k)+'<small>'+esc(((a||b).ns||[]).map(n=>n.replace(/^Cơ /,'')).join(', '))+'</small></td><td>'+(a?r1(a.v):'–')+'</td><td>'+(b?r1(b.v):'–')+'</td></tr>'}).join('')+'</table>':'<p class="muted">Chưa có cơ nào của nhóm này được tập.</p>')
      +(GX[g]?'<div class="db-sub">Bài tác động hôm nay</div><table class="db-t"><tr><th>Bài</th><th>Vai trò</th><th>Set tính</th></tr>'+GX[g].map(x=>'<tr><td>'+esc(x.a.ex)+'<small>'+x.a.ts.map(t=>(+t.k?t.k+'×':'')+t.r+(setHQ(t)?'':' ✗')).join(' · ')+(B1[x.a.ex]?' · tạ tối đa≈'+B1[x.a.ex]+'kg':'')+(x.a.plan?' (kế hoạch)':'')+'</small></td><td>'+(x.r==='p'?'chính':'phụ ½')+'</td><td>'+r1(x.s)+'</td></tr>').join('')+'</table>':'')
+     +(()=>{const L=WX[g]||[];if(!L.length)return '';
+        const m={};L.forEach(x=>{const o=m[x.ex]=m[x.ex]||{s:0,ds:new Set(),r:x.r};o.s+=x.s;o.ds.add(x.date);if(x.r==='chính')o.r='chính'});
+        const rows=Object.entries(m).sort((a,b)=>b[1].s-a[1].s);
+        const tot=rows.reduce((q,x)=>q+x[1].s,0);
+        return '<div class="db-sub">Bài tác động cả '+(WL==='Tuần'?'tuần':WL.toLowerCase())+' · '+rows.length+' bài · '+r1(tot)+' set tính</div>'
+         +'<table class="db-t"><tr><th>Bài</th><th>Buổi</th><th>Set tính</th></tr>'
+         +rows.map(([ex,o])=>'<tr><td>'+esc(ex)+'<small>'+[...o.ds].sort().map(dd=>dd.slice(8,10)+'/'+dd.slice(5,7)).join(' · ')+'</small></td><td>'+o.ds.size+'</td><td>'+r1(o.s)+'</td></tr>').join('')
+         +'</table>'})()
      +'<p class="db-f">Set tính = set 5–30 rep, tập đến hết sức · cơ chính 1, cơ phụ ½ · ✗ = set không tính (dưới 5 hoặc trên 30 rep).</p>'});
   const inT=Math.round(all.reduce((x,a)=>x+(a.inol||0),0)*100)/100;
   const inA=all.filter(a=>a.inol>0),inAvg=inA.length?Math.round(inA.reduce((x,a)=>x+a.inol,0)/inA.length*100)/100:0,inLv=inAvg>2?'🔴 quá':inAvg>1?'🟠 nặng':inAvg>=0.4?'🟢 tốt':inAvg>0?'🟡 nhẹ':'–';

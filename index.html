@@ -7725,17 +7725,22 @@ function gnAnn(L){
   const host=d.querySelector("#gn-ann"),st=d.querySelector(".gn-stage");
   if(!host||!st)return;
   if(!L||!L.length){if(host.innerHTML)host.innerHTML="";return}
-  const W=st.clientWidth,H=st.clientHeight,RH=30,TOP=58,PAD=8;
+  const W=st.clientWidth,H=st.clientHeight,RH=27,TOP=92,PAD=8;
   const A=[],B=[];
-  L.forEach(a=>(a.x<W*.46?A:B).push(a));
+  if(L.length>5){L.slice().sort((p,q)=>p.y-q.y).forEach((a,i)=>(i%2?B:A).push(a))}
+  else L.forEach(a=>(a.x<W*.46?A:B).push(a));
   const lay=(arr,side)=>{arr.sort((p,q)=>p.y-q.y);
     return arr.map((a,i)=>Object.assign({},a,{ly:TOP+i*RH,side:side}))};
   const all=lay(A,"l").concat(lay(B,"r"));
   let sv="",ht="";
   all.forEach(a=>{
     const ex=a.side==="l"?PAD+104:W-PAD-104;
-    sv+='<path d="M'+ex+' '+a.ly+' L'+a.x.toFixed(0)+' '+a.y.toFixed(0)+'" stroke="'+a.c+'" stroke-width="1.2" fill="none" opacity=".8"/>'
-      +'<circle cx="'+a.x.toFixed(0)+'" cy="'+a.y.toFixed(0)+'" r="3.2" fill="'+a.c+'"/>';
+    const dx=a.x-ex,dy=a.y-a.ly,ln=Math.hypot(dx,dy)||1,ux=dx/ln,uy=dy/ln,AL=9,AW=3.4;
+    const tx=a.x-ux*2,ty=a.y-uy*2;
+    const bx=tx-ux*AL,by=ty-uy*AL;
+    sv+='<path d="M'+ex+' '+a.ly+' L'+bx.toFixed(1)+' '+by.toFixed(1)+'" stroke="'+a.c+'" stroke-width="1.2" fill="none" opacity=".85"/>'
+      +'<polygon points="'+tx.toFixed(1)+','+ty.toFixed(1)+' '+(bx-uy*AW).toFixed(1)+','+(by+ux*AW).toFixed(1)
+      +' '+(bx+uy*AW).toFixed(1)+','+(by-ux*AW).toFixed(1)+'" fill="'+a.c+'"/>';
     ht+='<span class="gn-al '+a.side+'" style="top:'+(a.ly-12)+'px;border-color:'+a.c+';color:'+a.c+'">'+esc(a.t)+'</span>';
   });
   host.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+sv+'</svg>'+ht;
@@ -12114,7 +12119,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v600";
+const APP_BUILD="nhipsong-v601";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

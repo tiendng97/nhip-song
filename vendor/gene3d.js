@@ -355,7 +355,7 @@ export async function mount(host,opt){
 
   /* ---- mức 0: cuộn gói DNA → nhiễm sắc thể (chi tiết) ---- */
   const pack=new T.Group();pack.visible=false;pack.position.y=-2.0;root.add(pack);
-  const PK=[],PKA=[];
+  const PK=[],PKA=[],PKANN=[];
   function pkAdd(g,an){g.visible=false;pack.add(g);PK.push(g);PKA.push(an||null);return g}
   const MP={phos:0xef8a3c,sugar:0xb9cf3f,A:0x3fae7a,T:0xe5533d,G:0x4a86e8,C:0xf0a93a,
    hb:0x97a3b2,h3:0x4a86e8,h4:0x3fae7a,h2a:0xe8c547,h2b:0xef8a3c,h1:0xd6418c,
@@ -363,11 +363,24 @@ export async function mount(host,opt){
   function leader(g,a,b,c){const d=new T.Vector3().subVectors(b,a),L=d.length();
     const m=new T.Mesh(new T.CylinderGeometry(.045,.045,L,5),MAT(c,{emissive:c,emissiveIntensity:.2}));
     m.position.copy(a).addScaledVector(d,.5);
-    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(m)}
-  function lb(g,txt,col,x,y,z,sz){const s=labelSprite(txt,col,sz||.56);s.position.set(x,y,z||0);g.add(s);return s}
+    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());m.userData.lead=1;g.add(m)}
+  function lb(g,txt,col,x,y,z,sz){const s=labelSprite(txt,col,sz||.56);s.position.set(x,y,z||0);s.userData.txt=txt;s.userData.col=col;g.add(s);return s}
 
   /* ===== 1. DNA xoắn kép ===== */
   {const g=new T.Group(),N=23,R=2.5,LEN=18.5,TURN=2.0;
+   const PA=(i,s,kind)=>{const t=i/(N-1),x=-LEN/2+t*LEN,a=t*TURN*Math.PI*2,aa=a+s*Math.PI;
+     if(kind==='base'){const mid=(R*.8+.22)/2;return new T.Vector3(x,mid*Math.cos(aa),mid*Math.sin(aa))}
+     if(kind==='hb')return new T.Vector3(x,0,0);
+     return new T.Vector3(x,R*Math.cos(aa),R*Math.sin(aa))};
+   PKANN[0]=[
+    {t:'Gốc phosphate — quả cầu cam',c:'#ef8a3c',p:PA(4,0)},
+    {t:'Đường deoxyribose — khối 5 cạnh',c:'#8d9e2a',p:PA(5,0)},
+    {t:'Khung đường–phosphate luân phiên',c:'#c07a2c',p:PA(2,1)},
+    {t:'Base G — trụ xanh dương',c:'#4a86e8',p:PA(9,0,'base')},
+    {t:'Base C — trụ vàng cam',c:'#d08f22',p:PA(9,1,'base')},
+    {t:'Base A — trụ xanh lục',c:'#2f9e6f',p:PA(15,0,'base')},
+    {t:'Base T — trụ đỏ',c:'#e5533d',p:PA(15,1,'base')},
+    {t:'Liên kết hydro — thanh xám nối hai base',c:'#7a8794',p:PA(9,0,'hb')}];
    const pg=new T.SphereGeometry(.3,12,10),sg=new T.CylinderGeometry(.36,.36,.26,5),
      bg=new T.CylinderGeometry(.28,.28,1,6),hg=new T.CylinderGeometry(.07,.07,1,5);
    const sp=[[],[]];
@@ -886,9 +899,16 @@ export async function mount(host,opt){
    {t:'Phiên mã dừng tại chỗ hỏng',c:'#e5533d',p:V(-3.6,2.6,1),w:'off'}];
   foc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
   let focCur='',annT=0;const annOn=!!opt.onAnnot;const _pv=new T.Vector3();
+  /* tầng nào không khai báo sẵn thì lấy luôn các nhãn nổi trong tầng đó làm điểm neo */
+  function pkAnn(){
+    if(PKANN[pkI])return PKANN[pkI];
+    const out=[];PK[pkI].traverse(o=>{if(o.userData.lbl&&o.userData.txt)
+      out.push({t:o.userData.txt,c:'#'+(o.userData.col||0x7a8794).toString(16).padStart(6,'0'),p:o.position.clone()})});
+    PKANN[pkI]=out;return out}
   function annList(w,h){
     let g,L;
-    if(level==='jour'){g=jour;L=JOU.ann}
+    if(level==='pack'){g=PK[pkI];L=pkAnn()}
+    else if(level==='jour'){g=jour;L=JOU.ann}
     else{const F=FOC[focCur];if(!F||!F.ann)return [];g=F.g;L=F.ann}
     const out=[];
     L.forEach(a=>{
@@ -1158,6 +1178,7 @@ export async function mount(host,opt){
     if(L==='foc'){root.rotation.y=0;spin=0;camT.d=fit(12.6,7.4);camT.y=.4}
     if(L==='pack'){root.rotation.y=0;spin=0;camT.d=fit(10.4,6.4);camT.y=1.9;pkHold=0;
       if(opt.onPack)opt.onPack(pkI)}
+    if(annOn)PK.forEach(G=>G.traverse(o=>{if(o.userData.lbl||o.userData.lead)o.visible=false}));
     if(L!=='gene')splT=0;
     if(L==='gene'){root.rotation.y=0;spin=0;camT.d=fit(11.6,5.0);camT.y=.1}
     else if(L==='tran'){root.rotation.y=0;spin=0;camT.d=fit(9.8,4.8);camT.y=.2;trT=0;foldT=0;holdT=0}
@@ -1223,7 +1244,7 @@ export async function mount(host,opt){
       p.m.material.opacity=1;p.m.scale.setScalar(1+p.t*.25);
       if(p.t>2.2){gene.remove(p.m);return false}return true});
     if(level==='jour')jourUp(dt,now);
-    const annLv=(level==='jour')||(level==='foc'&&!cmpOn);
+    const annLv=(level==='jour')||(level==='pack')||(level==='foc'&&!cmpOn);
     if(annLv){if(level==='foc')  {fg=lerp(fg,fgT,Math.min(1,dt*1.6));focApply(focCur,fg,now)}
       if(annOn&&now-annT>150){annT=now;opt.onAnnot(annList(ren.domElement.clientWidth,ren.domElement.clientHeight))}}
     else if(annOn&&annT>-1){annT=-1;opt.onAnnot([])}

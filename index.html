@@ -11449,11 +11449,11 @@ function gymAnim(id,host,poses,opt){
 // ---------- Kho bài tập mở rộng (free-exercise-db, public domain) ----------
 let GYM_EXDB=null,GYM_EXDB_P=null;
 let GYM_EXDB_BY={};
-function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=8").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
+function gymExdbLoad(){if(GYM_EXDB)return Promise.resolve(GYM_EXDB);if(!GYM_EXDB_P)GYM_EXDB_P=fetch("./vendor/exdb.json?v=9").then(r=>r.json()).then(d=>{GYM_EXDB=d;GYM_EXDB_BY={};d.forEach(x=>{GYM_EXDB_BY[x.vn||x.n]=x});return d}).catch(e=>{GYM_EXDB_P=null;throw e});return GYM_EXDB_P}
 // Gộp toàn bộ kho vào thư viện (một lần); về sau người dùng xoá bài nào thì không tự thêm lại
 function gymIsHold(ex){if(!ex)return false;const t=ex+' '+((typeof gymExx==='function'&&gymExx(ex)||{}).en||'');return /plank|hold\b|giữ|wall sit|ngồi tựa tường|dead hang|treo xà|hollow|l-sit|isometric|tĩnh|vacuum|hóp bụng|side bridge/i.test(t)&&!/giãn|stretch/i.test(t)}
 function gymIsStr(ex){const x=GYM_EXDB_BY&&GYM_EXDB_BY[ex];if(x)return x.g==='Giãn cơ';const g=gymS().lib.find(y=>y.ex.includes(ex));return !!g&&g.g==='Giãn cơ'}
-function gymExdbMerge(){const G=gymS();if(!GYM_EXDB||(G.exdbMerged||0)>=3)return false;const v0=G.exdbMerged||0;let n=0;GYM_EXDB.forEach(x=>{if(v0>=2&&!x.new3)return;if(v0===1&&x.g!=='Giãn cơ'&&!x.new3)return;const name=x.vn||x.n;let grp=G.lib.find(g=>g.g===x.g);if(!grp){grp={g:x.g,ex:[]};G.lib.push(grp)}if(!grp.ex.includes(name)){grp.ex.push(name);n++}});G.exdbMerged=3;return true}
+function gymExdbMerge(){const G=gymS();if(!GYM_EXDB||(G.exdbMerged||0)>=4)return false;const v0=G.exdbMerged||0;let n=0;GYM_EXDB.forEach(x=>{if(x.mv4){const nm=x.vn||x.n;G.lib.forEach(g=>{if(g.g!==x.g){const i=g.ex.indexOf(nm);if(i>=0)g.ex.splice(i,1)}})}if(v0>=3&&!x.mv4)return;if(v0===2&&!x.new3&&!x.mv4)return;if(v0===1&&x.g!=="Giãn cơ"&&!x.new3&&!x.mv4)return;const name=x.vn||x.n;let grp=G.lib.find(g=>g.g===x.g);if(!grp){grp={g:x.g,ex:[]};G.lib.push(grp)}if(!grp.ex.includes(name)){grp.ex.push(name);n++}});G.exdbMerged=4;return true}
 // Chi tiết bài: bản lưu (exx) hoặc tra từ kho
 const GYM_BUILTIN={
  "Burpee":{en:"Burpee",eq:"Thân mình",lv:"Trung bình",g:"Toàn thân",p:["Cơ ngực lớn (đầu ức)","Cơ thẳng đùi","Cơ mông lớn"],s:["Cơ delta trước","Cơ tam đầu (đầu ngoài)","Cơ thẳng bụng","Cơ bụng chân (trong)"],ins:["Đứng thẳng, chân rộng bằng hông.","Ngồi xổm, đặt hai tay xuống sàn trước mặt.","Bật hai chân ra sau về tư thế chống đẩy (người thẳng, siết bụng).","Hít đất 1 lần (tuỳ chọn).","Bật hai chân về sát tay.","Bật nhảy lên, vỗ tay trên đầu, tiếp đất nhẹ và lặp lại."]},
@@ -12221,7 +12221,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v608";
+const APP_BUILD="nhipsong-v609";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

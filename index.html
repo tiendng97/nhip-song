@@ -1581,11 +1581,27 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-run button:last-child{width:32px;padding:0;font-size:15px}
 .gn-arw{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .gn-ann{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gn-asvg{position:absolute;left:0;top:0;pointer-events:none}
+.gn-achips{position:absolute;left:8px;right:8px;top:94px;max-height:34%;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto}
+.gn-al{font-size:10px;line-height:1.2;padding:4px 8px;border-radius:9px;border:1px solid;
+  background:rgba(12,21,36,.92);cursor:pointer;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.gn-al.on{background:currentColor;color:#0c1524 !important;box-shadow:0 0 10px rgba(255,255,255,.25)}
+.gn-adet{position:absolute;left:8px;right:8px;bottom:8px;max-height:48%;overflow:auto;
+  padding:9px 30px 10px 11px;border-radius:12px;border:1px solid;background:rgba(10,18,32,.97);
+  pointer-events:auto;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.gn-adet b{display:block;font-size:12px;margin-bottom:6px}
+.gn-adet b i{font-style:normal;font-weight:400;opacity:.75;font-size:10.5px}
+.gn-adet dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:4px 8px}
+.gn-adet dt{font-size:9px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.2px;padding-top:2px}
+.gn-adet dd{margin:0;font-size:11px;line-height:1.45;color:var(--ink-2)}
+.gn-adet p{margin:0;font-size:11px;color:var(--ink-3)}
+.gn-adx{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink-2);
+  font-size:11px;line-height:1;cursor:pointer}
 /* ---- chủ đề nền tối, viền phát sáng ---- */
 .gn-full{--surface:#0c1524;--ink:#e9f2ff;--ink-2:#b6c8e2;--ink-3:#7d92b2;--line:#1e2d47;--chip:#13203a;
   background:radial-gradient(1100px 620px at 50% -12%,#11243f 0%,#060b14 62%);color:var(--ink)}
 .gn-full .gn-stage{background:radial-gradient(760px 420px at 50% 34%,#132848 0%,#070d18 72%)}
-.gn-al{background:rgba(12,21,36,.94);box-shadow:0 0 10px rgba(0,0,0,.5)}
 .gn-stp{list-style:none;margin:8px 0 0;padding:0}
 .gn-stp>li{position:relative;margin:0 0 16px;padding:0}
 .gn-stp>li:not(.last)::after{content:"";position:absolute;left:50%;bottom:-13px;width:0;height:0;
@@ -1664,10 +1680,6 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-jch{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
 .gn-jch span{font-size:9.5px;padding:3px 7px;border-radius:7px;background:var(--chip,#eef3f1);color:var(--ink-2,#485954)}
 .gn-jtx small{font-size:8.5px;color:var(--ink-3,#7A8A84);line-height:1.4;display:block}
-.gn-ann svg{position:absolute;left:0;top:0}
-.gn-al{position:absolute;max-width:104px;font-size:9.5px;line-height:1.25;padding:3px 6px;border-radius:7px;border:1px solid;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.gn-al.l{left:8px;text-align:left}
-.gn-al.r{right:8px;text-align:right}
 .gn-full.cmp .gn-stage{flex:1 1 62%}
 .gn-full.cmp .gn-panel{flex:1 1 38%}
 .gn-cmp{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -7720,30 +7732,53 @@ function gnBody(){
    +'<div class="gn-fh">Chức năng bị ảnh hưởng</div><div class="gn-fg">'+GN_FUNC.map(f=>'<div class="gn-fc"><i>'+f[0]+'</i><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>').join("")+'</div>'
    +'<div class="gn-sum"><b>Tóm lại</b><ol><li>Yếu tố bên ngoài đi vào</li><li>Tác động lên promoter, enhancer, histone, chromatin, RNA điều hoà, sửa chữa DNA</li><li>Gen bật hay tắt thay đổi</li><li>Chức năng tế bào và tốc độ lão hoá thay đổi</li></ol></div>';
 }
+let gnAnnSig="",gnAnnSel=-1,gnAnnL=[];
+function gnAnnPick(i){
+  gnAnnSel=(gnAnnSel===i?-1:i);
+  const host=document.querySelector(".gn-full #gn-ann");if(!host)return;
+  host.querySelectorAll(".gn-al").forEach((e,k)=>e.classList.toggle("on",k===gnAnnSel));
+  gnAnnDetail();
+}
+function gnAnnDetail(){
+  const host=document.querySelector(".gn-full #gn-ann");if(!host)return;
+  let d=host.querySelector(".gn-adet");
+  const a=gnAnnL[gnAnnSel];
+  if(!a){if(d)d.remove();return}
+  if(!d){d=document.createElement("div");d.className="gn-adet";host.appendChild(d)}
+  d.style.borderColor=a.c;
+  d.innerHTML='<b style="color:'+a.c+'">'+esc(a.t)+(a.s?' <i>· '+esc(a.s)+'</i>':'')+'</b>'
+   +(a.d&&a.d.length?'<dl>'+a.d.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join("")+'</dl>'
+     :'<p>Chạm thành phần khác để xem chú thích.</p>')
+   +'<button type="button" class="gn-adx" data-act="gn-ann" data-v="-1" aria-label="Đóng">✕</button>';
+}
 function gnAnn(L){
-  const d=document.querySelector(".gn-full");if(!d)return;
-  const host=d.querySelector("#gn-ann"),st=d.querySelector(".gn-stage");
+  const d0=document.querySelector(".gn-full");if(!d0)return;
+  const host=d0.querySelector("#gn-ann"),st=d0.querySelector(".gn-stage");
   if(!host||!st)return;
-  if(!L||!L.length){if(host.innerHTML)host.innerHTML="";return}
-  const W=st.clientWidth,H=st.clientHeight,RH=27,TOP=92,PAD=8;
-  const A=[],B=[];
-  if(L.length>5){L.slice().sort((p,q)=>p.y-q.y).forEach((a,i)=>(i%2?B:A).push(a))}
-  else L.forEach(a=>(a.x<W*.46?A:B).push(a));
-  const lay=(arr,side)=>{arr.sort((p,q)=>p.y-q.y);
-    return arr.map((a,i)=>Object.assign({},a,{ly:TOP+i*RH,side:side}))};
-  const all=lay(A,"l").concat(lay(B,"r"));
-  let sv="",ht="";
-  all.forEach(a=>{
-    const ex=a.side==="l"?PAD+104:W-PAD-104;
-    const dx=a.x-ex,dy=a.y-a.ly,ln=Math.hypot(dx,dy)||1,ux=dx/ln,uy=dy/ln,AL=9,AW=3.4;
-    const tx=a.x-ux*2,ty=a.y-uy*2;
-    const bx=tx-ux*AL,by=ty-uy*AL;
-    sv+='<path d="M'+ex+' '+a.ly+' L'+bx.toFixed(1)+' '+by.toFixed(1)+'" stroke="'+a.c+'" stroke-width="1.2" fill="none" opacity=".85"/>'
-      +'<polygon points="'+tx.toFixed(1)+','+ty.toFixed(1)+' '+(bx-uy*AW).toFixed(1)+','+(by+ux*AW).toFixed(1)
-      +' '+(bx+uy*AW).toFixed(1)+','+(by-ux*AW).toFixed(1)+'" fill="'+a.c+'"/>';
-    ht+='<span class="gn-al '+a.side+'" style="top:'+(a.ly-12)+'px;border-color:'+a.c+';color:'+a.c+'">'+esc(a.t)+'</span>';
-  });
-  host.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+sv+'</svg>'+ht;
+  if(!L||!L.length){if(host.innerHTML){host.innerHTML="";gnAnnSig="";gnAnnSel=-1;gnAnnL=[]}return}
+  gnAnnL=L;
+  const sig=L.map(a=>a.t).join("|");
+  if(sig!==gnAnnSig){
+    gnAnnSig=sig;gnAnnSel=-1;
+    host.innerHTML='<svg class="gn-asvg"></svg><div class="gn-achips">'
+      +L.map((a,i)=>'<button type="button" class="gn-al" data-act="gn-ann" data-v="'+i+'" style="border-color:'+a.c+';color:'+a.c+'">'+esc(a.t)+'</button>').join("")
+      +'</div>';
+  }
+  const sv=host.querySelector(".gn-asvg");if(!sv)return;
+  const a=L[gnAnnSel];
+  if(!a){sv.innerHTML="";return}
+  const W=st.clientWidth,H=st.clientHeight;
+  const btn=host.querySelectorAll(".gn-al")[gnAnnSel];
+  if(!btn){sv.innerHTML="";return}
+  const rb=btn.getBoundingClientRect(),rs=st.getBoundingClientRect();
+  const ex=rb.left-rs.left+rb.width/2,ey=rb.bottom-rs.top+2;
+  const dx=a.x-ex,dy=a.y-ey,ln=Math.hypot(dx,dy)||1,ux=dx/ln,uy=dy/ln,AL=11,AW=4.2;
+  const tx=a.x-ux*2,ty=a.y-uy*2,bx=tx-ux*AL,by=ty-uy*AL;
+  sv.setAttribute("width",W);sv.setAttribute("height",H);sv.setAttribute("viewBox","0 0 "+W+" "+H);
+  sv.innerHTML='<path d="M'+ex.toFixed(1)+' '+ey.toFixed(1)+' L'+bx.toFixed(1)+' '+by.toFixed(1)+'" stroke="'+a.c+'" stroke-width="1.8" fill="none"/>'
+   +'<polygon points="'+tx.toFixed(1)+','+ty.toFixed(1)+' '+(bx-uy*AW).toFixed(1)+','+(by+ux*AW).toFixed(1)
+   +' '+(bx+uy*AW).toFixed(1)+','+(by-ux*AW).toFixed(1)+'" fill="'+a.c+'"/>'
+   +'<circle cx="'+a.x.toFixed(1)+'" cy="'+a.y.toFixed(1)+'" r="13" fill="none" stroke="'+a.c+'" stroke-width="1.2" opacity=".55"/>';
 }
 function gnArrow(px,py){
   const d=document.querySelector(".gn-full");if(!d)return;
@@ -12119,7 +12154,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v601";
+const APP_BUILD="nhipsong-v602";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -14276,6 +14311,7 @@ document.addEventListener("click",e=>{
    case "gn-play":gnPlay();break;
    case "gn-rs":{gnStop();if(ui._gn){ui._gn.compare(false);ui._gn.reset()}if(ui.gn){ui.gn.f="";ui.gn.l="";ui.gn.mode="g"}gnSync();break}
    case "gn-lv":{gnStop();if(ui._gn){ui._gn.splice(0);ui._gn.compare(false)}ui.gn.lv=el.dataset.v;if(ui._gn)ui._gn.setLevel(ui.gn.lv);const c=document.getElementById("gn-cap");if(c&&GN_LVT[ui.gn.lv])c.textContent=GN_LVT[ui.gn.lv];gnSync();break}
+   case "gn-ann":{gnAnnPick(+el.dataset.v);break}
    case "gym-exph":{exPhPick(el.dataset.v);break}
    case "gym-exph-del":{const n=el.dataset.v;if(confirm("Xoá ảnh của bài này?")){exPhSave(n,null);gymGuideSheet(n)}break}
    case "gn-zoom":{gnZoom();break}

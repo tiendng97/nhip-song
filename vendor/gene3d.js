@@ -373,14 +373,46 @@ export async function mount(host,opt){
      if(kind==='hb')return new T.Vector3(x,0,0);
      return new T.Vector3(x,R*Math.cos(aa),R*Math.sin(aa))};
    PKANN[0]=[
-    {t:'Gốc phosphate — quả cầu cam',c:'#ef8a3c',p:PA(4,0)},
-    {t:'Đường deoxyribose — khối 5 cạnh',c:'#8d9e2a',p:PA(5,0)},
-    {t:'Khung đường–phosphate luân phiên',c:'#c07a2c',p:PA(2,1)},
-    {t:'Base G — trụ xanh dương',c:'#4a86e8',p:PA(9,0,'base')},
-    {t:'Base C — trụ vàng cam',c:'#d08f22',p:PA(9,1,'base')},
-    {t:'Base A — trụ xanh lục',c:'#2f9e6f',p:PA(15,0,'base')},
-    {t:'Base T — trụ đỏ',c:'#e5533d',p:PA(15,1,'base')},
-    {t:'Liên kết hydro — thanh xám nối hai base',c:'#7a8794',p:PA(9,0,'hb')}];
+    {t:'Gốc phosphate',s:'quả cầu cam',c:'#ef8a3c',p:PA(4,0),d:[
+      ['Công thức','PO₄³⁻ — một nguyên tử phosphor ở giữa, bốn nguyên tử oxy bao quanh'],
+      ['Điện tích','Mang điện âm, nên cả phân tử DNA tích điện âm và bị lõi histone tích điện dương hút'],
+      ['Vai trò','Nối carbon số 5 của đường này với carbon số 3 của đường kế tiếp bằng liên kết phosphodiester'],
+      ['Ứng dụng','Chính điện tích âm này giúp tách DNA theo kích thước khi chạy điện di']]},
+    {t:'Đường deoxyribose',s:'khối 5 cạnh',c:'#8d9e2a',p:PA(5,0),d:[
+      ['Công thức','C₅H₁₀O₄ — đường 5 carbon, vòng 5 cạnh gồm 4 carbon và 1 oxy'],
+      ['Đặc trưng','Thiếu nhóm OH ở carbon số 2 (deoxy nghĩa là mất oxy), khác với ribose của RNA'],
+      ['Hệ quả','Thiếu nhóm OH đó làm DNA bền hơn RNA nhiều lần, hợp để lưu trữ thông tin lâu dài'],
+      ['Vai trò','Mỗi đường mang một base ở carbon số 1 và nối với phosphate ở carbon 3 và 5']]},
+    {t:'Khung đường–phosphate',s:'dải ngoài cùng',c:'#c07a2c',p:PA(2,1),d:[
+      ['Cấu tạo','Đường và phosphate nối luân phiên nhau tạo thành hai dải chạy dọc ngoài chuỗi xoắn'],
+      ['Chiều','Hai mạch chạy ngược chiều nhau, một mạch 5 tới 3 thì mạch kia 3 tới 5'],
+      ['Tính chất','Nằm ở mặt ngoài, ưa nước, nên chuỗi xoắn tan tốt trong dịch tế bào'],
+      ['Rãnh','Hai dải xoắn không đối xứng nên tạo rãnh lớn và rãnh nhỏ, nơi protein điều hoà bám vào']]},
+    {t:'Base G (guanine)',s:'trụ xanh dương',c:'#4a86e8',p:PA(9,0,'base'),d:[
+      ['Công thức','C₅H₅N₅O'],
+      ['Nhóm','Purine — khung hai vòng, phân tử lớn'],
+      ['Bắt cặp','Luôn bắt cặp với C bằng 3 liên kết hydro'],
+      ['Đặc trưng','Vùng giàu G và C bền nhiệt hơn, cần nhiệt độ cao hơn để tách hai mạch']]},
+    {t:'Base C (cytosine)',s:'trụ vàng cam',c:'#d08f22',p:PA(9,1,'base'),d:[
+      ['Công thức','C₄H₅N₃O'],
+      ['Nhóm','Pyrimidine — khung một vòng, phân tử nhỏ'],
+      ['Bắt cặp','Luôn bắt cặp với G bằng 3 liên kết hydro'],
+      ['Đặc trưng','Đây chính là base nhận nhóm methyl ở carbon số 5 tạo thành 5-methylcytosine, dấu ấn tắt gen quan trọng nhất']]},
+    {t:'Base A (adenine)',s:'trụ xanh lục',c:'#2f9e6f',p:PA(15,0,'base'),d:[
+      ['Công thức','C₅H₅N₅'],
+      ['Nhóm','Purine — khung hai vòng'],
+      ['Bắt cặp','Luôn bắt cặp với T bằng 2 liên kết hydro'],
+      ['Đặc trưng','Cũng là thành phần của ATP, phân tử mang năng lượng của tế bào']]},
+    {t:'Base T (thymine)',s:'trụ đỏ',c:'#e5533d',p:PA(15,1,'base'),d:[
+      ['Công thức','C₅H₆N₂O₂'],
+      ['Nhóm','Pyrimidine — khung một vòng'],
+      ['Bắt cặp','Luôn bắt cặp với A bằng 2 liên kết hydro'],
+      ['Đặc trưng','Có sẵn nhóm methyl ở carbon số 5; RNA không dùng T mà dùng uracil']]},
+    {t:'Liên kết hydro',s:'thanh xám ở giữa',c:'#7a8794',p:PA(9,0,'hb'),d:[
+      ['Bản chất','Lực hút yếu giữa một nguyên tử hydro và một nguyên tử nitơ hoặc oxy ở base đối diện'],
+      ['Số lượng','Cặp A–T có 2 liên kết, cặp G–C có 3 liên kết'],
+      ['Vì sao yếu lại tốt','Đủ yếu để enzym tách hai mạch khi sao chép và phiên mã, nhưng đủ nhiều để cả chuỗi vẫn bền'],
+      ['Hệ quả','Vùng nhiều A–T dễ mở hơn, thường nằm ở nơi bắt đầu sao chép']]}];
    const pg=new T.SphereGeometry(.3,12,10),sg=new T.CylinderGeometry(.36,.36,.26,5),
      bg=new T.CylinderGeometry(.28,.28,1,6),hg=new T.CylinderGeometry(.07,.07,1,5);
    const sp=[[],[]];
@@ -912,10 +944,10 @@ export async function mount(host,opt){
     else{const F=FOC[focCur];if(!F||!F.ann)return [];g=F.g;L=F.ann}
     const out=[];
     L.forEach(a=>{
-      if(a.s!==undefined&&a.s!==jouI)return;
+      if(a.jg!==undefined&&a.jg!==jouI)return;
       if(a.w==='on'&&fg<=.5)return;if(a.w==='off'&&fg>.5)return;
       _pv.copy(a.p);g.localToWorld(_pv);_pv.project(cam);
-      if(_pv.z>1)return;out.push({t:a.t,c:a.c,x:(_pv.x*.5+.5)*w,y:(-_pv.y*.5+.5)*h})});
+      if(_pv.z>1)return;out.push({t:a.t,s:a.s,d:a.d,c:a.c,x:(_pv.x*.5+.5)*w,y:(-_pv.y*.5+.5)*h})});
     return out}
   function focApply(tgt,v,now){
     Object.keys(FOC).forEach(k=>{FOC[k].g.visible=(k===tgt)});
@@ -1133,16 +1165,16 @@ export async function mount(host,opt){
     b.userData.t=i/16;jour.add(b);JOU.part.push(b)}
 
   JOU.ann=[
-   {t:'Đĩa ăn — nguồn nguyên liệu',c:'#c9821c',p:new T.Vector3(-10.4,-2.3,1.6),s:0},
-   {t:'Tinh bột, đạm, chất béo',c:'#a9602f',p:new T.Vector3(-9.4,-1.9,-.4),s:0},
-   {t:'Mạch máu',c:'#c9423c',p:new T.Vector3(-3.6,1.5,0),s:1},
-   {t:'Hồng cầu',c:'#cf3f36',p:new T.Vector3(-4.6,-.4,.5),s:1},
-   {t:'Dưỡng chất theo máu đi khắp cơ thể',c:'#e2574f',p:new T.Vector3(-1.4,.1,0),s:1},
-   {t:'Màng tế bào',c:'#3f86c9',p:new T.Vector3(2.3,2.0,0),s:2},
-   {t:'Bào tương',c:'#6fb0e8',p:new T.Vector3(4.2,-2.2,0),s:2},
-   {t:'Ty thể — sinh NAD⁺ và acetyl-CoA',c:'#e8903a',p:new T.Vector3(4.1,1.5,.6),s:2},
-   {t:'Nhân tế bào — chứa DNA',c:'#8e74c8',p:new T.Vector3(6.9,1.5,0),s:3},
-   {t:'Chất vào nhân, chạm tới chromatin',c:'#5f4a9b',p:new T.Vector3(6.9,-1.5,0),s:3}];
+   {t:'Đĩa ăn — nguồn nguyên liệu',c:'#c9821c',p:new T.Vector3(-10.4,-2.3,1.6),jg:0},
+   {t:'Tinh bột, đạm, chất béo',c:'#a9602f',p:new T.Vector3(-9.4,-1.9,-.4),jg:0},
+   {t:'Mạch máu',c:'#c9423c',p:new T.Vector3(-3.6,1.5,0),jg:1},
+   {t:'Hồng cầu',c:'#cf3f36',p:new T.Vector3(-4.6,-.4,.5),jg:1},
+   {t:'Dưỡng chất theo máu đi khắp cơ thể',c:'#e2574f',p:new T.Vector3(-1.4,.1,0),jg:1},
+   {t:'Màng tế bào',c:'#3f86c9',p:new T.Vector3(2.3,2.0,0),jg:2},
+   {t:'Bào tương',c:'#6fb0e8',p:new T.Vector3(4.2,-2.2,0),jg:2},
+   {t:'Ty thể — sinh NAD⁺ và acetyl-CoA',c:'#e8903a',p:new T.Vector3(4.1,1.5,.6),jg:2},
+   {t:'Nhân tế bào — chứa DNA',c:'#8e74c8',p:new T.Vector3(6.9,1.5,0),jg:3},
+   {t:'Chất vào nhân, chạm tới chromatin',c:'#5f4a9b',p:new T.Vector3(6.9,-1.5,0),jg:3}];
 
   let jouI=0,jouMix=1;
   const JX=[-10.4,-3.6,6.2,6.9],JD=[[4.6,3.2],[4.8,2.8],[5.2,4.6],[3.6,3.1]],JY=[-1.0,.1,.1,.1];

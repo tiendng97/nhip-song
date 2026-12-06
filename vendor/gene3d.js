@@ -378,11 +378,15 @@ export async function mount(host,opt){
       ['Nằm ở đâu?','Nằm ở phía ngoài chuỗi xoắn kép DNA, liên kết xen kẽ với các phân tử đường deoxyribose, tạo thành hai khung xương đường – phosphate của DNA.'],
       ['Điểm đặc biệt','Mang điện tích âm, khiến DNA mang điện âm và có khả năng tương tác với các protein histone mang điện dương, giúp DNA quấn quanh histone và đóng gói trong nhân tế bào.'],
       ['Ứng dụng thực tế','Nhờ mang điện tích âm, DNA di chuyển về phía cực dương trong điện trường. Đây là cơ sở của kỹ thuật điện di gel, giúp phân tách và phân tích các đoạn DNA theo kích thước.']]},
-    {t:'Đường deoxyribose',s:'Khối 5 cạnh màu vàng chanh',c:'#8d9e2a',p:PA(5,0),d:[
-      ['Là gì?','Một phân tử đường 5 carbon (C₅H₁₀O₄), có cấu trúc vòng gồm 4 nguyên tử carbon và 1 nguyên tử oxy.'],
-      ['Nằm ở đâu?','Nằm xen kẽ với gốc phosphate trên khung xương của DNA. Carbon số 1 gắn với base nitơ, carbon số 3 và số 5 gắn với hai gốc phosphate hai bên.'],
-      ['Điểm đặc biệt','So với đường ribose của RNA, nó thiếu một nhóm hydroxyl (–OH) ở carbon số 2. Tiền tố "deoxy" chính là chỉ việc thiếu nguyên tử oxy này.'],
-      ['Ứng dụng thực tế','Thiếu nhóm –OH đó khiến DNA bền vững hơn RNA nhiều lần, nên cơ thể dùng DNA để lưu trữ thông tin di truyền lâu dài còn RNA chỉ là bản sao tạm thời. Đây cũng là lý do mẫu DNA trong pháp y vẫn phân tích được sau hàng chục năm.']]},
+    {t:'Đường deoxyribose',s:'Khối năm cạnh',c:'#8d9e2a',p:PA(5,0),d:[
+      ['Là gì?','Một phân tử đường gồm 5 nguyên tử carbon, thường tồn tại dưới dạng vòng năm cạnh, có công thức hoá học C₅H₁₀O₄.'],
+      ['Nối với ai?','Liên kết với các gốc phosphate để tạo thành khung xương DNA, đồng thời gắn với một trong bốn base nitơ (A, T, G, C) mang thông tin di truyền.'],
+      ['Điểm đặc biệt','Đường trong DNA và RNA gần như giống hệt nhau, chỉ khác tại một vị trí: đường trong RNA có nhóm –OH, còn đường trong DNA chỉ có –H, tức là thiếu một nguyên tử oxy.'],
+      ['#fig','sugar'],
+      ['Ý nghĩa sinh học','Nhóm –OH trong RNA có thể tham gia phản ứng hoá học làm đứt liên kết giữa các nucleotide liền kề. DNA không có nhóm –OH tại vị trí này nên ít xảy ra phản ứng đó và khó bị phân huỷ hơn.'],
+      ['#fig','bond'],
+      ['#two',[['DNA — Bền vững hơn','Phù hợp để lưu trữ thông tin di truyền lâu dài.'],['RNA — Kém bền hơn','Phù hợp với nhiều nhiệm vụ truyền tải thông tin tạm thời.']]],
+      ['#note','Chỉ vì thiếu một nguyên tử oxy trên mỗi phân tử đường mà DNA có cấu trúc hoá học ổn định hơn RNA. Đây là một trong những lý do DNA phù hợp với vai trò lưu trữ thông tin di truyền lâu dài của tế bào.']]},
     {t:'Khung đường – phosphate',s:'Hai dải chạy dọc phía ngoài',c:'#c07a2c',p:PA(10,1),d:[
       ['Là gì?','Hai mạch khung của DNA, do các phân tử đường deoxyribose và gốc phosphate nối luân phiên nhau bằng liên kết phosphodiester tạo thành.'],
       ['Nằm ở đâu?','Nằm ở mặt ngoài chuỗi xoắn kép, bao lấy các cặp base nằm phía trong. Có thể hình dung như hai sợi dây hai bên của một chiếc thang dây xoắn, còn các cặp base là bậc thang.'],

@@ -1595,6 +1595,19 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gn-adet dt:first-child{margin-top:0}
 .gn-adet dd{margin:2px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
 .gn-adet p{margin:0;font-size:11px;color:var(--ink-3)}
+.gn-f2w{margin:9px 0 4px;padding:9px 6px 4px;border-radius:10px;background:rgba(255,255,255,.04);
+  display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.gn-f2{width:100%;max-width:340px;height:auto;display:block}
+.gn-f2pair{display:flex;gap:8px;width:100%;align-items:center}
+.gn-f2pair svg{flex:1 1 0;min-width:0;max-width:50%;height:auto}
+.gn-f2c{margin:2px 0 0 !important;width:100%;text-align:center;font-size:10px !important}
+.gn-f2t{display:flex;gap:8px;margin:9px 0 2px}
+.gn-f2t>div{flex:1;padding:8px 9px;border-radius:10px;background:rgba(255,255,255,.05)}
+.gn-f2t b{display:block;font-size:11px;color:#e9f2ff;margin-bottom:3px}
+.gn-f2t span{font-size:10.5px;line-height:1.4;color:var(--ink-3)}
+.gn-f2n{margin:9px 0 0 !important;padding:8px 10px;border-radius:10px;background:rgba(53,208,230,.08);
+  font-size:11.5px !important;line-height:1.5;color:var(--ink-2) !important}
+.gn-f2n b{color:#35d0e6}
 .gn-adx{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
   border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink-2);
   font-size:11px;line-height:1;cursor:pointer}
@@ -7732,6 +7745,52 @@ function gnBody(){
    +'<div class="gn-fh">Chức năng bị ảnh hưởng</div><div class="gn-fg">'+GN_FUNC.map(f=>'<div class="gn-fc"><i>'+f[0]+'</i><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>').join("")+'</div>'
    +'<div class="gn-sum"><b>Tóm lại</b><ol><li>Yếu tố bên ngoài đi vào</li><li>Tác động lên promoter, enhancer, histone, chromatin, RNA điều hoà, sửa chữa DNA</li><li>Gen bật hay tắt thay đổi</li><li>Chức năng tế bào và tốc độ lão hoá thay đổi</li></ol></div>';
 }
+
+/* ===== Hình minh hoạ chèn trong bảng chú thích ===== */
+const GN_FIG2={
+ sugar:(()=>{
+   const ring=(cx,cy,tag,col,bg)=>{
+     const O=[cx,cy-42],p1=[cx+40,cy-12],p2=[cx+25,cy+34],p3=[cx-25,cy+34],p4=[cx-40,cy-12];
+     const L=(a,b)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#e3ecf8" stroke-width="2.4" stroke-linecap="round"/>';
+     return L(O,p1)+L(p1,p2)+L(p2,p3)+L(p3,p4)+L(p4,O)
+      +L(p4,[cx-62,cy-40])+L(p1,[cx+62,cy-40])
+      +L(p3,[cx-25,cy+66])+L(p2,[cx+25,cy+66])
+      +'<circle cx="'+O[0]+'" cy="'+O[1]+'" r="12" fill="#e5533d"/><text x="'+O[0]+'" y="'+(O[1]+4.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">O</text>'
+      +'<text x="'+(cx-68)+'" y="'+(cy-44)+'" text-anchor="end" font-size="11" fill="#9db3cc">5′</text>'
+      +'<text x="'+(cx-46)+'" y="'+(cy-8)+'" text-anchor="end" font-size="11" fill="#9db3cc">4′</text>'
+      +'<text x="'+(cx-30)+'" y="'+(cy+40)+'" text-anchor="end" font-size="11" fill="#9db3cc">3′</text>'
+      +'<text x="'+(cx+30)+'" y="'+(cy+40)+'" font-size="11" fill="#9db3cc">2′</text>'
+      +'<text x="'+(cx+46)+'" y="'+(cy-8)+'" font-size="11" fill="#9db3cc">1′</text>'
+      +'<text x="'+(cx-25)+'" y="'+(cy+82)+'" text-anchor="middle" font-size="12" fill="#cfdcec">OH</text>'
+      +'<rect x="'+(cx+2)+'" y="'+(cy+68)+'" rx="7" width="46" height="22" fill="'+bg+'" stroke="'+col+'" stroke-width="2"/>'
+      +'<text x="'+(cx+25)+'" y="'+(cy+84)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+col+'">'+tag+'</text>';
+   };
+   return '<svg viewBox="0 0 340 200" class="gn-f2">'
+    +'<text x="85" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e9f2ff">Đường trong DNA</text>'
+    +'<text x="255" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e9f2ff">Đường trong RNA</text>'
+    +'<line x1="170" y1="30" x2="170" y2="190" stroke="#2a3a52" stroke-width="1.5" stroke-dasharray="4 5"/>'
+    +ring(85,90,'H','#3fae7a','rgba(63,174,122,.15)')
+    +ring(255,90,'OH','#e5533d','rgba(229,83,61,.15)')
+    +'</svg><p class="gn-f2c">Sự khác biệt nằm tại carbon số 2′ của phân tử đường.</p>';
+ })(),
+ bond:(()=>{
+   const P=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e8a33c"/>';
+   const S=(x,y)=>{const pts=[[x,y-13],[x+13,y-4],[x+8,y+12],[x-8,y+12],[x-13,y-4]].map(p=>p.join(',')).join(' ');
+     return '<polygon points="'+pts+'" fill="#2f9e6f"/>'};
+   let a='',b='';
+   for(let i=0;i<3;i++){const x=28+i*46;a+=P(x,40,13)+S(x+23,40)}
+   a+=P(166,40,13);
+   const seg=(x1,x2,c)=>'<line x1="'+x1+'" y1="40" x2="'+x2+'" y2="40" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/>';
+   b=seg(28,74,'#64748b')+seg(74,112,'#e5533d')+seg(128,166,'#e5533d')+seg(166,212,'#64748b')
+    +P(28,40,13)+P(74,40,13)+P(166,40,13)+P(212,40,13)
+    +'<polygon points="126,8 108,44 120,44 112,74 134,36 121,36" fill="#e5533d"/>';
+   return '<div class="gn-f2pair">'
+    +'<svg viewBox="0 0 200 110"><g>'+a+'</g>'
+    +'<text x="100" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#9ae6b4">Liên kết nguyên vẹn</text></svg>'
+    +'<svg viewBox="0 0 240 110">'+b
+    +'<text x="120" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#f2a79b">Dễ bị đứt liên kết hơn</text></svg></div>';
+ })()
+};
 let gnAnnSig="",gnAnnSel=-1,gnAnnL=[];
 function gnAnnPick(i){
   gnAnnSel=(gnAnnSel===i?-1:i);
@@ -7749,7 +7808,11 @@ function gnAnnDetail(){
     if(bar&&bar.parentNode)bar.parentNode.insertBefore(d,bar.nextSibling);else host.appendChild(d)}
   d.style.borderColor=a.c;
   d.innerHTML='<b style="color:'+a.c+'">'+esc(a.t)+(a.s?' <i>· '+esc(a.s)+'</i>':'')+'</b>'
-   +(a.d&&a.d.length?'<dl>'+a.d.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join("")+'</dl>'
+   +(a.d&&a.d.length?'<dl>'+a.d.map(r=>{
+       if(r[0]==='#fig')return '<div class="gn-f2w">'+(GN_FIG2[r[1]]||'')+'</div>';
+       if(r[0]==='#two')return '<div class="gn-f2t">'+r[1].map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join("")+'</div>';
+       if(r[0]==='#note')return '<p class="gn-f2n"><b>Hiểu đơn giản:</b> '+esc(r[1])+'</p>';
+       return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>'
      :'<p>Chạm thành phần khác để xem chú thích.</p>')
    +'<button type="button" class="gn-adx" data-act="gn-ann" data-v="-1" aria-label="Đóng">✕</button>';
 }
@@ -12158,7 +12221,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v605";
+const APP_BUILD="nhipsong-v606";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

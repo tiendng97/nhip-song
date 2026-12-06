@@ -9126,14 +9126,15 @@ const GN_DOC=(()=>{
 
   const phos={t:'Phosphate trong DNA',tabs:[
    {k:'00',ic:'🧩',n:'Tổng quan',h:'Phosphate: cấu trúc, đặc tính và vai trò',b:[
-     ['tree',['Nhóm phosphate (PO₄)','Cầu nối hoá học + điện âm'],[['1. Liên kết','Nối hai phân tử đường','Giữ trình tự DNA','Lưu trữ thông tin'],['2. Điện tích âm','Hút các chất mang điện dương','Nước và histone','Hydrat hoá, đóng gói'],['3. Độ bền','Khó tự đứt mạch','Bảo vệ DNA','Enzyme vẫn cắt/nối được']]],
      ['h','Tên gọi từ đâu?'],
      ['p','“Phosphate” bắt nguồn từ axit phosphoric (H₃PO₄). Axit này có 3 nguyên tử hydro có thể tách ra dưới dạng ion H⁺. Mỗi lần mất một H⁺, phần còn lại giữ lại electron nên mang thêm một điện tích âm. Các dạng mang điện âm này gọi chung là phosphate.'],
      ['ladder',[['H₃PO₄','Axit phosphoric','0'],['H₂PO₄⁻','Dihydrogen phosphate','1−'],['HPO₄²⁻','Hydrogen phosphate','2−'],['PO₄³⁻','Ion phosphate','3−']]],
      ['h','Cấu tạo và vị trí trong DNA'],
      ['fig',fStruct],
-     ['p','Phosphate nối các đường bằng liên kết cộng hoá trị, đồng thời vẫn mang điện âm ở pH sinh lý. Ba đặc tính trên giải thích vì sao DNA có thể lưu giữ thông tin, tương tác với môi trường tế bào và được bảo vệ.'],
-     ['p','Ba đặc tính trên được giải thích lần lượt ở mục 1, 2, 3 bên dưới; phần cuối là kết luận.'],
+     ['p','Phosphate nối các đường bằng liên kết cộng hoá trị, đồng thời vẫn mang điện âm ở pH sinh lý. Ba đặc tính dưới đây giải thích vì sao DNA có thể lưu giữ thông tin, tương tác với môi trường tế bào và được bảo vệ.'],
+     ['h','Ba đặc tính → ba vai trò'],
+     ['tree',['Nhóm phosphate (PO₄)','Cầu nối hoá học + điện âm'],[['1. Liên kết','Nối hai phân tử đường','Giữ trình tự DNA','Lưu trữ thông tin'],['2. Điện tích âm','Hút các chất mang điện dương','Nước và histone','Hydrat hoá, đóng gói'],['3. Độ bền','Khó tự đứt mạch','Bảo vệ DNA','Enzyme vẫn cắt/nối được']]],
+     ['p','Chạm vào từng cột để đến mục 1, 2, 3 giải thích chi tiết; phần cuối là kết luận.'],
      ['gl',[['Axit và ion H⁺','Axit là chất có thể nhả ion H⁺ (nguyên tử hydro đã mất electron). Khi nhả H⁺, electron ở lại phần còn lại, nên phần đó mang điện âm.'],
        ['Nguyên tử và electron','Nguyên tử là đơn vị cấu tạo vật chất; electron mang điện âm, proton trong hạt nhân mang điện dương. Khi số electron nhiều hơn số proton, hệ mang điện âm.'],
        ['Liên kết cộng hoá trị','Hai nguyên tử dùng chung một hoặc nhiều cặp electron để liên kết với nhau. Ví dụ O–H trong nước; C–O–P trong DNA. Nét liền biểu diễn liên kết, không phải một thanh vật chất.'],
@@ -13650,7 +13651,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v612";
+const APP_BUILD="nhipsong-v613";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

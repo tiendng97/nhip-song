@@ -2848,6 +2848,13 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .gd-sub{font-size:11px;font-weight:700;color:#e9f2ff;padding:0 0 4px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .gd-h{margin:10px 0 3px;font-size:11.5px;color:#8fb6d8}
 .gd-p{margin:4px 0 !important;font-size:11.5px !important;line-height:1.55;color:var(--ink-2) !important}
+.gd-lad{margin:8px 0;padding:8px;border-radius:12px;background:rgba(255,255,255,.04)}
+.gd-lad>div{position:relative;padding:7px 10px;border-radius:9px;background:#0a1220;border:1px solid var(--line);text-align:center}
+.gd-lad>div.last{border-color:#ef8a3c;background:rgba(239,138,60,.1)}
+.gd-lad b{display:block;font-size:16px;color:#e9f2ff;letter-spacing:.3px}.gd-lad .last b{color:#ffb27a}
+.gd-lad span{font-size:10.5px;color:var(--ink-3)}
+.gd-lad em{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;font-weight:700;color:#ff7a66}
+.gd-lad>i{display:block;font-style:normal;text-align:center;font-size:10.5px;color:#8fb6d8;padding:3px 0}
 .gd-card{margin:7px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
 .gd-card b{display:block;font-size:11px;color:#e9f2ff;margin-bottom:2px}
 .gd-card span{font-size:11px;line-height:1.5;color:var(--ink-2)}
@@ -9119,12 +9126,16 @@ const GN_DOC=(()=>{
 
   const phos={t:'Phosphate trong DNA',tabs:[
    {k:'00',ic:'🧩',n:'Tổng quan',h:'Phosphate: cấu trúc, đặc tính và vai trò',b:[
-     ['tree',['Nhóm phosphate','Cầu nối hoá học + điện âm'],[['1. Liên kết','Nối hai phân tử đường','Giữ trình tự DNA','Lưu trữ thông tin'],['2. Điện tích âm','Hút các chất mang điện dương','Nước và histone','Hydrat hoá, đóng gói'],['3. Độ bền','Khó tự đứt mạch','Bảo vệ DNA','Enzyme vẫn cắt/nối được']]],
+     ['tree',['Nhóm phosphate (PO₄)','Cầu nối hoá học + điện âm'],[['1. Liên kết','Nối hai phân tử đường','Giữ trình tự DNA','Lưu trữ thông tin'],['2. Điện tích âm','Hút các chất mang điện dương','Nước và histone','Hydrat hoá, đóng gói'],['3. Độ bền','Khó tự đứt mạch','Bảo vệ DNA','Enzyme vẫn cắt/nối được']]],
+     ['h','Tên gọi từ đâu?'],
+     ['p','“Phosphate” bắt nguồn từ axit phosphoric (H₃PO₄). Axit này có 3 nguyên tử hydro có thể tách ra dưới dạng ion H⁺. Mỗi lần mất một H⁺, phần còn lại giữ lại electron nên mang thêm một điện tích âm. Các dạng mang điện âm này gọi chung là phosphate.'],
+     ['ladder',[['H₃PO₄','Axit phosphoric','0'],['H₂PO₄⁻','Dihydrogen phosphate','1−'],['HPO₄²⁻','Hydrogen phosphate','2−'],['PO₄³⁻','Ion phosphate','3−']]],
      ['h','Cấu tạo và vị trí trong DNA'],
      ['fig',fStruct],
      ['p','Phosphate nối các đường bằng liên kết cộng hoá trị, đồng thời vẫn mang điện âm ở pH sinh lý. Ba đặc tính trên giải thích vì sao DNA có thể lưu giữ thông tin, tương tác với môi trường tế bào và được bảo vệ.'],
      ['p','Ba đặc tính trên được giải thích lần lượt ở mục 1, 2, 3 bên dưới; phần cuối là kết luận.'],
-     ['gl',[['Nguyên tử và electron','Nguyên tử là đơn vị cấu tạo vật chất; electron mang điện âm, proton trong hạt nhân mang điện dương. Khi số electron nhiều hơn số proton, hệ mang điện âm.'],
+     ['gl',[['Axit và ion H⁺','Axit là chất có thể nhả ion H⁺ (nguyên tử hydro đã mất electron). Khi nhả H⁺, electron ở lại phần còn lại, nên phần đó mang điện âm.'],
+       ['Nguyên tử và electron','Nguyên tử là đơn vị cấu tạo vật chất; electron mang điện âm, proton trong hạt nhân mang điện dương. Khi số electron nhiều hơn số proton, hệ mang điện âm.'],
        ['Liên kết cộng hoá trị','Hai nguyên tử dùng chung một hoặc nhiều cặp electron để liên kết với nhau. Ví dụ O–H trong nước; C–O–P trong DNA. Nét liền biểu diễn liên kết, không phải một thanh vật chất.'],
        ['Nucleotide và base nitơ','Nucleotide là đơn vị gồm đường deoxyribose, base (A, T, G hoặc C) và phosphate. Base là phần thay đổi tạo nên trình tự thông tin di truyền.'],
        ['pH sinh lý','Mức độ axit/kiềm thường gặp trong cơ thể; dịch ngoại bào khoảng pH 7,4. Điện tích của một nhóm hoá học phụ thuộc môi trường pH.']]]]},
@@ -9143,13 +9154,17 @@ const GN_DOC=(()=>{
        ['DNA polymerase và dNTP','Polymerase là enzyme tăng tốc phản ứng nối nucleotide. dNTP (deoxynucleoside triphosphate — nucleotide mang ba phosphate): phosphate α nằm sát đường, hai phosphate ngoài tách ra thành PPi (pyrophosphate — hai phosphate dính nhau).'],
        ['Thuỷ phân','Phản ứng dùng nước để làm đứt liên kết hoá học. Thuỷ phân PPi thành hai phosphate vô cơ giúp thúc đẩy phản ứng tổng hợp DNA.']]]]},
    {k:'2',ic:'⚡',n:'Điện tích âm',h:'Điện tích âm: phosphate hút nước và histone',b:[
-     ['p','Sau khi tham gia liên kết, mỗi phosphate vẫn còn một oxy mang điện âm. Điện âm này hút mọi thứ mang điện dương quanh DNA, trước hết là nước và histone.'],
-     ['h','2.1. Với nước → DNA tan được trong tế bào'],
+     ['h','2.1. Phosphate trong DNA khác phosphate tự do thế nào?'],
+     ['fig',fBond],
+     ['p','Trong DNA, phosphate đã dùng hai oxy để tạo hai liên kết ester với hai phân tử đường. Một oxy gắn với phosphor bằng liên kết đôi. Oxy cuối cùng không gắn gì thêm và giữ một điện tích âm.'],
+     ['two',[['Phosphate tự do','Tối đa 3 điện tích âm (PO₄³⁻). Ở pH 7,4 của cơ thể chủ yếu là dạng 1− và 2−.'],['Phosphate trong DNA','Đúng 1 điện tích âm cho mỗi nucleotide, vì hai oxy đã dùng để nối đường.']]],
+     ['p','Oxy mang điện âm này nhả H⁺ rất dễ, nên ở pH của tế bào nó hầu như luôn mang điện âm. Cả mạch DNA vì vậy là một chuỗi dài điện âm, mỗi nucleotide một điện tích. Điện âm này hút mọi thứ mang điện dương quanh DNA, trước hết là nước và histone.'],
+     ['h','2.2. Với nước → DNA tan được trong tế bào'],
      ['p','Nước có hai đầu điện tích khác nhau: oxy hút electron mạnh hơn hydro, tạo đầu δ− ở oxy và đầu δ+ ở hydro. Phosphate trong DNA có điện âm thực sự.'],
      ['fig',fWater],
      ['fig',fHyd],
      ['p','Nhiều phosphate nằm ở mặt ngoài DNA → nhiều điểm tương tác với nước. Lớp nước này luôn chuyển động và trao đổi với môi trường. Các ion dương trong dịch tế bào còn che chắn lực đẩy giữa các phosphate. Nhờ vậy DNA tồn tại được trong môi trường nước, nhưng không có nghĩa DNA hoàn toàn tự do hoà tan khi đã đóng gói với protein.'],
-     ['h','2.2. Với histone → DNA quấn gọn trong nhân'],
+     ['h','2.3. Với histone → DNA quấn gọn trong nhân'],
      ['p','Histone có nhiều lysine và arginine mang điện dương. Lực hút trái dấu với phosphate góp phần giúp DNA quấn quanh lõi protein.'],
      ['fig',fHis],
      ['p','Khoảng 147 cặp base quấn quanh 8 histone. DNA dài khoảng 2 m trong một tế bào lưỡng bội điển hình được xếp gọn trong nhân chỉ rộng vài micromet. Lực hút điện là một phần cơ chế, không phải toàn bộ.'],
@@ -9194,6 +9209,7 @@ function gnDocHtml(key){
     if(k==='note')return '<p class="gn-f2n"><b>Lưu ý</b>'+esc(v)+'</p>';
     if(k==='res')return '<p class="gd-res"><b>✅ '+esc(v)+'</b>'+esc(w)+'</p>';
     if(k==='two')return '<div class="gn-f2t">'+v.map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div>';
+    if(k==='ladder')return '<div class="gd-lad">'+v.map((r,i)=>(i?'<i>↓ Mất 1 H⁺</i>':'')+'<div'+(i===v.length-1?' class="last"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+esc(r[2])+'</em></div>').join('')+'</div>';
     if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
     if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
       +w.map((c,n)=>'<button type="button" data-act="gn-doc" data-v="'+(n+1)+'"><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></button>').join('')+'</div></div>';
@@ -13634,7 +13650,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v611";
+const APP_BUILD="nhipsong-v612";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

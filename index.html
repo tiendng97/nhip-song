@@ -4518,6 +4518,20 @@ details.cover summary::-webkit-details-marker{display:none}
 .gn-c0 .c0r em{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;font-style:normal;font-weight:800;font-size:14px;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.45)}
 .gn-c0 .c0r span{font-size:10px;color:#c6d2e8;text-align:center;line-height:1.25}
 .gn-c0 .c0o{padding:7px 14px;border-radius:999px;border:1px solid #b48cff;background:rgba(180,140,255,.12);color:#e2d5ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.eq{padding:6px 10px 8px}
+.eq-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}.eq-tabs::-webkit-scrollbar{display:none}
+.eq-tabs button{flex:none;display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font:inherit;font-size:12px;cursor:pointer}
+.eq-tabs button i{font-style:normal;font-size:13px}
+.eq-tabs button[aria-pressed="true"]{border-color:var(--jade,#3fae7a);background:rgba(63,174,122,.15);color:var(--ink)}
+.eq-row{display:grid;grid-auto-flow:column;grid-auto-columns:84px;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.eq-t{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;cursor:pointer;text-align:center;min-height:104px}
+.eq-t:active{transform:scale(.96);background:rgba(63,174,122,.18)}
+.eq-t.mine{border-color:rgba(240,192,64,.55);background:rgba(240,192,64,.07)}
+.eq-t i{font-style:normal;font-size:24px;line-height:1.15}
+.eq-t b{font-size:11.5px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eq-t small{font-size:9.5px;color:var(--ink-3);line-height:1.2}
+.eq-t em{font-style:normal;font-size:9.5px;color:var(--ink-2);margin-top:auto}
+.eq-h{margin:4px 0 0;font-size:10.5px;color:var(--ink-3)}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -6725,6 +6739,48 @@ function eatGoals(F,T){const t=today(),ws=addDays(t,-((parseD(t).getDay()+6)%7))
   const G=[["🥩","Đủ đạm",per((f,d)=>(+f.pr||0)>=tg(d).pr*.9),6,"Morton 2018"],["🎯","Calo ±10%",per((f,d)=>Math.abs((+f.kcal||0)-tg(d).kcal)<=tg(d).kcal*.1),5,"Helms 2014"],["⏳","Nhịn đủ "+H+"h",per((f,d)=>{const h=eatFastOf(F,d);return h!=null&&h>=H-.5}),5,"Lowe 2020"],["💧","Đủ nước",per(f=>(+f.water||0)>=T.water*.9),6,"EFSA 2010"],["🥦","Đủ xơ",per(f=>(+f.fib||0)>=T.fib*.8),5,"Reynolds 2019"],["🌙","Ăn trước 21h",per((f,d)=>{const a=eatTimes(F,d);return a.length&&mins(a[a.length-1])<21*60}),6,"Garaulet 2013"]];
   const DN=['T2','T3','T4','T5','T6','T7','CN'],hd='<div class="et-gw hd"><span></span>'+W.map((d,i)=>'<i class="'+(d===t?'td':'')+'">'+DN[i]+'<small>'+(+d.slice(8,10))+'</small></i>').join('')+'<b></b></div>';
   return '<div class="gq-box"><div class="gq-bh"><b>🎯 Tuần này</b><small>số ngày đạt / mục tiêu · đã qua '+D.length+'/7 ngày</small></div><div class="et-gl">'+hd+G.map(g=>{const n=g[2].filter(x=>x===true).length;return '<div class="et-gw"><span><i>'+g[0]+'</i>'+g[1]+'</span>'+g[2].map((v,i)=>'<em class="'+(v===null?'f':v?'ok':'no')+(W[i]===t?' td':'')+'" title="'+DN[i]+'">'+(v===null?'':v?'✓':'·')+'</em>').join('')+'<b class="num'+(n>=g[3]?' ok':'')+'">'+n+'<small>/'+g[3]+'</small></b></div>'}).join('')+'</div><div class="et-glg"><span><em class="ok">✓</em>đạt</span><span><em class="no">·</em>chưa đạt</span><span><em class="f"></em>chưa tới</span></div><p class="et-nt">Mục tiêu dinh dưỡng lấy từ <b>🎯 mục tiêu tập luyện</b> ('+T.kcal+' kcal · '+T.pr+' g đạm). <button type="button" class="et-ok" data-nav="gym">Đổi ở Thể thao ›</button></p></div>'}
+/* ===== Ăn uống · chọn nhanh: món hay ăn, chạm là thêm ===== */
+// Giá trị theo USDA FoodData Central (khẩu phần ghi trong tên). kcal, đạm, tinh bột, béo, xơ (g).
+const EAT_Q=[
+ {k:"whey",e:"🥤",n:"Whey",s:"1 muỗng 30g",kcal:120,pr:24,carb:3,fat:1.5,fib:0,c:"dam"},
+ {k:"egg",e:"🥚",n:"Trứng luộc",s:"1 quả 50g",kcal:78,pr:6.3,carb:0.6,fat:5.3,fib:0,c:"dam"},
+ {k:"chick",e:"🍗",n:"Ức gà luộc",s:"100g",kcal:165,pr:31,carb:0,fat:3.6,fib:0,c:"dam"},
+ {k:"tofu",e:"🧈",n:"Đậu phụ",s:"100g",kcal:95,pr:10.9,carb:1.1,fat:5.4,fib:0.4,c:"dam"},
+ {k:"yog",e:"🥣",n:"Sữa chua",s:"1 hộp 100g",kcal:61,pr:3.5,carb:4.7,fat:3.3,fib:0,c:"sua"},
+ {k:"milk",e:"🥛",n:"Sữa tươi",s:"không đường 180ml",kcal:110,pr:5.9,carb:8.6,fat:5.9,fib:0,c:"sua"},
+ {k:"soy",e:"🫘",n:"Sữa đậu nành",s:"không đường 200ml",kcal:66,pr:5.6,carb:2,fat:3.6,fib:0.6,c:"sua"},
+ {k:"banana",e:"🍌",n:"Chuối",s:"1 quả 118g",kcal:105,pr:1.3,carb:27,fat:0.4,fib:3.1,c:"qua"},
+ {k:"guava",e:"🍐",n:"Ổi",s:"1 quả 150g",kcal:102,pr:3.8,carb:21.5,fat:1.4,fib:8.1,c:"qua"},
+ {k:"orange",e:"🍊",n:"Cam",s:"1 quả 130g",kcal:62,pr:1.2,carb:15.4,fat:0.2,fib:3.1,c:"qua"},
+ {k:"apple",e:"🍎",n:"Táo",s:"1 quả 180g",kcal:95,pr:0.5,carb:25,fat:0.3,fib:4.4,c:"qua"},
+ {k:"dragon",e:"🐉",n:"Thanh long",s:"½ quả 200g",kcal:115,pr:2.4,carb:26,fat:0.3,fib:6,c:"qua"},
+ {k:"nuts",e:"🥜",n:"Hạt hỗn hợp",s:"1 nắm 30g",kcal:175,pr:5.5,carb:6.5,fat:15,fib:2.5,c:"hat"},
+ {k:"brocc",e:"🥦",n:"Súp lơ luộc",s:"150g",kcal:52,pr:3.6,carb:10.5,fat:0.6,fib:5,c:"rau"},
+ {k:"rice",e:"🍚",n:"Cơm trắng",s:"1 bát 150g",kcal:195,pr:4,carb:42,fat:0.4,fib:0.6,c:"tb"}
+];
+const EAT_QG=[["dam","🥩","Đạm"],["sua","🥛","Sữa"],["qua","🍎","Quả"],["hat","🥜","Hạt"],["rau","🥦","Rau"],["tb","🍚","Tinh bột"]];
+function eatQIcon(s){s=s.toLowerCase();const M=[[/whey/,"🥤"],[/chuối/,"🍌"],[/trứng/,"🥚"],[/sữa chua/,"🥣"],[/sữa/,"🥛"],[/bim|snack|khoai tây/,"🍟"],[/bánh mì/,"🥖"],[/bánh/,"🍩"],[/gà/,"🍗"],[/cá/,"🐟"],[/bò|heo|thịt/,"🥩"],[/thanh long|ổi|cam|táo|dưa|quả/,"🍎"],[/súp lơ|rau|canh/,"🥦"],[/cơm|bún|phở|mì/,"🍚"]];
+  for(const [r,e] of M)if(r.test(s))return e;return "🍽️"}
+// Món tự ghi ≥2 lần (≤450 kcal) → ô "Hay ăn", lấy số liệu lần gần nhất
+function eatQMine(F){const by={},food=F.food||{};Object.keys(food).sort().forEach(d=>(food[d].log||[]).forEach(x=>{if(x.qk||!(+x.kcal)||+x.kcal>450)return;const n=String(x.meal||"").trim();if(!n)return;const k=n.toLowerCase();(by[k]=by[k]||{n:n,c:0,x:null}).c++;by[k].x=x}));
+  return Object.values(by).filter(o=>o.c>=2).sort((a,b)=>b.c-a.c).slice(0,6).map((o,i)=>({k:"m"+i,e:eatQIcon(o.n),n:o.n.replace(/^(1|một)\s+(muỗng|quả|gói|cái)\s+/i,"").slice(0,22),s:"đã ăn "+o.c+" lần",kcal:+o.x.kcal||0,pr:+o.x.pr||0,carb:+o.x.carb||0,fat:+o.x.fat||0,fib:+o.x.fib||0,meal:o.n,items:o.x.items||[],c:"mine"}))}
+const EAT_QW={whey:/whey/,egg:/trứng gà|trứng luộc|quả trứng/,chick:/ức gà/,tofu:/đậu phụ/,yog:/sữa chua/,milk:/sữa tươi/,soy:/đậu nành/,banana:/chuối/,guava:/ổi/,orange:/\bcam\b/,apple:/táo/,dragon:/thanh long/,nuts:/hạt/,brocc:/súp lơ/,rice:/^cơm trắng/};
+function eatQList(F){const M=eatQMine(F),txt=M.map(x=>x.meal.toLowerCase());return M.concat(EAT_Q.filter(q=>!(EAT_QW[q.k]&&txt.some(t=>EAT_QW[q.k].test(t)))))}
+function eatQAdd(key){const F=EAT(),L=eatQList(F),q=L.find(x=>x.k===key);if(!q)return;const t=eatD(),d=F.food[t]=F.food[t]||{};d.log=d.log||[];
+  const R=x=>Math.round(x*10)/10,K=["kcal","pr","carb","fat","fib"],now=Date.now(),last=d.log[d.log.length-1];
+  if(last&&last.qk===key&&now-(last.qt||0)<180000){last.qn=(last.qn||1)+1;last.qt=now;K.forEach(k=>{last[k]=R((+last[k]||0)+q[k]);d[k]=R((+d[k]||0)+q[k])});
+    last.meal=last.qn+" × "+(q.meal||q.n+" ("+q.s+")");if(q.c!=="mine"&&last.items[0])last.items[0].g=R((+last.items[0].g0||0)*last.qn),last.items[0].kcal=R(q.kcal*last.qn),last.items[0].pr=R(q.pr*last.qn);
+    persist("habits");toast(q.e+" "+q.n+" × "+last.qn+" · "+Math.round(last.kcal)+" kcal");render();return}
+  const g0=(q.s.match(/(\d+)\s*(g|ml)/)||[])[1]||0,at=t===today()?pad(new Date().getHours())+":"+pad(new Date().getMinutes()):"12:00";
+  const e={id:newId(),at:at,qk:key,qn:1,qt:now,meal:q.meal||q.n+" ("+q.s+")",items:q.items&&q.items.length?q.items:[{n:q.n+" ("+q.s+")",g:+g0,g0:+g0,kcal:q.kcal,pr:q.pr}],kcal:q.kcal,pr:q.pr,carb:q.carb,fat:q.fat,fib:q.fib,conf:q.c==="mine"?"":"USDA",note:""};
+  d.log.push(e);K.forEach(k=>d[k]=R((+d[k]||0)+q[k]));persist("habits");toast("Đã thêm "+q.e+" "+q.n+" · "+Math.round(q.kcal)+" kcal");render()}
+function eatQHtml(F){const L=eatQList(F),cat=ui.eatQC||"all",mine=L.filter(x=>x.c==="mine");
+  const tabs=[["all","⚡","Tất cả"]].concat(mine.length?[["mine","⭐","Hay ăn"]]:[]).concat(EAT_QG);
+  const show=cat==="all"?L:L.filter(x=>x.c===cat);
+  return '<div class="eq"><div class="eq-tabs">'+tabs.map(t=>'<button type="button" data-act="eat-qc" data-v="'+t[0]+'" aria-pressed="'+(cat===t[0])+'" title="'+t[2]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>').join('')+'</div>'
+   +'<div class="eq-row">'+show.map(q=>'<button type="button" class="eq-t'+(q.c==="mine"?' mine':'')+'" data-act="eat-q" data-v="'+q.k+'" title="'+esc(q.n+" · "+q.s)+'"><i>'+q.e+'</i><b>'+esc(q.n)+'</b><small>'+esc(q.s)+'</small><em class="num">'+Math.round(q.kcal)+' kcal · '+eatR1(q.pr)+'g đạm</em></button>').join('')+'</div>'
+   +'<p class="eq-h">Chạm để thêm ngay · chạm lại trong 3 phút để tăng số lượng · ⭐ là món bạn đã ghi ≥ 2 lần</p></div>'}
+function eatR1(x){return Math.round(x*10)/10}
 function eatMain(a,i,mk){const F=EAT(),t=eatD(),T=eatTarget(t),isT=t===today(),tab=["stat","ana","sug","cal","goal","plan","food"].includes(ui.eatPn)?ui.eatPn:"today",day=F.food[t]||{},r1=x=>Math.round(x*10)/10;
   const P=F.plan,TM=EAT_TIME[P.time]||EAT_TIME.none,SL=P.styles.map(k=>EAT_STYLE[k]).filter(Boolean),ST=SL[0]||EAT_STYLE.bal,OB={recomp:"🔄 Giảm mỡ + tăng cơ",fat:"🔥 Giảm mỡ",muscle:"💪 Tăng cơ",endure:"🏃 Sức bền",health:"❤️ Sức khoẻ"};
   const fsH=!isT?'':(()=>{const f=eatFast(F);return !f?'':f.st==="in"?'🍽'+eatHM(f.end):'⏳'+Math.floor((f.el||0)/36e5)+'h'})(),kk=Math.round(+day.kcal||0),pp=Math.round(+day.pr||0);
@@ -6768,11 +6824,12 @@ function eatMain(a,i,mk){const F=EAT(),t=eatD(),T=eatTarget(t),isT=t===today(),t
      +'<div class="et-ft2"><span>🥩 '+n+' bữa × ~'+Math.round(T.pr/n)+' g đạm</span><span>'+(()=>{if(!gp)return '🟩 khung '+(24-H)+'h từ bữa đầu';const g=mins(gp.time),e2=a0+wl;return ML.some(m=>m.post)?'💪 có bữa sau tập ≤2h':g>=e2?'⚠️ tập '+gp.time+' ngoài khung ăn':g<a0?'💪 tập lúc nhịn — ăn ngay sau tập':'💪 ăn trong 2h sau tập'})()+'</span></div></div>';
     // 4) Nhật ký bữa ăn + ảnh
     const lg=day.log||[],im=ui.eatImp||!lg.length;
+    const qBox='<div class="gq-box"><div class="gq-bh"><b>⚡ Chọn nhanh</b><small>món hay ăn, chạm là thêm</small></div>'+eatQHtml(F)+'</div>';
     const logBox='<div class="gq-box"><div class="gq-bh"><b>📷 Bữa đã ăn'+(lg.length?' ('+lg.length+')':'')+'</b>'+(lg.length?'<button type="button" class="et-ok'+(ui.eatImp?' on':'')+'" data-act="eat-imp">＋ Ảnh</button>':'<small>chụp ảnh → Claude phân tích</small>')+'</div>'
      +(im?'<div class="bd-in et-in"><div class="bd-st"><span>1</span><button type="button" class="btn sm primary" data-act="eat-copy">📋 Chép lệnh</button><small>Dán vào Claude + gửi ảnh</small></div><div class="bd-st"><span>2</span><textarea id="eat-json" rows="1" placeholder="Dán JSON Claude trả về…"></textarea><button type="button" class="btn sm primary" data-act="eat-paste">Lưu</button></div></div>':'')
      +(lg.length?'<div class="et-lg">'+lg.map(x=>{const op=ui.eatLog===x.id,tk=x.pr*4+x.carb*4+x.fat*9||1;return '<div class="et-li'+(op?' op':'')+'"><div class="et-lh" data-act="eat-lo" data-id="'+x.id+'"><b class="num">'+esc(x.at)+'</b><span>'+esc(x.meal)+'</span><span class="et-sb"><i style="width:'+(x.pr*4/tk*100)+'%;background:#e5533d"></i><i style="width:'+(x.carb*4/tk*100)+'%;background:#e0a020"></i><i style="width:'+(x.fat*9/tk*100)+'%;background:#3fae7a"></i></span><em class="num">'+Math.round(x.kcal)+'</em><em class="num">'+Math.round(x.pr)+'g</em><button type="button" data-act="eat-ldel" data-id="'+x.id+'" title="Xoá">🗑</button></div>'
        +(op?'<div class="et-ld">'+x.items.map(t=>'<div><span>'+esc(t.n)+'</span><small class="num">'+(t.g?t.g+'g':'')+'</small><small class="num">'+Math.round(t.kcal)+' kcal</small><small class="num">'+t.pr+'g đạm</small></div>').join('')+'<p>🍚 '+x.carb+'g · 🥑 '+x.fat+'g · 🥦 '+x.fib+'g'+(x.conf?' · tin cậy '+esc(x.conf):'')+'</p>'+(x.note?'<p>💡 '+esc(x.note)+'</p>':'')+'</div>':'')+'</div>'}).join('')+'</div>':'')+'</div>';
-    body='<div class="et-g"><div class="col">'+chain+mainBox+'</div><div class="col">'+tl+logBox+'</div></div>'}
+    body='<div class="et-g"><div class="col">'+chain+mainBox+'</div><div class="col">'+tl+qBox+logBox+'</div></div>'}
   else if(tab==="stat")body=eatStats(F);
   else if(tab==="ana")body=eatAnalysis(F,T);
   else if(tab==="sug")body=eatSuggest(F,T);
@@ -13858,7 +13915,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v621";
+const APP_BUILD="nhipsong-v622";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -15922,6 +15979,8 @@ document.addEventListener("click",e=>{
    case "eat-ldel":{if(!confirmArm(el))return;const F=EAT(),d=F.food[eatD()]||{},x=(d.log||[]).find(y=>y.id===el.dataset.id);if(x){["kcal","pr","carb","fat","fib"].forEach(k=>d[k]=Math.max(0,Math.round(((+d[k]||0)-(+x[k]||0))*10)/10));d.log=d.log.filter(y=>y!==x)}persist("habits");render();break}
    case "eat-body":ui.eatBody=!ui.eatBody;render();break;
    case "eat-imp":ui.eatImp=!ui.eatImp;render();break;
+   case "eat-q":eatQAdd(el.dataset.v);break;
+   case "eat-qc":ui.eatQC=el.dataset.v;render();break;
    case "eat-per":ui.eatPer=el.dataset.v;render();break;
    case "eat-day":ui.eatDay=ui.eatDay===el.dataset.v?"":el.dataset.v;render();break;
    case "eat-goph":ui.eatPn="plan";ui.planTab="road";render();window.scrollTo({top:0,behavior:"smooth"});break;

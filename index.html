@@ -4496,7 +4496,8 @@ details.cover summary::-webkit-details-marker{display:none}
 .gn-adet::-webkit-scrollbar-track{background:transparent}
 .gn-adet::-webkit-scrollbar-button{display:none}
 .gn-full.adoc .gn-tabs,.gn-full.adoc .gn-body{display:none}
-.gn-full.adoc .gn-stage{flex:0 0 36%;min-height:220px}
+@media(max-width:619px){.gn-full.adoc .gn-stage{flex:0 0 36%;min-height:220px}}
+@media(min-width:620px){.gn-full.adoc .gn-panel{flex:0 0 min(560px,46%);max-width:560px}}
 .gn-full.adoc .gn-adet{flex:1 1 auto;margin-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .gn-adx{position:sticky;float:right;z-index:3;top:0;margin:-4px -26px 0 0}
 .gd-tabs{position:sticky;top:-10px;clear:both;z-index:2;margin:-2px 0 8px;padding:4px;background:#0b1423;border-radius:10px}
@@ -13855,7 +13856,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v618";
+const APP_BUILD="nhipsong-v619";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

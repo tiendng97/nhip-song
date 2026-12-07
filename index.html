@@ -4502,6 +4502,15 @@ details.cover summary::-webkit-details-marker{display:none}
 .gd-flow .f3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .gd-flow .f3 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:#0a1220;color:inherit;font:inherit;cursor:pointer}
 .gd-flow .f3 em{font-style:normal;font-size:17px}.gd-flow .f3 b{font-size:11px;color:#e9f2ff}.gd-flow .f3 span{font-size:10px;color:var(--ink-3);line-height:1.3}
+.gn-c0{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(96px + env(safe-area-inset-top,0px)) 10px 12px;
+  background:radial-gradient(120% 90% at 50% 40%,#1a1640 0%,#0b1020 60%,#060a14 100%)}
+.gn-c0 .c0t{text-align:center}.gn-c0 .c0t b{display:block;font-size:15px;color:#e9e2ff}.gn-c0 .c0t span{font-size:11px;color:#9aa8c4}
+.gn-c0 .c0r{display:flex;align-items:flex-start;gap:2px}
+.gn-c0 .c0r>i{font-style:normal;color:#6f7fa0;font-size:16px;margin-top:14px}
+.gn-c0 .c0r button{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.gn-c0 .c0r em{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;font-style:normal;font-weight:800;font-size:14px;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.45)}
+.gn-c0 .c0r span{font-size:10px;color:#c6d2e8;text-align:center;line-height:1.25}
+.gn-c0 .c0o{padding:7px 14px;border-radius:999px;border:1px solid #b48cff;background:rgba(180,140,255,.12);color:#e2d5ff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -9225,14 +9234,146 @@ const GN_DOC=(()=>{
      ['gl',[['Giải thích tiến hoá','Các đặc tính có lợi về hoá học giúp lý giải mức độ phù hợp của phosphate; chúng không phải bằng chứng trực tiếp về trình tự sự kiện trong nguồn gốc sự sống.']]],
      ['ref',['Westheimer FH. Why nature chose phosphates. Science (1987). doi:10.1126/science.2434996','Why nature really chose phosphate. PMC7032660','Why nature chose phosphate to modify proteins. PMC3415839','How prebiotic chemistry and early life chose phosphate. PMC6462974','Primitive genetic polymers. PMC2982173']]]}
   ]};
-  return {phos};
+  /* ===== Cấp 0: Nền tảng vật chất — từ hạt đến DNA ===== */
+  const K={q:'#9b6dd6',pn:'#4a86e8',A:'#e0892d',D:'#2f9e6f',p:'#e5533d',n:'#4a86e8',u:'#e5533d',d:'#4a86e8',e:'#2f9e6f'};
+  const ball=(x,y,r,col,t,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'+tx(x,y+(f||r*.9)*.36,t,{f:f||Math.round(r*.9),b:1,c:'#fff'});
+  const fMap=sv(340,96,
+     [['q',K.q,'Quark, gluon'],['p/n',K.pn,'Proton, neutron'],['A',K.A,'Nguyên tử'],['DNA',K.D,'Phân tử DNA']].map((z,i)=>{const x=40+i*87;
+       return ball(x,40,22,z[1],z[0],z[0].length>2?12:15)+tx(x,82,z[2],{f:9.5})+(i<3?arr(x+27,40,x+60,40,C.ln):'')}).join(''));
+  const fForce=sv(340,140,
+     '<rect x="20" y="96" width="140" height="8" rx="2" fill="#5b6b82"/><rect x="66" y="62" width="48" height="34" rx="5" fill="#4a86e8"/>'+tx(90,84,'1 kg',{f:11,b:1,c:'#fff'})
+    +arr(90,100,90,132,C.neg)+tx(96,128,'Trọng lực 9,8 N',{f:9.5,c:C.neg,a:'start'})
+    +arr(90,62,90,22,C.ok)+tx(96,28,'Lực đỡ 9,8 N',{f:9.5,c:C.ok,a:'start'})
+    +L(184,16,184,132,'#2a3a52',1.5,'4 5')
+    +'<rect x="194" y="40" width="142" height="58" rx="10" fill="rgba(53,208,230,.1)" stroke="'+C.ok+'" stroke-width="1.3"/>'
+    +tx(265,64,'F = m × a',{f:15,b:1,c:'#e9f2ff'})+tx(265,86,'2 kg, 10 N → +5 m/s mỗi giây',{f:8.5})
+    +tx(90,14,'Tổng lực = 0 → đứng yên',{f:10,b:1,c:'#e9f2ff'}));
+  const fField=(()=>{let s='';for(let i=0;i<5;i++){const y=22+i*20;s+='<path d="M64 60 Q 140 '+(y-30+i*2)+' 216 60" fill="none" stroke="#5aa9ff" stroke-width="1" opacity=".55"/>'}
+    s+=ball(50,60,16,C.p,'+',18)+ball(230,60,16,K.e,'−',18)+tx(50,96,'Proton +e',{f:10})+tx(230,96,'Electron −e',{f:10})+tx(140,14,'Điện trường E',{f:10,b:1,c:'#8fc4ff'});
+    [[1,'r','1'],[2,'2r','1/4'],[3,'3r','1/9']].forEach((z,i)=>{const x=268+i*24,h=60/(z[0]*z[0]);s+='<rect x="'+(x-8)+'" y="'+(96-h)+'" width="16" height="'+h+'" rx="2" fill="'+C.ok+'"/>'+tx(x,110,z[1],{f:9})+tx(x,124,z[2],{f:9,b:1,c:'#e9f2ff'})});
+    return sv(340,132,s+tx(292,28,'Lực theo khoảng cách',{f:9.5}))})();
+  const glu=(x1,y1,x2,y2)=>{const n=7,dx=(x2-x1)/n,dy=(y2-y1)/n,len=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/len*4,ny=(x2-x1)/len*4;let d='M'+x1+' '+y1;
+    for(let i=1;i<=n;i++){const s=i%2?1:-1;d+=' Q '+(x1+dx*(i-.5)+nx*s)+' '+(y1+dy*(i-.5)+ny*s)+' '+(x1+dx*i)+' '+(y1+dy*i)}return '<path d="'+d+'" fill="none" stroke="#f0c040" stroke-width="1.4"/>'};
+  const nucl=(cx,cy,qs,lab)=>{const P=[[cx,cy-22],[cx-20,cy+13],[cx+20,cy+13]];
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="40" fill="rgba(255,255,255,.04)" stroke="#5b6b82" stroke-width="1.3"/>'
+      +glu(P[0][0],P[0][1],P[1][0],P[1][1])+glu(P[1][0],P[1][1],P[2][0],P[2][1])+glu(P[2][0],P[2][1],P[0][0],P[0][1])
+      +P.map((p,i)=>ball(p[0],p[1],11,qs[i]==='u'?K.u:K.d,qs[i],12)).join('')+tx(cx,cy+58,lab,{f:10.5,b:1,c:'#e9f2ff'})};
+  const fQuark=sv(340,150,nucl(80,62,'uud','Proton (+1)')+nucl(250,62,'udd','Neutron (0)')
+    +tx(165,62,'〰 gluon',{f:10,c:'#f0c040'})+tx(165,140,'u: +2/3 e · d: −1/3 e',{f:9.5}));
+  const fNuc=sv(340,150,
+     tx(10,16,'Gần (~2 fm): lực hạt nhân có thể thắng',{f:10,b:1,c:'#e9f2ff',a:'start'})
+    +ball(140,46,15,C.p,'+',17)+ball(200,46,15,C.p,'+',17)
+    +arr(124,46,92,46,C.neg)+arr(216,46,248,46,C.neg)+arr(158,64,176,64,C.ok)+arr(182,64,164,64,C.ok)
+    +tx(10,98,'Xa: chỉ còn lực điện đẩy',{f:10,b:1,c:'#e9f2ff',a:'start'})
+    +ball(70,124,15,C.p,'+',17)+ball(270,124,15,C.p,'+',17)+arr(54,124,22,124,C.neg)+arr(286,124,318,124,C.neg)
+    +tx(170,128,'Đỏ: điện đẩy · Xanh: hạt nhân hút',{f:9.5}));
+  const fBind=sv(340,110,
+     ball(36,46,16,C.p,'p',15)+tx(68,51,'+',{f:16,b:1,c:'#e9f2ff'})+ball(100,46,16,C.n,'n',15)
+    +arr(126,46,190,46,C.ok)+tx(158,36,'liên kết',{f:9.5,c:C.ok})
+    +'<circle cx="236" cy="46" r="30" fill="rgba(255,255,255,.04)" stroke="#5b6b82"/>'+ball(224,46,13,C.p,'p',13)+ball(248,46,13,C.n,'n',13)
+    +tx(236,92,'Deuterium',{f:10.5,b:1,c:'#e9f2ff'})+arr(270,30,300,14,'#f0c040')+tx(304,12,'2,224 MeV',{f:9.5,b:1,c:'#f0c040',a:'start'})
+    +tx(68,92,'Tách rời: nặng hơn',{f:9.5}));
+  const cluster=(cx,cy,np,nn)=>{let s='',k=0;const tot=np+nn;for(let i=0;i<tot;i++){const a=i*2.4,r=7*Math.sqrt(i+.5);const isP=(i%2===0&&k<np)||(tot-i<=np-k);if(isP)k++;
+      s+='<circle cx="'+(cx+r*Math.cos(a)).toFixed(1)+'" cy="'+(cy+r*Math.sin(a)).toFixed(1)+'" r="7" fill="'+(isP?C.p:C.n)+'" stroke="#0b1423" stroke-width="1"/>'}return s};
+  const fBeta=sv(340,170,
+     cluster(56,44,6,8)+tx(56,92,'Carbon-14',{f:10.5,b:1,c:'#e9f2ff'})+tx(56,106,'6p + 8n',{f:9.5})
+    +arr(98,44,232,44,C.ok)+tx(165,36,'Phân rã beta',{f:10,b:1,c:C.ok})
+    +cluster(280,44,7,7)+tx(280,92,'Nitrogen-14',{f:10.5,b:1,c:'#e9f2ff'})+tx(280,106,'7p + 7n',{f:9.5})
+    +ball(110,140,13,K.d,'d',13)+arr(126,140,184,140,C.ln)+ball(200,140,13,K.u,'u',13)
+    +L(155,140,155,156,'#c9a0ff',1.5,'3 3')+tx(162,154,'W⁻ ảo → e⁻ + phản neutrino',{f:9.5,c:'#c9a0ff',a:'start'})
+    +tx(155,124,'Một quark d đổi thành u',{f:9.5}));
+  const fH2=sv(340,150,
+     '<ellipse cx="80" cy="54" rx="58" ry="30" fill="rgba(47,158,111,.18)"/>'+ball(54,54,14,'#dfe7f2','H',13).replace('fill="#fff"','fill="#22324a"')+ball(106,54,14,'#dfe7f2','H',13).replace('fill="#fff"','fill="#22324a"')
+    +ball(76,48,5,K.e,'',1)+ball(86,60,5,K.e,'',1)+tx(80,104,'H₂: hai electron dùng chung',{f:9.5})
+    +L(180,16,180,124,C.mu,1.2)+L(180,124,332,124,C.mu,1.2)+tx(256,140,'Khoảng cách hai hạt nhân',{f:9})+tx(174,20,'E',{f:10,b:1,c:C.mu,a:'end'})
+    +'<path d="M190 20 C 200 110, 214 116, 228 112 S 280 76, 330 70" fill="none" stroke="#f0c040" stroke-width="2"/>'
+    +L(222,112,222,124,'#f0c040',1,'3 3')+tx(224,108,'thấp nhất',{f:9,c:'#f0c040',a:'start'})
+    +tx(196,34,'quá gần: đẩy',{f:9,c:C.neg,a:'start'})+tx(290,64,'xa: rời',{f:9}));
+
+  const c0={t:'Cấp 0 · Nền tảng vật chất',tabs:[
+   {k:'00',ic:'🗺️',n:'Bản đồ',h:'Từ hạt nhỏ nhất đến DNA',b:[
+     ['fig',fMap],
+     ['p','DNA được tạo từ nguyên tử; nguyên tử từ hạt nhân và electron; hạt nhân từ proton và neutron; proton và neutron từ quark và gluon. Cấp 0 đi lần lượt qua từng bậc đó.'],
+     ['flow',['Vật chất','Hạt + tương tác giữa các hạt','#b48cff'],'Đi qua bốn bậc, rồi tổng kết',[['⚖️','1. Nền tảng','Lực, năng lượng, điện tích','gd-s1'],['⚛️','2. Hạt','Quark, gluon, 4 tương tác','gd-s2'],['☢️','3. Hạt nhân','Độ bền, phóng xạ','gd-s3'],['🧪','4. Hoá học','Electron, nước, DNA','gd-s4']]],
+     ['p','Cách đọc mỗi mục: quan sát hình → hiểu thuật ngữ → theo dõi nguyên nhân và kết quả → kiểm chứng bằng số liệu.'],
+     ['note','Mọi hình đều là mô hình minh hoạ, không theo tỷ lệ kích thước. Những điểm khoa học chưa giải thích được sẽ ghi rõ.']]},
+   {k:'1',ic:'⚖️',n:'Nền tảng',h:'Nền tảng: lực, năng lượng, điện tích',b:[
+     ['h','1.1. Lực và năng lượng — hai khái niệm khác nhau'],['fig',fForce],
+     ['card','Lực là gì?','Tác động làm thay đổi vận tốc hoặc hình dạng. Tổng lực F = m × a: vật 2 kg chịu tổng lực 10 N tăng vận tốc 5 m/s mỗi giây. N (newton) là đơn vị lực.'],
+     ['card','Tại sao vật đứng yên vẫn chịu lực?','Vật 1 kg trên bàn chịu trọng lực ~9,8 N xuống và lực đỡ 9,8 N lên. Tổng lực bằng 0 nên gia tốc bằng 0.'],
+     ['card','Năng lượng là gì?','Đại lượng được bảo toàn khi tính toàn bộ hệ. Lực 10 N đẩy vật đi 2 m cùng hướng → truyền vào vật 20 J (joule).'],
+     ['card','Thế năng là gì?','Năng lượng gắn với cấu hình (cách sắp xếp) của hệ. Nén lò xo cần công; thả ra, thế năng thành chuyển động. Liên kết hoá học và hạt nhân cũng là chênh lệch năng lượng giữa các cấu hình.'],
+     ['note','Lực đo tác động; năng lượng đo sự chuyển đổi. Có năng lượng không có nghĩa là đang chịu tổng lực.'],
+     ['h','1.2. Điện tích và điện trường — hút, đẩy mà không chạm'],['fig',fField],
+     ['card','Điện tích là gì?','Tính chất của hạt quyết định cách nó tương tác điện từ. Dấu + và − là quy ước. e = 1,602 × 10⁻¹⁹ C (coulomb) là điện tích nguyên tố. Neutron có tổng điện tích 0.'],
+     ['card','Trường là gì?','Đại lượng có giá trị tại mỗi điểm trong không gian. Điện trường E cho biết lực lên một điện tích dương thử; điện tích âm chịu lực ngược chiều. Không có “dây nối” giữa hai hạt.'],
+     ['card','Vì sao lực giảm khi ra xa?','Định luật Coulomb: F = k|q₁q₂|/r². Khoảng cách gấp 2 → lực còn 1/4; gấp 3 → còn 1/9.'],
+     ['card','Vì sao cùng dấu đẩy nhau?','Đó là quy luật điện từ đã được đo và kiểm nghiệm. Lý thuyết lượng tử mô tả sâu hơn, nhưng chưa có lời giải cuối cùng vì sao tự nhiên chọn quy luật ấy.'],
+     ['res','Kết quả','Điện tích + trường giải thích vì sao các hạt hút/đẩy nhau — nền của mọi liên kết ở các mục sau.'],
+     ['gl',[['Gia tốc','Mức thay đổi vận tốc mỗi giây (m/s²).'],['Joule (J)','Đơn vị năng lượng: 1 J = công của lực 1 N đẩy vật đi 1 m.'],['Coulomb (C)','Đơn vị điện tích. Một electron mang −1,602 × 10⁻¹⁹ C.']]]]},
+   {k:'2',ic:'⚛️',n:'Hạt',h:'Hạt và tương tác: quark, gluon, photon',b:[
+     ['h','2.1. Các hạt cơ bản'],
+     ['two',[['Hạt tạo vật chất','Quark up (+2/3 e), quark down (−1/3 e), electron (−e)'],['Hạt truyền tương tác','Photon (điện từ), gluon (mạnh), W và Z (yếu)']]],
+     ['card','Hạt cơ bản nghĩa là gì?','Chưa có bằng chứng thực nghiệm về cấu trúc nhỏ hơn bên trong. Electron và quark là hạt cơ bản; proton và neutron thì không.'],
+     ['card','Trường lượng tử là gì?','Mô hình coi mỗi loại hạt là kích thích của một trường trải khắp không gian. “Lượng tử” = đơn vị kích thích rời rạc.'],
+     ['card','Khối lượng đến từ đâu?','Electron và quark nhận khối lượng qua cơ chế Higgs. Nhưng phần lớn khối lượng proton/neutron đến từ năng lượng của quark và gluon tương tác bên trong.'],
+     ['h','2.2. Quark và gluon — bên trong proton, neutron'],['fig',fQuark],
+     ['card','Proton và neutron khác nhau thế nào?','Proton uud: +2/3 +2/3 −1/3 = +1. Neutron udd: +2/3 −1/3 −1/3 = 0. Bên trong còn gluon và các cặp quark–phản quark.'],
+     ['card','Điện tích màu là gì?','Tính chất quyết định tương tác mạnh, không phải màu nhìn thấy. Đỏ, lục, lam chỉ là tên quy ước; proton và neutron trung hoà màu tổng thể.'],
+     ['card','Vì sao không tách được một quark đơn lẻ?','Kéo quark ra xa, trường mạnh tích năng lượng; đủ năng lượng thì sinh cặp quark mới thay vì thả quark tự do (sự giam giữ quark).'],
+     ['h','2.3. Bốn tương tác cơ bản'],
+     ['card','💪 Mạnh · gluon','Liên kết quark; phần dư giữ proton và neutron trong hạt nhân, chỉ trong vài femtomet (1 fm = 10⁻¹⁵ m).'],
+     ['card','⚡ Điện từ · photon','Tác động lên điện tích; giữ electron trong nguyên tử, chi phối mọi liên kết hoá học. Tầm xa, giảm theo 1/r².'],
+     ['card','🔄 Yếu · W và Z','Đổi loại quark hoặc lepton (nhóm hạt gồm electron, neutrino). Phạm vi cực ngắn, ~10⁻¹⁸ m.'],
+     ['card','🌍 Hấp dẫn','Độ cong không-thời gian (thuyết tương đối rộng). Rất yếu ở cấp hạt; graviton chưa được quan sát; chưa nằm trong Mô hình Chuẩn.'],
+     ['note','Mô hình Chuẩn mô tả ba tương tác đầu, chưa phải lý thuyết hoàn chỉnh của mọi hiện tượng.'],
+     ['gl',[['Photon thật và ảo','Photon thật là ánh sáng quan sát được. Photon ảo là thành phần trung gian trong phép tính tương tác, không phải viên đạn ánh sáng.'],['Lepton','Nhóm hạt cơ bản không tham gia tương tác mạnh: electron, neutrino…']]]]},
+   {k:'3',ic:'☢️',n:'Hạt nhân',h:'Hạt nhân: lực, độ bền, phóng xạ',b:[
+     ['h','3.1. Lực hạt nhân và lực điện'],['fig',fNuc],
+     ['card','Lực hạt nhân từ đâu?','Là phần dư của tương tác mạnh giữa proton và neutron; một phần mô tả bằng trao đổi pion (hạt gồm quark và phản quark).'],
+     ['card','Mạnh bao nhiêu?','Hai proton cách 2 fm đẩy nhau bằng lực điện ~58 N; ở 4 fm còn 14,4 N. Không có tỷ lệ cố định giữa lực hạt nhân và lực điện — lực hạt nhân phụ thuộc khoảng cách và trạng thái hai hạt.'],
+     ['card','Vì sao phạm vi khác nhau?','Photon không khối lượng → lực điện tầm xa. Pion có khối lượng → lực hạt nhân giảm rất nhanh. Ở cự ly cực ngắn lực hạt nhân còn chuyển thành đẩy.'],
+     ['card','Neutron có vai trò gì?','Thêm lực hút hạt nhân mà không thêm lực đẩy điện. Hai proton không tạo cặp bền; proton + neutron tạo được deuterium.'],
+     ['h','3.2. Năng lượng liên kết — vì sao hạt nhân bền'],['fig',fBind],
+     ['card','Năng lượng liên kết là gì?','Năng lượng cần để tách hạt nhân thành proton, neutron tự do. Khi hạt nhân hình thành, lượng năng lượng đó được giải phóng.'],
+     ['card','Khối lượng có thay đổi không?','Có. Deuterium nhẹ hơn tổng proton + neutron tự do; chênh lệch ứng với 2,224 MeV theo E = Δmc².'],
+     ['card','Thừa neutron có hại không?','Có. Theo nguyên lý Pauli, hai hạt cùng loại không chiếm cùng một trạng thái lượng tử; thêm neutron buộc chúng lên mức năng lượng cao hơn.'],
+     ['card','Vì sao hạt nhân lớn khó bền?','Lực đẩy điện tác động giữa mọi cặp proton, còn lực hút hạt nhân chủ yếu giữa các hạt sát nhau.'],
+     ['note','Bền nghĩa là không có đường phân rã tự phát nào được phép — không chỉ là các lực cân bằng.'],
+     ['h','3.3. Phóng xạ beta — carbon-14 thành nitrogen-14'],['fig',fBeta],
+     ['card','Tại sao phản ứng xảy ra?','Sản phẩm có tổng năng lượng nghỉ thấp hơn, và tương tác yếu cho phép đổi quark d thành u.'],
+     ['card','Electron từ đâu ra?','Được tạo ra trong phản ứng qua W⁻ ảo, không nằm sẵn trong neutron. Phản neutrino (hạt trung hoà rất nhẹ) mang đi một phần năng lượng.'],
+     ['card','Vì sao không xảy ra ngay?','Phân rã là quá trình xác suất. Carbon-14 có chu kỳ bán rã ~5.730 năm: sau thời gian đó, trung bình còn một nửa.'],
+     ['gl',[['MeV','Triệu electronvolt — đơn vị năng lượng dùng cho hạt và hạt nhân.'],['Chu kỳ bán rã','Thời gian để một nửa số hạt nhân ban đầu phân rã.']]]]},
+   {k:'4',ic:'🧪',n:'Hoá học',h:'Hoá học và DNA: electron, nước, phosphate',b:[
+     ['h','4.1. Electron và liên kết'],['fig',fH2],
+     ['card','Electron nằm ở đâu?','Không chạy trên quỹ đạo cố định như hành tinh. Orbital là trạng thái lượng tử mô tả xác suất tìm thấy electron.'],
+     ['card','Liên kết cộng hoá trị là gì?','Hai nguyên tử dùng chung mật độ electron. Trong H₂, electron nằm giữa hai hạt nhân làm năng lượng của hệ giảm ở một khoảng cách phù hợp.'],
+     ['card','Tại sao không hút đến vô hạn?','Quá gần thì hai hạt nhân đẩy nhau và năng lượng tăng lại. Độ dài liên kết là đáy của đường cong năng lượng.'],
+     ['card','Liên kết ion khác gì?','Nguyên tử mất hoặc nhận electron thành ion; ion trái dấu hút nhau. Cộng hoá trị và ion là hai đầu của một phổ liên kết.'],
+     ['h','4.2. Nước và nhóm phosphate'],['fig',fWater],
+     ['p','Oxy hút electron mạnh hơn hydro → đầu O hơi âm (δ−), đầu H hơi dương (δ+). Phosphate (1 P + 4 O) dùng hai oxy nối hai đường, hai oxy còn lại mang điện −1 → DNA hút nước, ion và histone, và di chuyển được trong điện trường.'],
+     ['fig',fBond2],
+     ['h','4.3. DNA được tổng hợp thế nào?'],['fig',fSynth],
+     ['p','DNA polymerase (có ion Mg²⁺ hỗ trợ) giúp oxy của nhóm 3′–OH tấn công phosphor α của nucleotide mới. Hai phosphate β, γ rời đi thành PPi (pyrophosphate); enzyme pyrophosphatase cắt tiếp PPi bằng nước, đẩy phản ứng theo chiều tổng hợp.'],
+     ['res','Kết quả','Xương sống cộng hoá trị giữ trật tự base; hai mạch ghép A–T, G–C bằng liên kết hydro và lực xếp chồng base.'],
+     ['note','Chi tiết phosphate có trong chú thích “Gốc phosphate” ở cấp 1. Toàn bộ hoá học này là tương tác điện từ; hạt nhân nguyên tử không đổi.']]},
+   {k:'✓',ic:'🎯',n:'Tổng kết',h:'Từ cơ học đến sinh học',b:[
+     ['card','💪 Tương tác mạnh','Giữ quark → proton/neutron → hạt nhân.'],
+     ['card','⚡ Tương tác điện từ','Giữ electron → nguyên tử → liên kết → DNA.'],
+     ['card','🔄 Tương tác yếu','Biến đổi quark → phân rã beta.'],
+     ['card','☢️ Bức xạ ion hoá','Có thể bật electron khỏi nguyên tử, tạo chất phản ứng mạnh, gây tổn thương DNA.'],
+     ['note','Hình vẽ biểu diễn nguyên lý, không phải ảnh chụp hạt. Khoa học kiểm chứng qua tán xạ hạt, phổ năng lượng, khối lượng và sản phẩm phân rã; chưa giải thích được vì sao các hằng số cơ bản có đúng giá trị hiện tại.'],
+     ['ref',['CERN — The Standard Model (home.cern/science/physics/standard-model)','OpenStax Physics — lực, năng lượng, điện trường','OpenStax University Physics 3 — vật lý hạt nhân','DOE — Nuclear Physics and Reactor Theory (DOE-HDBK-1019-93)','OpenStax Biology 2e — cấu trúc và sao chép DNA']]]}
+  ]};
+  return {phos,c0};
 })();
 let gnDocTab=0;
 function gnDocHtml(key){
   const D=GN_DOC[key];if(!D)return '';
   const blk=b=>{const [k,v,w]=b;
     if(k==='h')return '<h4 class="gd-h"'+(w?' id="'+w+'"':'')+'>'+esc(v)+'</h4>';
-    if(k==='flow')return '<div class="gd-flow"><div class="f1"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><i>↓</i><div class="f2">'+esc(w)+'</div><i>↓</i><div class="f3">'+b[3].map(c=>'<button type="button" data-act="gn-doc" data-v="'+c[3]+'"><em>'+c[0]+'</em><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></button>').join('')+'</div></div>';
+    if(k==='flow')return '<div class="gd-flow"><div class="f1"'+(v[2]?' style="border-color:'+v[2]+';background:'+v[2]+'1f"':'')+'><b'+(v[2]?' style="color:'+v[2]+'"':'')+'>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><i>↓</i><div class="f2">'+esc(w)+'</div><i>↓</i><div class="f3" style="grid-template-columns:repeat('+b[3].length+',1fr)">'+b[3].map(c=>'<button type="button" data-act="gn-doc" data-v="'+c[3]+'"><em>'+c[0]+'</em><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></button>').join('')+'</div></div>';
     if(k==='p')return '<p class="gd-p">'+esc(v)+'</p>';
     if(k==='fig')return '<div class="gn-f2w">'+v+'</div>';
     if(k==='fig2')return '<div class="gn-f2w">'+(GN_FIG2[v]||'')+'</div>';
@@ -9247,7 +9388,7 @@ function gnDocHtml(key){
     if(k==='ref')return '<details class="gd-gl"><summary>📚 Tài liệu tham khảo</summary><ol class="gd-ref">'+v.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol></details>';
     return ''};
   const num=t=>/^\d$/.test(t.k)?t.k:(t.k==='00'?'':t.k);
-  return '<div class="gd-tabs">'+D.tabs.map((t,i)=>'<button type="button" data-act="gn-doc" data-v="'+i+'"><i>'+t.ic+'</i><span>'+(num(t)&&num(t)!=='✓'?num(t)+'. ':'')+esc(t.n)+'</span></button>').join('')+'</div>'
+  return '<div class="gd-tabs" style="grid-template-columns:repeat('+D.tabs.length+',1fr)">'+D.tabs.map((t,i)=>'<button type="button" data-act="gn-doc" data-v="'+i+'"><i>'+t.ic+'</i><span>'+(num(t)&&num(t)!=='✓'?num(t)+'. ':'')+esc(t.n)+'</span></button>').join('')+'</div>'
    +D.tabs.map((t,i)=>'<section class="gd-sec" id="gd-s'+i+'"><div class="gd-sub">'+(num(t)?'<em>'+num(t)+'</em>':'<em>'+t.ic+'</em>')+'<span>'+esc(t.h)+'</span></div>'+t.b.map(blk).join('')+'</section>').join('');
 }
 function gnDocGo(i){const d=document.querySelector(".gn-full .gn-adet"),s=d&&d.querySelector(/^\d+$/.test(i)?"#gd-s"+i:"#"+i);if(s){const tb=d.querySelector(".gd-tabs"),h=tb?tb.offsetHeight:0;d.scrollTo({top:s.offsetTop-h-4,behavior:"smooth"})}}
@@ -9258,17 +9399,43 @@ function gnAnnPick(i){
   host.querySelectorAll(".gn-al").forEach((e,k)=>e.classList.toggle("on",k===gnAnnSel));
   gnAnnDetail();
 }
+let gnAnnFix=null,gnC0on=false;
+const GN_C0={t:'Cấp 0 · Nền tảng vật chất',s:'Từ hạt nhỏ nhất đến DNA',c:'#b48cff',d:[['#doc','c0']]};
+function gnC0Show(){
+  const st=document.querySelector(".gn-full .gn-stage");if(!st)return;
+  gnC0on=true;ui.gn.pk0=1;
+  const host=st.querySelector(".gn-host"),an=st.querySelector("#gn-ann");
+  if(host)host.style.visibility="hidden";if(an)an.style.display="none";
+  const iw=document.getElementById("gn-ins");if(iw)iw.hidden=true;
+  let d=st.querySelector("#gn-c0");
+  if(!d){d=document.createElement("div");d.id="gn-c0";d.className="gn-c0";st.appendChild(d)}
+  d.style.display="";
+  const T=[['q','Quark · gluon','#9b6dd6','gd-s2'],['p/n','Proton · neutron','#4a86e8','gd-s3'],['A','Nguyên tử','#e0892d','gd-s4'],['DNA','Sang cấp 1','#2f9e6f','next']];
+  d.innerHTML='<div class="c0t"><b>Cấp 0 · Nền tảng vật chất</b><span>Từ hạt nhỏ nhất đến DNA · không theo tỷ lệ</span></div>'
+   +'<div class="c0r">'+T.map((t,i)=>(i?'<i>›</i>':'')+'<button type="button" data-act="gn-c0" data-v="'+t[3]+'"><em style="background:'+t[2]+'">'+t[0]+'</em><span>'+t[1]+'</span></button>').join('')+'</div>'
+   +'<button type="button" class="c0o" data-act="gn-c0" data-v="open">📖 Đọc giải thích</button>';
+  const t=document.getElementById("gn-pkt");if(t)t.textContent="0/"+GN_PK.length+" · Nền tảng vật chất · từ hạt đến DNA";
+  const c=document.getElementById("gn-cap");if(c)c.textContent="Mọi vật chất, kể cả DNA, được xây từ vài loại hạt và bốn tương tác. Chạm một bậc để đọc.";
+  gnAnnFix=GN_C0;gnAnnDetail();
+}
+function gnC0Hide(){
+  if(!gnC0on)return;gnC0on=false;ui.gn.pk0=0;
+  const st=document.querySelector(".gn-full .gn-stage");
+  if(st){const d=st.querySelector("#gn-c0");if(d)d.style.display="none";
+    const host=st.querySelector(".gn-host"),an=st.querySelector("#gn-ann");if(host)host.style.visibility="";if(an)an.style.display=""}
+  gnAnnFix=null;gnAnnDetail();
+}
 function gnAnnDetail(){
   const host=document.querySelector(".gn-full #gn-ann");if(!host)return;
   let d=document.querySelector(".gn-full .gn-adet");
-  const a=gnAnnL[gnAnnSel],fw=document.querySelector(".gn-full");
+  const a=gnAnnFix||gnAnnL[gnAnnSel],fw=document.querySelector(".gn-full");
   if(fw)fw.classList.toggle("adoc",!!a);
   if(!a){if(d)d.remove();return}
   const bar=document.querySelector(".gn-full .gn-bar");
   if(!d){d=document.createElement("div");d.className="gn-adet";
     if(bar&&bar.parentNode)bar.parentNode.insertBefore(d,bar.nextSibling);else host.appendChild(d)}
   d.style.borderColor=a.c;
-  d.innerHTML='<button type="button" class="gn-adx" data-act="gn-ann" data-v="-1" aria-label="Đóng">✕</button><b style="color:'+a.c+'">'+esc(a.t)+(a.s?' <i>· '+esc(a.s)+'</i>':'')+'</b>'
+  d.innerHTML='<button type="button" class="gn-adx" data-act="'+(gnAnnFix?'gn-c0x':'gn-ann')+'" data-v="-1" aria-label="Đóng">✕</button><b style="color:'+a.c+'">'+esc(a.t)+(a.s?' <i>· '+esc(a.s)+'</i>':'')+'</b>'
    +(a.d&&a.d.length?'<dl>'+a.d.map(r=>{
        if(r[0]==='#doc')return gnDocHtml(r[1]);if(r[0]==='#fig')return '<div class="gn-f2w">'+(GN_FIG2[r[1]]||'')+'</div>';
        if(r[0]==='#two')return '<div class="gn-f2t">'+r[1].map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join("")+'</div>';
@@ -9333,6 +9500,7 @@ function gnSync(){
   d.querySelectorAll("[data-act='gn-tab']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===ui.gn.tab)));
   d.querySelectorAll("[data-act='gn-lv']").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===(ui.gn.lv||"chrom"))));
   const pk=d.querySelector("#gn-pk");if(pk)pk.hidden=ui.gn.lv!=="pack";
+  if(ui.gn.lv!=="pack")gnC0Hide();
   if(ui.gn.lv!=="pack"){const iw=d.querySelector("#gn-ins");if(iw)iw.hidden=true;const aw=d.querySelector("#gn-arw");if(aw)aw.innerHTML=""}
   const rn=d.querySelector(".gn-run");if(rn)rn.style.display=(ui.gn.lv==="pack"||(ui.gn.tab==="f"&&ui.gn.f))?"none":"flex";
 }
@@ -9373,7 +9541,7 @@ async function gnMount(){
         if(!w)return;if(i<0||!GN_PK[i]){w.hidden=true;return}
         w.hidden=false;if(t)t.textContent="🔍 "+GN_PK[i][0];},
       onPack:i=>{const t=document.getElementById("gn-pkt"),c=document.getElementById("gn-cap");
-        const r=GN_PK[i];if(!r)return;ui.gn.pk=i;
+        const r=GN_PK[i];if(!r)return;ui.gn.pk=i;if(gnC0on)return;
         if(t)t.textContent=(i+1)+"/"+GN_PK.length+" · "+r[0]+" · "+r[1];
         if(c&&ui.gn.lv==="pack"&&!ui.gnRun)c.textContent=r[2];},
       onPick:p=>{const k=gnNorm(p);if(!k)return;ui.gn.p=k;ui.gn.tab="p";if(ui._gn)ui._gn.focus(p);gnSync()},
@@ -13681,7 +13849,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v615";
+const APP_BUILD="nhipsong-v616";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
@@ -15863,7 +16031,14 @@ document.addEventListener("click",e=>{
      gnSync();break}
    case "gn-fm":{gnStExit();ui.gn.mode=el.dataset.v;ui.gn.st=-1;gnCmp();gnSync();break}
    case "gn-l":{const v=el.dataset.v;ui.gn.l=ui.gn.l===v?"":v;ui.gn.tab="l";ui.gn.f="";if(ui._gn)ui._gn.compare(false);if(ui.gn.l){gnApply(GN_L[ui.gn.l].dm);if(ui._gn)ui._gn.setLevel(ui.gn.lv=(ui.gn.l==="B"||ui.gn.l==="C"?"chrom":"gene"))}else if(ui._gn)ui._gn.reset();gnSync();break}
-   case "gn-pk":{if(ui._gn)ui._gn.packStep((ui.gn.pk||0)+(+el.dataset.v),1);break}
+   case "gn-pk":{if(!ui._gn)break;const v=+el.dataset.v;
+     if(gnC0on){if(v>0){gnC0Hide();ui._gn.packStep(0,1)}break}
+     if(v<0&&(ui.gn.pk||0)===0){gnC0Show();break}
+     ui._gn.packStep((ui.gn.pk||0)+v,1);break}
+   case "gn-c0":{const v=el.dataset.v;if(v==="next"){gnC0Hide();if(ui._gn)ui._gn.packStep(0,1);break}
+     if(!gnAnnFix){gnAnnFix=GN_C0;gnAnnDetail()}
+     if(v!=="open")setTimeout(()=>gnDocGo(v),30);break}
+   case "gn-c0x":{gnAnnFix=null;gnAnnDetail();break}
    case "gn-s":{const v=+el.dataset.v;ui.gn.s=ui.gn.s===v?-1:v;gnSync();break}
    case "gn-so":{ui.gn.so=!ui.gn.so;if(!ui.gn.so)gnStExit();gnSync();break}
    case "gn-st":{const v=+el.dataset.v;gnStPause();if(ui.gn.st===v){ui.gn.st=-1;gnSync()}else gnStepAt(v,true);break}

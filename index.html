@@ -4489,7 +4489,8 @@ details.cover summary::-webkit-details-marker{display:none}
 .pg-kx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 8px}.pg-kx span{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:5px 8px;text-align:center}.pg-kx b{color:var(--ink);font-size:13px}
 /* chú giải chi tiết: chiếm cả bảng dưới, cuộn bằng tay được */
 .gn-adet{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-.gn-adet{overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#2c3e5c transparent}
+.gn-adet{overflow-x:hidden}
+@supports not selector(::-webkit-scrollbar){.gn-adet{scrollbar-width:thin;scrollbar-color:#2c3e5c transparent}}
 .gn-adet::-webkit-scrollbar{width:6px;height:0}
 .gn-adet::-webkit-scrollbar-thumb{background:#2c3e5c;border-radius:3px}
 .gn-adet::-webkit-scrollbar-track{background:transparent}
@@ -13854,7 +13855,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v617";
+const APP_BUILD="nhipsong-v618";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

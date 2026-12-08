@@ -4532,6 +4532,16 @@ details.cover summary::-webkit-details-marker{display:none}
 .eq-t small{font-size:9.5px;color:var(--ink-3);line-height:1.2}
 .eq-t em{font-style:normal;font-size:9.5px;color:var(--ink-2);margin-top:auto}
 .eq-h{margin:4px 0 0;font-size:10.5px;color:var(--ink-3)}
+.gd-eq{margin:9px 0;border-radius:12px;border:1px solid rgba(180,140,255,.4);background:rgba(180,140,255,.06);overflow:hidden}
+.gd-eq .eq-t{padding:7px 10px 0;font-size:11.5px;font-weight:700;color:#d9c8ff}
+.gd-eq .eq-f{margin:6px 10px;padding:8px;border-radius:9px;background:#0a1020;text-align:center;font-size:17px;font-weight:700;letter-spacing:.3px;color:#fff;font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.gd-eq .eq-v{width:calc(100% - 20px);margin:0 10px;border-collapse:collapse;font-size:11px}
+.gd-eq .eq-v th{text-align:left;font-weight:600;color:var(--ink-3);font-size:10px;padding:3px 4px;border-bottom:1px solid var(--line)}
+.gd-eq .eq-v td{padding:4px;vertical-align:top;color:var(--ink-2);border-bottom:1px dashed rgba(255,255,255,.06)}
+.gd-eq .eq-v td:first-child{white-space:nowrap;color:#fff;font-family:Georgia,serif}.gd-eq .eq-v td:last-child{white-space:nowrap;color:#9fd4ff}
+.gd-eq .eq-x{margin:7px 10px 0}.gd-eq .eq-x span{font-size:10px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px}
+.gd-eq .eq-x ol{margin:3px 0 0;padding-left:18px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.gd-eq .eq-r{margin:7px 0 0;padding:7px 10px;background:rgba(63,174,122,.14);font-size:11.5px;color:#a8ecc4;font-weight:600}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -9364,19 +9374,25 @@ const GN_DOC=(()=>{
      ['p','Cách đọc mỗi mục: quan sát hình → hiểu thuật ngữ → theo dõi nguyên nhân và kết quả → kiểm chứng bằng số liệu.'],
      ['note','Mọi hình đều là mô hình minh hoạ, không theo tỷ lệ kích thước. Những điểm khoa học chưa giải thích được sẽ ghi rõ.']]},
    {k:'1',ic:'⚖️',n:'Nền tảng',h:'Nền tảng: lực, năng lượng, điện tích',b:[
-     ['h','1.1. Lực và năng lượng — hai khái niệm khác nhau'],['fig',fForce],
-     ['card','Lực là gì?','Tác động làm thay đổi vận tốc hoặc hình dạng của vật. Định luật 2 Newton: F = m × a, trong đó F là tổng lực tác dụng (đơn vị newton, N), m là khối lượng vật (kg), a là gia tốc — vận tốc tăng thêm bao nhiêu mỗi giây (m/s²). Ví dụ: vật 2 kg chịu tổng lực 10 N → a = 10 ÷ 2 = 5, tức vận tốc tăng 5 m/s mỗi giây.'],
-     ['card','Tại sao vật đứng yên vẫn chịu lực?','Vật 1 kg trên bàn chịu trọng lực ~9,8 N xuống và lực đỡ 9,8 N lên. Tổng lực bằng 0 nên gia tốc bằng 0.'],
-     ['card','Năng lượng là gì?','Đại lượng được bảo toàn khi tính toàn bộ hệ. Năng lượng truyền bằng lực được gọi là công: công = lực × quãng đường. Lực 10 N đẩy vật đi 2 m cùng hướng → 10 × 2 = 20 J (joule, đơn vị năng lượng).'],
-     ['card','Thế năng là gì?','Năng lượng gắn với cấu hình (cách sắp xếp) của hệ. Nén lò xo cần công; thả ra, thế năng thành chuyển động. Liên kết hoá học và hạt nhân cũng là chênh lệch năng lượng giữa các cấu hình.'],
-     ['note','Lực đo tác động; năng lượng đo sự chuyển đổi. Có năng lượng không có nghĩa là đang chịu tổng lực.'],
-     ['h','1.2. Điện tích và điện trường — hút, đẩy mà không chạm'],['fig',fField],
-     ['card','Điện tích là gì?','Tính chất của hạt quyết định cách nó tương tác điện từ. Dấu + và − là quy ước. Ký hiệu e là điện tích nguyên tố — điện tích nhỏ nhất của hạt tự do: e = 1,602 × 10⁻¹⁹ C (coulomb, đơn vị điện tích). Proton mang +e, electron mang −e, neutron có tổng điện tích 0.'],
-     ['card','Trường là gì?','Đại lượng có giá trị tại mỗi điểm trong không gian. Điện trường (ký hiệu E, viết tắt của electric field) cho biết lực tác dụng lên một điện tích dương đặt thử vào điểm đó; điện tích âm chịu lực ngược chiều. Không có “dây nối” giữa hai hạt.'],
-     ['card','Vì sao lực giảm khi ra xa?','Định luật Coulomb: F = k × |q₁ × q₂| ÷ r². Trong đó F là lực điện (N); q₁, q₂ là điện tích của hai hạt (C); r là khoảng cách giữa hai hạt (m); k ≈ 9 × 10⁹ là hằng số Coulomb; dấu |…| nghĩa là chỉ lấy độ lớn, bỏ dấu + hoặc −. Vì r nằm ở mẫu và bình phương: khoảng cách gấp 2 → lực còn 1/4; gấp 3 → còn 1/9.'],
-     ['card','Vì sao cùng dấu đẩy nhau?','Đó là quy luật điện từ đã được đo và kiểm nghiệm. Lý thuyết lượng tử mô tả sâu hơn, nhưng chưa có lời giải cuối cùng vì sao tự nhiên chọn quy luật ấy.'],
+     ['h','1.1. Lực — thứ làm vật thay đổi chuyển động'],['fig',fForce],
+     ['p','Lực là tác động làm vật tăng tốc, giảm tốc, đổi hướng hoặc biến dạng. Khi nhiều lực cùng tác dụng, chỉ tổng lực (hợp lực) quyết định vật chuyển động thế nào.'],
+     ['eq',{t:'Định luật 2 Newton',f:'F = m · a',v:[['F','Tổng lực tác dụng lên vật','N (newton)'],['m','Khối lượng vật','kg'],['a','Gia tốc: vận tốc tăng thêm mỗi giây','m/s²']],x:['Đề: vật m = 2 kg chịu tổng lực F = 10 N. Tính a.','Đổi công thức: a = F ÷ m','Thay số: a = 10 ÷ 2'],r:'a = 5 m/s² → mỗi giây vận tốc tăng 5 m/s'}],
+     ['eq',{t:'Trọng lực',f:'P = m · g',v:[['P','Trọng lực (lực Trái Đất kéo vật)','N'],['m','Khối lượng vật','kg'],['g','Gia tốc rơi tự do ở mặt đất','≈ 9,8 m/s²']],x:['Đề: vật 1 kg đặt trên bàn.','P = 1 × 9,8 = 9,8 N, hướng xuống','Bàn đẩy lên lực đỡ N = 9,8 N','Tổng lực = 9,8 − 9,8 = 0 → theo F = m·a thì a = 0'],r:'Vật đứng yên dù vẫn chịu 2 lực, vì 2 lực triệt tiêu nhau'}],
+     ['h','1.2. Năng lượng và công — thứ được chuyển từ vật này sang vật khác'],
+     ['p','Năng lượng là đại lượng được bảo toàn: không tự sinh ra, không tự mất đi, chỉ chuyển dạng. Khi một lực đẩy vật đi được một quãng, lực đó đã truyền năng lượng cho vật; phần truyền đó gọi là công.'],
+     ['eq',{t:'Công của lực',f:'A = F · s',v:[['A','Công (năng lượng được truyền)','J (joule)'],['F','Lực, cùng hướng với chuyển động','N'],['s','Quãng đường vật đi','m']],x:['Đề: lực 10 N đẩy vật đi 2 m cùng hướng.','A = 10 × 2'],r:'A = 20 J. Định nghĩa: 1 J = 1 N × 1 m'}],
+     ['eq',{t:'Động năng (năng lượng do chuyển động)',f:'Wđ = ½ · m · v²',v:[['Wđ','Động năng','J'],['m','Khối lượng','kg'],['v','Vận tốc','m/s']],x:['Đề: vật 2 kg chạy với v = 3 m/s.','v² = 3 × 3 = 9','Wđ = ½ × 2 × 9'],r:'Wđ = 9 J. Vận tốc gấp đôi → động năng gấp 4 (vì v bình phương)'}],
+     ['eq',{t:'Thế năng (năng lượng do vị trí, cách sắp xếp)',f:'Wt = m · g · h',v:[['Wt','Thế năng trọng trường','J'],['m','Khối lượng','kg'],['g','Gia tốc rơi tự do','9,8 m/s²'],['h','Độ cao so với mốc','m']],x:['Đề: nâng vật 1 kg lên cao 2 m.','Wt = 1 × 9,8 × 2'],r:'Wt = 19,6 J được tích vào vật; thả rơi thì thế năng chuyển thành động năng'}],
+     ['p','Liên kết hoá học và liên kết hạt nhân cũng là thế năng: chênh lệch năng lượng giữa lúc các hạt ở xa nhau và lúc ở gần nhau (xem mục 3.2 và 4.1).'],
+     ['note','Lực đo tác động (N); năng lượng đo lượng chuyển đổi (J). Hai đại lượng khác đơn vị nên không so sánh trực tiếp được.'],
+     ['h','1.3. Điện tích và điện trường — hút, đẩy mà không chạm'],['fig',fField],
+     ['p','Điện tích là tính chất của hạt quyết định cách nó tương tác điện. Có hai loại, quy ước là dương (+) và âm (−): cùng dấu đẩy nhau, trái dấu hút nhau.'],
+     ['eq',{t:'Điện tích nguyên tố',f:'e = 1,602 × 10⁻¹⁹ C',v:[['e','Điện tích nhỏ nhất của một hạt tự do','C (coulomb)'],['q','Điện tích của một vật/hạt bất kỳ','C'],['n','Số nguyên (số điện tích e)','—']],x:['Mọi điện tích tự do đều là bội số của e: q = n · e','Proton: q = +1 · e = +1,602 × 10⁻¹⁹ C','Electron: q = −1 · e','Neutron: q = 0'],r:'1 C cần khoảng 6,24 × 10¹⁸ electron'}],
+     ['eq',{t:'Định luật Coulomb (lực giữa hai điện tích)',f:'F = k · |q₁ · q₂| / r²',v:[['F','Lực điện giữa 2 hạt','N'],['k','Hằng số Coulomb','8,99 × 10⁹ N·m²/C²'],['q₁, q₂','Điện tích hai hạt','C'],['|…|','Lấy độ lớn, bỏ dấu + −','—'],['r','Khoảng cách giữa 2 hạt','m']],x:['Đề: 2 proton cách nhau r = 2 fm = 2 × 10⁻¹⁵ m.','q₁ · q₂ = (1,602 × 10⁻¹⁹)² = 2,566 × 10⁻³⁸ C²','r² = (2 × 10⁻¹⁵)² = 4 × 10⁻³⁰ m²','F = 8,99 × 10⁹ × 2,566 × 10⁻³⁸ ÷ (4 × 10⁻³⁰)'],r:'F ≈ 57,7 N, lực đẩy (cùng dấu +). r gấp 2 → F còn ¼; gấp 3 → còn 1/9'}],
+     ['eq',{t:'Điện trường',f:'E = F / q',v:[['E','Cường độ điện trường tại một điểm','N/C'],['F','Lực tác dụng lên điện tích thử đặt tại đó','N'],['q','Điện tích thử (dương)','C']],x:['Đề: đặt q = 2 × 10⁻⁶ C vào một điểm, đo được F = 0,01 N.','E = 0,01 ÷ (2 × 10⁻⁶)'],r:'E = 5.000 N/C. Điện tích âm đặt vào sẽ bị lực ngược chiều E'}],
+     ['card','Vì sao cùng dấu đẩy nhau?','Đó là quy luật điện từ đã được đo và kiểm nghiệm rất chính xác. Lý thuyết lượng tử mô tả sâu hơn, nhưng chưa có lời giải cuối cùng vì sao tự nhiên chọn quy luật ấy.'],
      ['res','Kết quả','Điện tích + trường giải thích vì sao các hạt hút/đẩy nhau — nền của mọi liên kết ở các mục sau.'],
-     ['gl',[['Gia tốc','Mức thay đổi vận tốc mỗi giây (m/s²).'],['Joule (J)','Đơn vị năng lượng: 1 J = công của lực 1 N đẩy vật đi 1 m.'],['Coulomb (C)','Đơn vị điện tích. Một electron mang −1,602 × 10⁻¹⁹ C.']]]]},
+     ['gl',[['Gia tốc (a)','Mức thay đổi vận tốc mỗi giây, đơn vị m/s².'],['Joule (J)','Đơn vị năng lượng: 1 J = 1 N × 1 m.'],['Coulomb (C)','Đơn vị điện tích. Một electron mang −1,602 × 10⁻¹⁹ C.'],['Lũy thừa 10 (10ⁿ)','10³ = 1.000; 10⁻³ = 0,001; 10⁻¹⁵ = một phần triệu tỷ.']]]]},
    {k:'2',ic:'⚛️',n:'Hạt',h:'Hạt và tương tác: quark, gluon, photon',b:[
      ['h','2.1. Các hạt cơ bản'],
      ['two',[['Hạt tạo vật chất','Quark up, ký hiệu u (+2/3 e); quark down, ký hiệu d (−1/3 e); electron (−e). e là điện tích nguyên tố.'],['Hạt truyền tương tác','Photon, ký hiệu γ (điện từ); gluon (mạnh); boson W và Z (yếu)']]],
@@ -9396,17 +9412,21 @@ const GN_DOC=(()=>{
      ['gl',[['Photon thật và ảo','Photon thật là ánh sáng quan sát được. Photon ảo là thành phần trung gian trong phép tính tương tác, không phải viên đạn ánh sáng.'],['Lepton','Nhóm hạt cơ bản không tham gia tương tác mạnh: electron, neutrino…']]]]},
    {k:'3',ic:'☢️',n:'Hạt nhân',h:'Hạt nhân: lực, độ bền, phóng xạ',b:[
      ['h','3.1. Lực hạt nhân và lực điện'],['fig',fNuc],
+     ['eq',{t:'So sánh lực điện ở 2 khoảng cách (dùng định luật Coulomb, mục 1.3)',f:'F₂ / F₁ = (r₁ / r₂)²',v:[['F₁, F₂','Lực đẩy giữa 2 proton ở khoảng cách r₁, r₂','N'],['r₁, r₂','Khoảng cách','fm (10⁻¹⁵ m)']],x:['Đã tính: ở r₁ = 2 fm, F₁ ≈ 57,7 N','Ở r₂ = 4 fm: F₂ = 57,7 × (2 ÷ 4)² = 57,7 × ¼'],r:'F₂ ≈ 14,4 N. Lực hạt nhân giảm còn nhanh hơn thế nhiều khi ra xa'}],
      ['card','Lực hạt nhân từ đâu?','Là phần dư của tương tác mạnh giữa proton và neutron; một phần mô tả bằng trao đổi pion (hạt gồm quark và phản quark).'],
-     ['card','Mạnh bao nhiêu?','Hai proton cách 2 fm (femtomet, 1 fm = 10⁻¹⁵ m) đẩy nhau bằng lực điện ~58 N (tính bằng định luật Coulomb ở mục 1.2); ở 4 fm còn 14,4 N. Không có tỷ lệ cố định giữa lực hạt nhân và lực điện — lực hạt nhân phụ thuộc khoảng cách và trạng thái hai hạt.'],
+     ['card','Mạnh bao nhiêu?','Hai proton cách 2 fm (femtomet, 1 fm = 10⁻¹⁵ m) đẩy nhau bằng lực điện ~58 N (xem cách tính ở mục 1.3); ở 4 fm còn 14,4 N. Không có tỷ lệ cố định giữa lực hạt nhân và lực điện — lực hạt nhân phụ thuộc khoảng cách và trạng thái hai hạt.'],
      ['card','Vì sao phạm vi khác nhau?','Photon không khối lượng → lực điện tầm xa. Pion có khối lượng → lực hạt nhân giảm rất nhanh. Ở cự ly cực ngắn lực hạt nhân còn chuyển thành đẩy.'],
      ['card','Neutron có vai trò gì?','Thêm lực hút hạt nhân mà không thêm lực đẩy điện. Hai proton không tạo cặp bền; proton + neutron tạo được deuterium.'],
      ['h','3.2. Năng lượng liên kết — vì sao hạt nhân bền'],['fig',fBind],
+     ['eq',{t:'Năng lượng – khối lượng (Einstein)',f:'E = Δm · c²',v:[['E','Năng lượng liên kết được giải phóng','J hoặc MeV'],['Δm','Độ hụt khối: tổng khối lượng các hạt rời − khối lượng hạt nhân','kg hoặc u'],['c','Tốc độ ánh sáng','3 × 10⁸ m/s'],['u','Đơn vị khối lượng nguyên tử; 1 u · c² = 931,5 MeV','—']],x:['Đề: tính năng lượng liên kết của deuterium (1 proton + 1 neutron).','Khối lượng rời: proton 1,007276 u + neutron 1,008665 u = 2,015941 u','Khối lượng hạt nhân deuterium: 2,013553 u','Δm = 2,015941 − 2,013553 = 0,002388 u','E = 0,002388 × 931,5 MeV'],r:'E ≈ 2,224 MeV — đúng bằng năng lượng đo được khi tách deuterium'}],
      ['card','Năng lượng liên kết là gì?','Năng lượng cần để tách hạt nhân thành proton, neutron tự do. Khi hạt nhân hình thành, lượng năng lượng đó được giải phóng.'],
      ['card','Khối lượng có thay đổi không?','Có. Deuterium nhẹ hơn tổng proton + neutron tự do. Phần khối lượng hụt đổi thành năng lượng theo E = Δm × c²: E là năng lượng, Δm (đọc “delta m”) là phần khối lượng hụt đi, c là tốc độ ánh sáng (~300.000 km/s). Với deuterium, E = 2,224 MeV (megaelectronvolt — triệu electronvolt, đơn vị năng lượng rất nhỏ dùng cho hạt).'],
      ['card','Thừa neutron có hại không?','Có. Theo nguyên lý Pauli, hai hạt cùng loại không chiếm cùng một trạng thái lượng tử; thêm neutron buộc chúng lên mức năng lượng cao hơn.'],
      ['card','Vì sao hạt nhân lớn khó bền?','Lực đẩy điện tác động giữa mọi cặp proton, còn lực hút hạt nhân chủ yếu giữa các hạt sát nhau.'],
      ['note','Bền nghĩa là không có đường phân rã tự phát nào được phép — không chỉ là các lực cân bằng.'],
      ['h','3.3. Phóng xạ beta — carbon-14 thành nitrogen-14'],['fig',fBeta],
+     ['eq',{t:'Phương trình phân rã beta trừ',f:'n → p + e⁻ + ν̄ₑ',v:[['n','Neutron (quark udd)','—'],['p','Proton (quark uud)','—'],['e⁻','Electron được tạo ra','—'],['ν̄ₑ','Phản neutrino electron','—']],x:['Trong hạt nhân C-14: 6 p + 8 n','Một neutron đổi thành proton: d → u + W⁻ → u + e⁻ + ν̄ₑ','Sau phân rã: 7 p + 7 n = N-14','Kiểm tra điện tích: 0 = (+1) + (−1) + 0 ✓'],r:'Tổng số hạt (14) giữ nguyên, số proton tăng 1 → nguyên tố mới'}],
+     ['eq',{t:'Định luật phân rã (chu kỳ bán rã)',f:'N = N₀ · (½)^(t / T)',v:[['N','Số hạt nhân còn lại sau thời gian t','hạt'],['N₀','Số hạt nhân ban đầu','hạt'],['t','Thời gian đã trôi qua','năm'],['T','Chu kỳ bán rã (C-14: 5.730 năm)','năm']],x:['Đề: ban đầu có 1.000 hạt C-14. Sau 11.460 năm còn bao nhiêu?','t / T = 11.460 ÷ 5.730 = 2','N = 1.000 × (½)² = 1.000 × ¼'],r:'N = 250 hạt. Đây là nguyên lý của phép định tuổi bằng carbon-14'}],
      ['card','Tại sao phản ứng xảy ra?','Sản phẩm có tổng năng lượng nghỉ thấp hơn, và tương tác yếu cho phép đổi quark d thành u.'],
      ['card','Electron từ đâu ra?','Được tạo ra trong phản ứng qua boson W⁻ ảo (hạt truyền tương tác yếu, mang điện âm, chỉ tồn tại thoáng qua), không nằm sẵn trong neutron. Phản neutrino (hạt trung hoà rất nhẹ) mang đi một phần năng lượng.'],
      ['card','Vì sao không xảy ra ngay?','Phân rã là quá trình xác suất. Carbon-14 có chu kỳ bán rã ~5.730 năm: sau thời gian đó, trung bình còn một nửa.'],
@@ -9447,6 +9467,7 @@ function gnDocHtml(key){
     if(k==='res')return '<p class="gd-res"><b>✅ '+esc(v)+'</b>'+esc(w)+'</p>';
     if(k==='two')return '<div class="gn-f2t">'+v.map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div>';
     if(k==='ladder')return '<div class="gd-lad">'+v.map((r,i)=>(i?'<i>↓ Mất 1 H⁺</i>':'')+'<div'+(i===v.length-1?' class="last"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+esc(r[2])+'</em></div>').join('')+'</div>';
+    if(k==='eq')return '<div class="gd-eq"><div class="eq-t">🧮 '+esc(v.t)+'</div><div class="eq-f">'+esc(v.f)+'</div><table class="eq-v"><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Đơn vị</th></tr>'+v.v.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>'+(v.x?'<div class="eq-x"><span>Ví dụ giải</span><ol>'+v.x.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ol></div>':'')+(v.r?'<div class="eq-r">✅ '+esc(v.r)+'</div>':'')+'</div>';
     if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
     if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
       +w.map((c,n)=>'<button type="button" data-act="gn-doc" data-v="'+(n+1)+'"><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></button>').join('')+'</div></div>';
@@ -13915,7 +13936,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v622";
+const APP_BUILD="nhipsong-v623";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

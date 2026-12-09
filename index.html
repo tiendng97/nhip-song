@@ -4556,6 +4556,11 @@ details.cover summary::-webkit-details-marker{display:none}
 .gd-ser li i{font-style:normal;font-size:14px}
 .gd-ser li div{flex:1;min-width:0}.gd-ser li b{display:block;font-size:11.5px;color:#e9f2ff}.gd-ser li span{font-size:10px;color:var(--ink-3)}
 .gd-ser li u{text-decoration:none;font-size:9.5px;font-weight:700;color:#d9c8ff;flex:none}
+.agb-ser{display:block;font-size:10.5px;font-weight:700;letter-spacing:.4px;color:#b8a4ff;margin-bottom:3px}
+.agb .gd-story{margin:10px 0}
+.agb-serd{margin:8px 0;border-radius:12px;background:rgba(255,255,255,.03);padding:0 10px}
+.agb-serd summary{cursor:pointer;padding:9px 0;font-size:12.5px;font-weight:700;color:#d9c8ff}
+.agb-serd .gd-ser{margin:0 0 10px}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -8031,12 +8036,16 @@ function agbChap(ci){const c=AGB[ci],op=ui.agbC===c.id,n=c.secs.length;
      +(c.warn?'<p class="agb-warn">⚠️ '+c.warn+'</p>':'')
      +c.secs.map((s,i)=>agbSec(ci,i,s)).join('')+'</div>':'')+'</div>'}
 function agbHTML(){const nOp=Object.values(ui.agbS||{}).filter(Boolean).length,tot=AGB.reduce((a,c)=>a+c.secs.length,0);
-  return '<div class="agb"><div class="agb-top"><b>⏳ Lão hoá có đảo ngược được không?</b>'
+  return '<div class="agb"><div class="agb-top"><span class="agb-ser">📚 Hành trình của thông tin di truyền · Tập 11 (tập cuối)</span><b>⏳ Lão hoá có đảo ngược được không?</b>'
    +'<small>Sách tóm tắt · David Sinclair · The Diary of a CEO, 23/3/2026 · 2h29′</small></div>'
+   +'<div class="gd-story"><span>⏮️ Ở tập trước · Tập 10</span><p>Suốt hành trình, nguyên tử P đã nằm trên khung DNA, chứng kiến gen được bật tắt, chép ra RNA, dịch thành protein, rồi được sao chép qua hàng nghìn lần phân bào. Nhưng mỗi năm qua đi, các dấu biểu sinh trên DNA bị xô lệch dần: tế bào vẫn giữ bản gốc, nhưng đọc sai chỗ. Đó là lão hoá.</p></div>'
+   +'<div class="gd-story"><span>🎬 Tập cuối</span><p>Nếu bản gốc vẫn còn, liệu có thể “xoá nhiễu” để tế bào đọc lại đúng như thời trẻ? Tập này theo chân TS. David Sinclair (Harvard): lý thuyết, bằng chứng trên chuột, thử nghiệm đầu tiên trên người, và những gì ông tự làm — kèm nhãn mức bằng chứng để đọc cho tỉnh táo.</p></div>'
+   +'<details class="agb-serd"><summary>📚 Bản đồ cả bộ · 12 tập</summary>'+gnSeriesHtml('11')+'</details>'
    +'<div class="agb-lg">'+Object.keys(AGB_EV).map(k=>agbEv(k)).join('')+'</div>'
    +'<div class="agb-pg"><span style="width:'+Math.round(nOp/tot*100)+'%"></span></div><small class="agb-pgt">Đã mở '+nOp+'/'+tot+' mục</small>'
    +AGB.map((c,i)=>agbChap(i)).join('')
    +'<button type="button" class="agb-src" data-act="em-s" data-v="ag_rep">🔬 Xem 7 nghiên cứu gốc đã lưu ›</button>'
+   +'<div class="gd-story"><span>🏁 Kết bộ</span><p>P sinh ra trong một ngôi sao, trở thành một mắt xích trên DNA của bạn và giữ thông tin suốt đời bạn. Điều bạn làm được ngay hôm nay là giữ cho thông tin ấy ít nhiễu nhất: tập luyện, ngủ đủ, ăn đúng, không hút thuốc. Việc “đọc lại từ bản gốc” là chặng đường khoa học còn đang đi — hãy theo dõi bằng bằng chứng, không bằng quảng cáo.</p></div>'
    +'<p class="agb-ft">Nội dung tóm tắt lời người nói trong podcast. Phần nhãn 👤/🐭/🎙 và chương "Đọc sao cho tỉnh táo" là do app thêm vào để phân biệt mức bằng chứng.</p></div>'}
 /* ===== Mô hình 3D: cấu trúc gen & điều hoà biểu hiện gen ===== */
 /* ===== Hình minh hoạ cho mô hình gen ===== */
@@ -9483,7 +9492,8 @@ const GN_SERIES={t:'Hành trình của thông tin di truyền',s:'Theo chân m�
  ['7','🏭','Dịch mã: mRNA → protein','Ribosome đọc mã bộ ba, nối amino acid'],
  ['8','⚙️','Protein làm việc','Gấp cuộn, enzyme, cơ thể vận hành'],
  ['9','🔁','Sao chép & sửa chữa DNA','Mỗi lần phân bào, 6 tỷ chữ được chép lại'],
- ['10','⏳','Đột biến, lão hoá & tuổi thọ','Khi thông tin bị nhiễu — và cách giữ nó']]};
+ ['10','⏳','Đột biến, lão hoá & tuổi thọ','Khi thông tin bị nhiễu — và cách giữ nó'],
+ ['11','🔄','Lão hoá có đảo ngược được không?','Tập cuối: theo chân David Sinclair — sách tóm tắt']]};
 function gnSeriesHtml(cur){const E=GN_SERIES.eps;return '<div class="gd-ser"><div class="sr-h"><b>📚 '+esc(GN_SERIES.t)+'</b><span>'+esc(GN_SERIES.s)+'</span></div><ol>'+E.map(e=>'<li class="'+(e[0]===cur?'cur':(+e[0]<+cur?'done':''))+'"><em>'+e[0]+'</em><i>'+e[1]+'</i><div><b>Tập '+e[0]+' · '+esc(e[2])+'</b><span>'+esc(e[3])+'</span></div>'+(e[0]===cur?'<u>Đang đọc</u>':'')+'</li>').join('')+'</ol></div>'}
 let gnDocTab=0;
 function gnDocHtml(key){
@@ -13969,7 +13979,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v627";
+const APP_BUILD="nhipsong-v628";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

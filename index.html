@@ -3588,7 +3588,7 @@ main:has(.gym-top) .pbar:not(.gpb),main:has(.gc-tb) .pbar:not(.gpb){display:none
 .ck-k.amber{color:var(--amber)}
 .ck-next-go{width:42px;padding:0!important;font-size:14px!important}
 @media (min-width:1024px) and (min-height:600px){main:has(.ck-card){overflow-y:auto}
-@media (min-width:1024px) and (min-height:600px){main:has(.gym-top){overflow-y:auto!important;overscroll-behavior:contain}main:has(.gym-top) .wrap{height:auto!important}main:has(.gym-top) .wrap>*{flex-shrink:0}}}
+@media (min-width:1024px) and (min-height:600px){main:has(.gym-top){overflow-y:auto!important;overscroll-behavior:contain}main:has(.gym-top) .wrap{height:auto!important}main:has(.gym-top) .wrap>*{flex-shrink:0}main:has(.gym-top) .wrap>.fill,main:has(.gym-top) .wrap>div[style*="contents"]>.fill{flex:none;height:calc(100dvh - 120px);min-height:360px}}}
 @media (min-width:821px){main:has(.ck-card){overscroll-behavior:contain}}
 /* v5 polish: calmer tabs, no clipped hero, lighter row actions */
 main:has(.ck-card) .wrap>*,main:has(.ck-card) .wrap>*>*,main:has(.ck-card) .hero{flex-shrink:0}
@@ -13936,7 +13936,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v623";
+const APP_BUILD="nhipsong-v624";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

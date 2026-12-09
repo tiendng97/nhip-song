@@ -4542,37 +4542,6 @@ details.cover summary::-webkit-details-marker{display:none}
 .gd-eq .eq-x{margin:7px 10px 0}.gd-eq .eq-x span{font-size:10px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px}
 .gd-eq .eq-x ol{margin:3px 0 0;padding-left:18px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
 .gd-eq .eq-r{margin:7px 0 0;padding:7px 10px;background:rgba(63,174,122,.14);font-size:11.5px;color:#a8ecc4;font-weight:600}
-.gd-story{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(180,140,255,.14),rgba(53,208,230,.08));border-left:3px solid #b48cff}
-.gd-story span{display:block;font-size:11px;font-weight:700;color:#d9c8ff;letter-spacing:.3px;margin-bottom:3px}
-.gd-story p{margin:0!important;font-size:12px;line-height:1.6;color:var(--ink-2);font-style:italic}
-.gd-ser{margin:8px 0;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:8px 10px}
-.gd-ser .sr-h b{display:block;font-size:12.5px;color:#e9f2ff}.gd-ser .sr-h span{font-size:10.5px;color:var(--ink-3)}
-.gd-ser ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
-.gd-ser li{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:8px;opacity:.62}
-.gd-ser li.cur{opacity:1;background:rgba(180,140,255,.16);outline:1px solid rgba(180,140,255,.5)}
-.gd-ser li.done{opacity:.85}
-.gd-ser li em{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;background:#22324d;color:#cfdcec}
-.gd-ser li.cur em{background:#b48cff;color:#1a1033}
-.gd-ser li i{font-style:normal;font-size:14px}
-.gd-ser li div{flex:1;min-width:0}.gd-ser li b{display:block;font-size:11.5px;color:#e9f2ff}.gd-ser li span{font-size:10px;color:var(--ink-3)}
-.gd-ser li u{text-decoration:none;font-size:9.5px;font-weight:700;color:#d9c8ff;flex:none}
-.agb-ser{display:block;font-size:10.5px;font-weight:700;letter-spacing:.4px;color:#b8a4ff;margin-bottom:3px}
-.agb .gd-story{margin:10px 0}
-.agb-serd{margin:8px 0;border-radius:12px;background:rgba(255,255,255,.03);padding:0 10px}
-.agb-serd summary{cursor:pointer;padding:9px 0;font-size:12.5px;font-weight:700;color:#d9c8ff}
-.agb-serd .gd-ser{margin:0 0 10px}
-.gd-ser .sr-q{margin:6px 0 2px!important;padding:7px 9px;border-radius:9px;background:rgba(240,192,64,.08);border-left:3px solid #f0c040;font-size:11.5px;line-height:1.5;color:#f3dfa6}
-.gd-ser .sr-act{margin-top:8px}
-.gd-ser .sr-ah{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:4px 2px;border-bottom:1px dashed var(--line)}
-.gd-ser .sr-ah em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#1a1033;background:#b48cff;border-radius:5px;padding:1px 5px}
-.gd-ser .sr-ah b{font-size:12px;color:#e9f2ff}.gd-ser .sr-ah span{font-size:10.5px;color:var(--ink-3);font-style:italic}
-.gd-ser li.sr-ar{display:block;opacity:.5;padding:0 0 0 34px;font-size:9.5px;color:var(--ink-3);outline:0;background:none}
-.gd-ser li .sr-hk{display:block;color:#ffb38a;margin-top:1px}
-.gd-story p+p{margin-top:6px!important}
-.gd-ans{margin:10px 0;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(240,192,64,.13),rgba(229,83,61,.08));border-left:3px solid #f0c040}
-.gd-ans>span{display:block;font-size:12px;font-weight:800;color:#ffd56b;margin-bottom:4px}
-.gd-ans>div{margin-top:7px}.gd-ans b{display:block;font-size:12px;color:#fff}
-.gd-ans p{margin:2px 0 0!important;font-size:12px;line-height:1.55;color:var(--ink-2)}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -8048,16 +8017,12 @@ function agbChap(ci){const c=AGB[ci],op=ui.agbC===c.id,n=c.secs.length;
      +(c.warn?'<p class="agb-warn">⚠️ '+c.warn+'</p>':'')
      +c.secs.map((s,i)=>agbSec(ci,i,s)).join('')+'</div>':'')+'</div>'}
 function agbHTML(){const nOp=Object.values(ui.agbS||{}).filter(Boolean).length,tot=AGB.reduce((a,c)=>a+c.secs.length,0);
-  return '<div class="agb"><div class="agb-top"><span class="agb-ser">📚 Hành trình của thông tin di truyền · Tập 11 (tập cuối)</span><b>⏳ Lão hoá có đảo ngược được không?</b>'
+  return '<div class="agb"><div class="agb-top"><b>⏳ Lão hoá có đảo ngược được không?</b>'
    +'<small>Sách tóm tắt · David Sinclair · The Diary of a CEO, 23/3/2026 · 2h29′</small></div>'
-   +'<div class="gd-story"><span>⏮️ Ở tập trước · Tập 10</span><p>Suốt hành trình, nguyên tử P đã nằm trên khung DNA, chứng kiến gen được bật tắt, chép ra RNA, dịch thành protein, rồi được sao chép qua hàng nghìn lần phân bào. Nhưng mỗi năm qua đi, các dấu biểu sinh trên DNA bị xô lệch dần: tế bào vẫn giữ bản gốc, nhưng đọc sai chỗ. Đó là lão hoá.</p></div>'
-   +'<div class="gd-story"><span>🎬 Tập cuối</span><p>Nếu bản gốc vẫn còn, liệu có thể “xoá nhiễu” để tế bào đọc lại đúng như thời trẻ? Tập này theo chân TS. David Sinclair (Harvard): lý thuyết, bằng chứng trên chuột, thử nghiệm đầu tiên trên người, và những gì ông tự làm — kèm nhãn mức bằng chứng để đọc cho tỉnh táo.</p></div>'
-   +'<details class="agb-serd"><summary>📚 Bản đồ cả bộ · 12 tập</summary>'+gnSeriesHtml('11')+'</details>'
    +'<div class="agb-lg">'+Object.keys(AGB_EV).map(k=>agbEv(k)).join('')+'</div>'
    +'<div class="agb-pg"><span style="width:'+Math.round(nOp/tot*100)+'%"></span></div><small class="agb-pgt">Đã mở '+nOp+'/'+tot+' mục</small>'
    +AGB.map((c,i)=>agbChap(i)).join('')
    +'<button type="button" class="agb-src" data-act="em-s" data-v="ag_rep">🔬 Xem 7 nghiên cứu gốc đã lưu ›</button>'
-   +'<div class="gd-story"><span>🏁 Kết bộ</span><p>P sinh ra trong một ngôi sao, trở thành một mắt xích trên DNA của bạn và giữ thông tin suốt đời bạn. Điều bạn làm được ngay hôm nay là giữ cho thông tin ấy ít nhiễu nhất: tập luyện, ngủ đủ, ăn đúng, không hút thuốc. Việc “đọc lại từ bản gốc” là chặng đường khoa học còn đang đi — hãy theo dõi bằng bằng chứng, không bằng quảng cáo.</p></div>'
    +'<p class="agb-ft">Nội dung tóm tắt lời người nói trong podcast. Phần nhãn 👤/🐭/🎙 và chương "Đọc sao cho tỉnh táo" là do app thêm vào để phân biệt mức bằng chứng.</p></div>'}
 /* ===== Mô hình 3D: cấu trúc gen & điều hoà biểu hiện gen ===== */
 /* ===== Hình minh hoạ cho mô hình gen ===== */
@@ -9404,9 +9369,6 @@ const GN_DOC=(()=>{
 
   const c0={t:'Cấp 0 · Nền tảng vật chất',tabs:[
    {k:'00',ic:'🗺️',n:'Bản đồ',h:'Từ hạt nhỏ nhất đến DNA',b:[
-     ['story','🎬 Mở đầu · Đêm 26/4/1986','Vasily Ignatenko, 25 tuổi, lính cứu hoả ở Pripyat (Liên Xô), được gọi dậy giữa đêm vì “một đám cháy trên mái” nhà máy điện hạt nhân Chernobyl. Anh không mặc đồ bảo hộ — ai cũng tưởng chỉ là một đám cháy. Người vợ trẻ Lyudmila đang mang thai ở nhà.\n\nSáng hôm sau, da anh đỏ như bị bỏng nắng. Ngày thứ ba, anh vẫn tỉnh táo, nói chuyện được. Ngày thứ mười, da bong từng mảng, ruột chảy máu, tủy xương ngừng tạo máu; bác sĩ ở Moskva ghép tủy cho anh từ chính chị gái. Ngày 13/5/1986, anh qua đời.\n\nKhông ngọn lửa nào chạm vào ruột hay tủy xương của anh. Thứ đã giết anh nhỏ hơn hạt bụi hàng tỷ lần, xuyên qua da như không có gì.'],
-     ['story','❓ Ba câu hỏi của tập này','1. Thứ vô hình đó là gì?\n2. Nó phá cái gì trong cơ thể — và vì sao da, ruột, tủy xương hỏng trước, còn não, tim vẫn chạy?\n3. Chụp X-quang ở bệnh viện dùng cùng một loại tia — vì sao không giết bạn?\nĐể trả lời, phải xuống tầng nhỏ nhất của vật chất: hạt, lực, nguyên tử. Hãy theo chân “P” — một nguyên tử phosphor đang nằm trên DNA của chính bạn.'],
-     ['series','0'],
      ['fig',fMap],
      ['p','DNA được tạo từ nguyên tử; nguyên tử từ hạt nhân và electron; hạt nhân từ proton và neutron; proton và neutron từ quark và gluon. Cấp 0 đi lần lượt qua từng bậc đó.'],
      ['flow',['Vật chất','Hạt + tương tác giữa các hạt','#b48cff'],'Đi qua bốn bậc, rồi tổng kết',[['⚖️','1. Nền tảng','Lực, năng lượng, điện tích','gd-s1'],['⚛️','2. Hạt','Quark, gluon, 4 tương tác','gd-s2'],['☢️','3. Hạt nhân','Độ bền, phóng xạ','gd-s3'],['🧪','4. Hoá học','Electron, nước, DNA','gd-s4']]],
@@ -9489,35 +9451,10 @@ const GN_DOC=(()=>{
      ['card','🔄 Tương tác yếu','Biến đổi quark → phân rã beta.'],
      ['card','☢️ Bức xạ ion hoá','Có thể bật electron khỏi nguyên tử, tạo chất phản ứng mạnh, gây tổn thương DNA.'],
      ['note','Hình vẽ biểu diễn nguyên lý, không phải ảnh chụp hạt. Khoa học kiểm chứng qua tán xạ hạt, phổ năng lượng, khối lượng và sản phẩm phân rã; chưa giải thích được vì sao các hằng số cơ bản có đúng giá trị hiện tại.'],
-     ['ans','💥 Đáp án cho Vasily',[
-       ['Thứ vô hình đó là gì?','Bức xạ ion hoá: tia gamma và hạt beta bắn ra từ lõi lò phản ứng. Mỗi “viên” mang năng lượng hàng trăm nghìn đến hàng triệu eV (electronvolt), trong khi một liên kết hoá học chỉ cần vài eV là đứt (mục 4.1). Giống đạn súng trường bắn xuyên tờ giấy.'],
-       ['Nó phá cái gì?','Nó bật electron khỏi nguyên tử — phá đúng lực điện từ đang giữ các nguyên tử với nhau — và xé đứt cả hai mạch DNA. Tế bào phân chia nhanh phải chép DNA liên tục nên chết trước: da, niêm mạc ruột, tủy xương. Vì vậy triệu chứng đi đúng thứ tự da → ruột → máu, và vì vậy bác sĩ phải ghép tủy. Tế bào thần kinh, cơ tim hầu như không phân chia nên trụ lâu hơn.'],
-       ['Vì sao X-quang không giết bạn?','Liều. Một lần chụp X-quang phổi khoảng 0,1 mSv (millisievert — đơn vị đo tác hại của bức xạ lên cơ thể). Liều gây chết người khoảng 4.000–6.000 mSv, tức bằng 40.000–60.000 lần chụp X-quang dồn vào vài giờ. Mỗi ngày, mỗi tế bào của bạn vốn đã tự sửa hàng chục nghìn chỗ hỏng trên DNA; một lần chụp chỉ thêm vào một phần rất nhỏ.']]],
-     ['note','Cú lật: thứ giết Vasily và thứ giúp bác sĩ nhìn xuyên ngực bạn là cùng một loại tia. Khác biệt duy nhất là liều — đúng như mọi thứ trong Tập 0: con số quyết định tất cả.'],
-     ['story','⏭️ Tập sau · Tập 1: Nucleotide','Năm 1669, ở Hamburg, nhà giả kim Hennig Brand đun cạn hàng nghìn lít nước tiểu để tìm vàng. Vàng không xuất hiện. Đáy bình còn lại một chất trắng như sáp, tự phát sáng xanh trong bóng tối và tự bốc cháy khi gặp không khí. Ông đặt tên nó là phosphorus — “người mang ánh sáng”. Đó chính là P. Vì sao sự sống lại giao việc giữ bản thiết kế quý nhất cho một chất dễ cháy được tìm thấy trong nước tiểu?'],
      ['ref',['CERN — The Standard Model (home.cern/science/physics/standard-model)','OpenStax Physics — lực, năng lượng, điện trường','OpenStax University Physics 3 — vật lý hạt nhân','DOE — Nuclear Physics and Reactor Theory (DOE-HDBK-1019-93)','OpenStax Biology 2e — cấu trúc và sao chép DNA']]]}
   ]};
   return {phos,c0};
 })();
-const GN_SERIES={t:'Hành trình của thông tin di truyền',s:'Theo chân một nguyên tử phosphor (P): từ lò lửa của sao đến bộ gen của bạn',
- q:'Câu hỏi lớn của cả bộ: vì sao một đống nguyên tử vô tri lại lưu giữ được thông tin của sự sống — và vì sao thông tin ấy phai dần theo tuổi?',
- acts:[['I','🧱','Vật liệu','Thông tin được viết bằng gì?',0,3],['II','⚙️','Vận hành','Thông tin được đọc ra thế nào?',4,8],['III','⏳','Giữ gìn','Thông tin bị hao mòn — giữ và sửa được không?',9,11]],
- eps:[
- ['0','⚛️','Nền tảng vật chất','Hạt, lực, nguyên tử — vật liệu xây nên sự sống','P và mọi thứ được làm từ gì, cái gì giữ chúng lại?','Chụp X-quang, sống gần trạm điện, Chernobyl: bức xạ làm gì với DNA của bạn?'],
- ['1','🧩','Nucleotide','Phosphate + đường + base: viên gạch của DNA','Một nguyên tử P đơn độc thành viên gạch chứa thông tin thế nào?','Nguyên tố được tìm ra từ… nước tiểu, và mỏ phosphate nuôi cả nhân loại đang cạn dần'],
- ['2','🧬','DNA xoắn kép','Hai mạch, bốn chữ cái, một bản thiết kế','Nhiều viên gạch xếp thành câu chữ ra sao, vì sao lại xoắn đôi?','Giám định ADN tìm hài cốt liệt sĩ, xét nghiệm cha con chia rẽ gia đình'],
- ['3','🧶','Đóng gói DNA','2 mét DNA nhét vừa nhân 6 µm thế nào','Bản thiết kế dài 2 m cất vào nhân nhỏ xíu mà vẫn tra cứu được?','Thừa một nhiễm sắc thể: hội chứng Down, sàng lọc phôi trong IVF'],
- ['4','🎛️','Gen & điều hoà','Công tắc bật/tắt gen, dấu biểu sinh','Cùng một bản thiết kế, vì sao tế bào gan khác tế bào cơ?','Mẹ đói khi mang thai, con béo phì mấy chục năm sau: “Mùa đông đói” Hà Lan 1944'],
- ['5','📜','Phiên mã: DNA → RNA','Chép một gen ra bản sao tạm thời','Gen đã bật — làm sao mang thông tin ra khỏi nhân?','Vaccine mRNA COVID: Katalin Karikó bị giáng chức, 30 năm sau đoạt Nobel; tin đồn “vaccine sửa gen”'],
- ['6','✂️','Xử lý mRNA','Gắn mũ, gắn đuôi, cắt nối thành bản tin','Bản nháp RNA được biên tập thành bản tin hoàn chỉnh thế nào?','Teo cơ tủy sống ở trẻ nhỏ: thuốc sửa cách cắt nối mRNA, giá hàng chục tỷ đồng một liều'],
- ['7','🏭','Dịch mã: mRNA → protein','Ribosome đọc mã bộ ba, nối amino acid','Chữ của gen biến thành “máy móc” protein bằng cách nào?','Tan máu bẩm sinh (thalassemia): hàng triệu người Việt mang gen mà không biết'],
- ['8','⚙️','Protein làm việc','Gấp cuộn, enzyme, cơ thể vận hành','Chuỗi amino acid gấp thành cỗ máy và làm việc ra sao?','Uống bia đỏ mặt: một enzyme hỏng — và nguy cơ ung thư thực quản; Alzheimer: protein gấp sai'],
- ['9','🔁','Sao chép & sửa chữa DNA','Mỗi lần phân bào, 6 tỷ chữ được chép lại','Chép 6 tỷ chữ mỗi lần phân bào — sai thì sửa thế nào?','Ung thư gan do nấm mốc aflatoxin trong ngô, lạc ẩm; khói thuốc; bụi mịn Hà Nội'],
- ['10','⏳','Đột biến, lão hoá & tuổi thọ','Khi thông tin bị nhiễu — và cách giữ nó','Lỗi và nhiễu tích tụ dần — đó có phải là lão hoá?','Thực phẩm chức năng “trẻ hoá” bạc triệu: bán hy vọng hay bán khoa học?'],
- ['11','🔄','Lão hoá có đảo ngược được không?','Tập cuối: theo chân David Sinclair — sách tóm tắt','Nếu bản gốc còn nguyên, có đọc lại được như thời trẻ?','Nhà khoa học nổi tiếng nhất ngành tuổi thọ — và những lần bị chính giới khoa học phản bác']]};
-function gnSeriesHtml(cur){const E=GN_SERIES.eps,li=e=>'<li class="'+(e[0]===cur?'cur':(+e[0]<+cur?'done':''))+'"><em>'+e[0]+'</em><i>'+e[1]+'</i><div><b>Tập '+e[0]+' · '+esc(e[2])+'</b><span>❓ '+esc(e[4])+'</span>'+(e[5]?'<span class="sr-hk">🔥 '+esc(e[5])+'</span>':'')+'</div>'+(e[0]===cur?'<u>Đang đọc</u>':'')+'</li>';
-  return '<div class="gd-ser"><div class="sr-h"><b>📚 '+esc(GN_SERIES.t)+'</b><span>'+esc(GN_SERIES.s)+'</span><p class="sr-q">'+esc(GN_SERIES.q)+'</p></div>'
-   +GN_SERIES.acts.map(a=>'<div class="sr-act"><div class="sr-ah"><em>Phần '+a[0]+'</em><b>'+a[1]+' '+esc(a[2])+'</b><span>'+esc(a[3])+'</span></div><ol>'+E.slice(a[4],a[5]+1).map(li).join('<li class="sr-ar" aria-hidden="true">↓</li>')+'</ol></div>').join('')+'</div>'}
 let gnDocTab=0;
 function gnDocHtml(key){
   const D=GN_DOC[key];if(!D)return '';
@@ -9532,9 +9469,6 @@ function gnDocHtml(key){
     if(k==='two')return '<div class="gn-f2t">'+v.map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div>';
     if(k==='ladder')return '<div class="gd-lad">'+v.map((r,i)=>(i?'<i>↓ Mất 1 H⁺</i>':'')+'<div'+(i===v.length-1?' class="last"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+esc(r[2])+'</em></div>').join('')+'</div>';
     if(k==='eq')return '<div class="gd-eq"><div class="eq-ttl">🧮 '+esc(v.t)+'</div><div class="eq-f">'+esc(v.f)+'</div><table class="eq-v"><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Đơn vị</th></tr>'+v.v.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>'+(v.x?'<div class="eq-x"><span>Ví dụ giải</span><ol>'+v.x.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ol></div>':'')+(v.r?'<div class="eq-r">✅ '+esc(v.r)+'</div>':'')+'</div>';
-    if(k==='series')return gnSeriesHtml(v);
-    if(k==='ans')return '<div class="gd-ans"><span>'+esc(v)+'</span>'+w.map((q,i)=>'<div><b>'+(i+1)+'. '+esc(q[0])+'</b><p>'+esc(q[1])+'</p></div>').join('')+'</div>';
-    if(k==='story')return '<div class="gd-story"><span>'+esc(v)+'</span>'+String(w).split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>';
     if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
     if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
       +w.map((c,n)=>'<button type="button" data-act="gn-doc" data-v="'+(n+1)+'"><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></button>').join('')+'</div></div>';
@@ -14003,7 +13937,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v631";
+const APP_BUILD="nhipsong-v632";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

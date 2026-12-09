@@ -4568,6 +4568,11 @@ details.cover summary::-webkit-details-marker{display:none}
 .gd-ser .sr-ah b{font-size:12px;color:#e9f2ff}.gd-ser .sr-ah span{font-size:10.5px;color:var(--ink-3);font-style:italic}
 .gd-ser li.sr-ar{display:block;opacity:.5;padding:0 0 0 34px;font-size:9.5px;color:var(--ink-3);outline:0;background:none}
 .gd-ser li .sr-hk{display:block;color:#ffb38a;margin-top:1px}
+.gd-story p+p{margin-top:6px!important}
+.gd-ans{margin:10px 0;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(240,192,64,.13),rgba(229,83,61,.08));border-left:3px solid #f0c040}
+.gd-ans>span{display:block;font-size:12px;font-weight:800;color:#ffd56b;margin-bottom:4px}
+.gd-ans>div{margin-top:7px}.gd-ans b{display:block;font-size:12px;color:#fff}
+.gd-ans p{margin:2px 0 0!important;font-size:12px;line-height:1.55;color:var(--ink-2)}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -9399,7 +9404,8 @@ const GN_DOC=(()=>{
 
   const c0={t:'Cấp 0 · Nền tảng vật chất',tabs:[
    {k:'00',ic:'🗺️',n:'Bản đồ',h:'Từ hạt nhỏ nhất đến DNA',b:[
-     ['story','🎬 Mở đầu','Trong mỗi tế bào của bạn có hàng tỷ nguyên tử phosphor (P) nằm trên khung DNA. Một trong số đó — gọi là “P” — đã ra đời trong lòng một ngôi sao nổ tung hàng tỷ năm trước, trôi qua bụi vũ trụ, vào đất, vào cây, vào bữa ăn, rồi vào DNA của bạn. Bộ sách này theo chân P qua từng tập. Tập 0 trả lời câu hỏi đầu tiên: P và mọi thứ quanh nó được làm từ gì, và cái gì giữ chúng lại với nhau?'],
+     ['story','🎬 Mở đầu · Đêm 26/4/1986','Vasily Ignatenko, 25 tuổi, lính cứu hoả ở Pripyat (Liên Xô), được gọi dậy giữa đêm vì “một đám cháy trên mái” nhà máy điện hạt nhân Chernobyl. Anh không mặc đồ bảo hộ — ai cũng tưởng chỉ là một đám cháy. Người vợ trẻ Lyudmila đang mang thai ở nhà.\n\nSáng hôm sau, da anh đỏ như bị bỏng nắng. Ngày thứ ba, anh vẫn tỉnh táo, nói chuyện được. Ngày thứ mười, da bong từng mảng, ruột chảy máu, tủy xương ngừng tạo máu; bác sĩ ở Moskva ghép tủy cho anh từ chính chị gái. Ngày 13/5/1986, anh qua đời.\n\nKhông ngọn lửa nào chạm vào ruột hay tủy xương của anh. Thứ đã giết anh nhỏ hơn hạt bụi hàng tỷ lần, xuyên qua da như không có gì.'],
+     ['story','❓ Ba câu hỏi của tập này','1. Thứ vô hình đó là gì?\n2. Nó phá cái gì trong cơ thể — và vì sao da, ruột, tủy xương hỏng trước, còn não, tim vẫn chạy?\n3. Chụp X-quang ở bệnh viện dùng cùng một loại tia — vì sao không giết bạn?\nĐể trả lời, phải xuống tầng nhỏ nhất của vật chất: hạt, lực, nguyên tử. Hãy theo chân “P” — một nguyên tử phosphor đang nằm trên DNA của chính bạn.'],
      ['series','0'],
      ['fig',fMap],
      ['p','DNA được tạo từ nguyên tử; nguyên tử từ hạt nhân và electron; hạt nhân từ proton và neutron; proton và neutron từ quark và gluon. Cấp 0 đi lần lượt qua từng bậc đó.'],
@@ -9483,7 +9489,12 @@ const GN_DOC=(()=>{
      ['card','🔄 Tương tác yếu','Biến đổi quark → phân rã beta.'],
      ['card','☢️ Bức xạ ion hoá','Có thể bật electron khỏi nguyên tử, tạo chất phản ứng mạnh, gây tổn thương DNA.'],
      ['note','Hình vẽ biểu diễn nguyên lý, không phải ảnh chụp hạt. Khoa học kiểm chứng qua tán xạ hạt, phổ năng lượng, khối lượng và sản phẩm phân rã; chưa giải thích được vì sao các hằng số cơ bản có đúng giá trị hiện tại.'],
-     ['story','⏭️ Tập sau · Tập 1: Nucleotide','P đã có đủ vật liệu: proton, neutron, electron, và lực điện từ để kết nối. Nhưng một nguyên tử P đơn độc chưa mang thông tin gì. Tập 1: P gặp 4 nguyên tử oxy thành nhóm phosphate, rồi nắm tay một phân tử đường và một base — tạo ra nucleotide, viên gạch đầu tiên của chữ viết sự sống. Vì sao lại là phosphate, mà không phải chất khác?'],
+     ['ans','💥 Đáp án cho Vasily',[
+       ['Thứ vô hình đó là gì?','Bức xạ ion hoá: tia gamma và hạt beta bắn ra từ lõi lò phản ứng. Mỗi “viên” mang năng lượng hàng trăm nghìn đến hàng triệu eV (electronvolt), trong khi một liên kết hoá học chỉ cần vài eV là đứt (mục 4.1). Giống đạn súng trường bắn xuyên tờ giấy.'],
+       ['Nó phá cái gì?','Nó bật electron khỏi nguyên tử — phá đúng lực điện từ đang giữ các nguyên tử với nhau — và xé đứt cả hai mạch DNA. Tế bào phân chia nhanh phải chép DNA liên tục nên chết trước: da, niêm mạc ruột, tủy xương. Vì vậy triệu chứng đi đúng thứ tự da → ruột → máu, và vì vậy bác sĩ phải ghép tủy. Tế bào thần kinh, cơ tim hầu như không phân chia nên trụ lâu hơn.'],
+       ['Vì sao X-quang không giết bạn?','Liều. Một lần chụp X-quang phổi khoảng 0,1 mSv (millisievert — đơn vị đo tác hại của bức xạ lên cơ thể). Liều gây chết người khoảng 4.000–6.000 mSv, tức bằng 40.000–60.000 lần chụp X-quang dồn vào vài giờ. Mỗi ngày, mỗi tế bào của bạn vốn đã tự sửa hàng chục nghìn chỗ hỏng trên DNA; một lần chụp chỉ thêm vào một phần rất nhỏ.']]],
+     ['note','Cú lật: thứ giết Vasily và thứ giúp bác sĩ nhìn xuyên ngực bạn là cùng một loại tia. Khác biệt duy nhất là liều — đúng như mọi thứ trong Tập 0: con số quyết định tất cả.'],
+     ['story','⏭️ Tập sau · Tập 1: Nucleotide','Năm 1669, ở Hamburg, nhà giả kim Hennig Brand đun cạn hàng nghìn lít nước tiểu để tìm vàng. Vàng không xuất hiện. Đáy bình còn lại một chất trắng như sáp, tự phát sáng xanh trong bóng tối và tự bốc cháy khi gặp không khí. Ông đặt tên nó là phosphorus — “người mang ánh sáng”. Đó chính là P. Vì sao sự sống lại giao việc giữ bản thiết kế quý nhất cho một chất dễ cháy được tìm thấy trong nước tiểu?'],
      ['ref',['CERN — The Standard Model (home.cern/science/physics/standard-model)','OpenStax Physics — lực, năng lượng, điện trường','OpenStax University Physics 3 — vật lý hạt nhân','DOE — Nuclear Physics and Reactor Theory (DOE-HDBK-1019-93)','OpenStax Biology 2e — cấu trúc và sao chép DNA']]]}
   ]};
   return {phos,c0};
@@ -9522,7 +9533,8 @@ function gnDocHtml(key){
     if(k==='ladder')return '<div class="gd-lad">'+v.map((r,i)=>(i?'<i>↓ Mất 1 H⁺</i>':'')+'<div'+(i===v.length-1?' class="last"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+esc(r[2])+'</em></div>').join('')+'</div>';
     if(k==='eq')return '<div class="gd-eq"><div class="eq-ttl">🧮 '+esc(v.t)+'</div><div class="eq-f">'+esc(v.f)+'</div><table class="eq-v"><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Đơn vị</th></tr>'+v.v.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>'+(v.x?'<div class="eq-x"><span>Ví dụ giải</span><ol>'+v.x.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ol></div>':'')+(v.r?'<div class="eq-r">✅ '+esc(v.r)+'</div>':'')+'</div>';
     if(k==='series')return gnSeriesHtml(v);
-    if(k==='story')return '<div class="gd-story"><span>'+esc(v)+'</span><p>'+esc(w)+'</p></div>';
+    if(k==='ans')return '<div class="gd-ans"><span>'+esc(v)+'</span>'+w.map((q,i)=>'<div><b>'+(i+1)+'. '+esc(q[0])+'</b><p>'+esc(q[1])+'</p></div>').join('')+'</div>';
+    if(k==='story')return '<div class="gd-story"><span>'+esc(v)+'</span>'+String(w).split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>';
     if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
     if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
       +w.map((c,n)=>'<button type="button" data-act="gn-doc" data-v="'+(n+1)+'"><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></button>').join('')+'</div></div>';
@@ -13991,7 +14003,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v630";
+const APP_BUILD="nhipsong-v631";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

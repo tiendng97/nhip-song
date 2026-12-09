@@ -4542,6 +4542,20 @@ details.cover summary::-webkit-details-marker{display:none}
 .gd-eq .eq-x{margin:7px 10px 0}.gd-eq .eq-x span{font-size:10px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px}
 .gd-eq .eq-x ol{margin:3px 0 0;padding-left:18px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
 .gd-eq .eq-r{margin:7px 0 0;padding:7px 10px;background:rgba(63,174,122,.14);font-size:11.5px;color:#a8ecc4;font-weight:600}
+.gd-story{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(180,140,255,.14),rgba(53,208,230,.08));border-left:3px solid #b48cff}
+.gd-story span{display:block;font-size:11px;font-weight:700;color:#d9c8ff;letter-spacing:.3px;margin-bottom:3px}
+.gd-story p{margin:0!important;font-size:12px;line-height:1.6;color:var(--ink-2);font-style:italic}
+.gd-ser{margin:8px 0;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:8px 10px}
+.gd-ser .sr-h b{display:block;font-size:12.5px;color:#e9f2ff}.gd-ser .sr-h span{font-size:10.5px;color:var(--ink-3)}
+.gd-ser ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.gd-ser li{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:8px;opacity:.62}
+.gd-ser li.cur{opacity:1;background:rgba(180,140,255,.16);outline:1px solid rgba(180,140,255,.5)}
+.gd-ser li.done{opacity:.85}
+.gd-ser li em{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;background:#22324d;color:#cfdcec}
+.gd-ser li.cur em{background:#b48cff;color:#1a1033}
+.gd-ser li i{font-style:normal;font-size:14px}
+.gd-ser li div{flex:1;min-width:0}.gd-ser li b{display:block;font-size:11.5px;color:#e9f2ff}.gd-ser li span{font-size:10px;color:var(--ink-3)}
+.gd-ser li u{text-decoration:none;font-size:9.5px;font-weight:700;color:#d9c8ff;flex:none}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -9369,6 +9383,8 @@ const GN_DOC=(()=>{
 
   const c0={t:'Cấp 0 · Nền tảng vật chất',tabs:[
    {k:'00',ic:'🗺️',n:'Bản đồ',h:'Từ hạt nhỏ nhất đến DNA',b:[
+     ['story','🎬 Mở đầu','Trong mỗi tế bào của bạn có hàng tỷ nguyên tử phosphor (P) nằm trên khung DNA. Một trong số đó — gọi là “P” — đã ra đời trong lòng một ngôi sao nổ tung hàng tỷ năm trước, trôi qua bụi vũ trụ, vào đất, vào cây, vào bữa ăn, rồi vào DNA của bạn. Bộ sách này theo chân P qua từng tập. Tập 0 trả lời câu hỏi đầu tiên: P và mọi thứ quanh nó được làm từ gì, và cái gì giữ chúng lại với nhau?'],
+     ['series','0'],
      ['fig',fMap],
      ['p','DNA được tạo từ nguyên tử; nguyên tử từ hạt nhân và electron; hạt nhân từ proton và neutron; proton và neutron từ quark và gluon. Cấp 0 đi lần lượt qua từng bậc đó.'],
      ['flow',['Vật chất','Hạt + tương tác giữa các hạt','#b48cff'],'Đi qua bốn bậc, rồi tổng kết',[['⚖️','1. Nền tảng','Lực, năng lượng, điện tích','gd-s1'],['⚛️','2. Hạt','Quark, gluon, 4 tương tác','gd-s2'],['☢️','3. Hạt nhân','Độ bền, phóng xạ','gd-s3'],['🧪','4. Hoá học','Electron, nước, DNA','gd-s4']]],
@@ -9451,10 +9467,24 @@ const GN_DOC=(()=>{
      ['card','🔄 Tương tác yếu','Biến đổi quark → phân rã beta.'],
      ['card','☢️ Bức xạ ion hoá','Có thể bật electron khỏi nguyên tử, tạo chất phản ứng mạnh, gây tổn thương DNA.'],
      ['note','Hình vẽ biểu diễn nguyên lý, không phải ảnh chụp hạt. Khoa học kiểm chứng qua tán xạ hạt, phổ năng lượng, khối lượng và sản phẩm phân rã; chưa giải thích được vì sao các hằng số cơ bản có đúng giá trị hiện tại.'],
+     ['story','⏭️ Tập sau · Tập 1: Nucleotide','P đã có đủ vật liệu: proton, neutron, electron, và lực điện từ để kết nối. Nhưng một nguyên tử P đơn độc chưa mang thông tin gì. Tập 1: P gặp 4 nguyên tử oxy thành nhóm phosphate, rồi nắm tay một phân tử đường và một base — tạo ra nucleotide, viên gạch đầu tiên của chữ viết sự sống. Vì sao lại là phosphate, mà không phải chất khác?'],
      ['ref',['CERN — The Standard Model (home.cern/science/physics/standard-model)','OpenStax Physics — lực, năng lượng, điện trường','OpenStax University Physics 3 — vật lý hạt nhân','DOE — Nuclear Physics and Reactor Theory (DOE-HDBK-1019-93)','OpenStax Biology 2e — cấu trúc và sao chép DNA']]]}
   ]};
   return {phos,c0};
 })();
+const GN_SERIES={t:'Hành trình của thông tin di truyền',s:'Theo chân một nguyên tử phosphor: từ lò lửa của sao đến bộ gen của bạn',eps:[
+ ['0','⚛️','Nền tảng vật chất','Hạt, lực, nguyên tử — vật liệu xây nên sự sống'],
+ ['1','🧩','Nucleotide','Phosphate + đường + base: viên gạch của DNA'],
+ ['2','🧬','DNA xoắn kép','Hai mạch, bốn chữ cái, một bản thiết kế'],
+ ['3','🧶','Đóng gói DNA','2 mét DNA nhét vừa nhân 6 µm thế nào'],
+ ['4','🎛️','Gen & điều hoà','Công tắc bật/tắt gen, dấu biểu sinh'],
+ ['5','📜','Phiên mã: DNA → RNA','Chép một gen ra bản sao tạm thời'],
+ ['6','✂️','Xử lý mRNA','Gắn mũ, gắn đuôi, cắt nối thành bản tin'],
+ ['7','🏭','Dịch mã: mRNA → protein','Ribosome đọc mã bộ ba, nối amino acid'],
+ ['8','⚙️','Protein làm việc','Gấp cuộn, enzyme, cơ thể vận hành'],
+ ['9','🔁','Sao chép & sửa chữa DNA','Mỗi lần phân bào, 6 tỷ chữ được chép lại'],
+ ['10','⏳','Đột biến, lão hoá & tuổi thọ','Khi thông tin bị nhiễu — và cách giữ nó']]};
+function gnSeriesHtml(cur){const E=GN_SERIES.eps;return '<div class="gd-ser"><div class="sr-h"><b>📚 '+esc(GN_SERIES.t)+'</b><span>'+esc(GN_SERIES.s)+'</span></div><ol>'+E.map(e=>'<li class="'+(e[0]===cur?'cur':(+e[0]<+cur?'done':''))+'"><em>'+e[0]+'</em><i>'+e[1]+'</i><div><b>Tập '+e[0]+' · '+esc(e[2])+'</b><span>'+esc(e[3])+'</span></div>'+(e[0]===cur?'<u>Đang đọc</u>':'')+'</li>').join('')+'</ol></div>'}
 let gnDocTab=0;
 function gnDocHtml(key){
   const D=GN_DOC[key];if(!D)return '';
@@ -9469,6 +9499,8 @@ function gnDocHtml(key){
     if(k==='two')return '<div class="gn-f2t">'+v.map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div>';
     if(k==='ladder')return '<div class="gd-lad">'+v.map((r,i)=>(i?'<i>↓ Mất 1 H⁺</i>':'')+'<div'+(i===v.length-1?' class="last"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+esc(r[2])+'</em></div>').join('')+'</div>';
     if(k==='eq')return '<div class="gd-eq"><div class="eq-ttl">🧮 '+esc(v.t)+'</div><div class="eq-f">'+esc(v.f)+'</div><table class="eq-v"><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Đơn vị</th></tr>'+v.v.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>'+(v.x?'<div class="eq-x"><span>Ví dụ giải</span><ol>'+v.x.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ol></div>':'')+(v.r?'<div class="eq-r">✅ '+esc(v.r)+'</div>':'')+'</div>';
+    if(k==='series')return gnSeriesHtml(v);
+    if(k==='story')return '<div class="gd-story"><span>'+esc(v)+'</span><p>'+esc(w)+'</p></div>';
     if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
     if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
       +w.map((c,n)=>'<button type="button" data-act="gn-doc" data-v="'+(n+1)+'"><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></button>').join('')+'</div></div>';
@@ -13937,7 +13969,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v626";
+const APP_BUILD="nhipsong-v627";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

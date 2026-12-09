@@ -4533,7 +4533,7 @@ details.cover summary::-webkit-details-marker{display:none}
 .eq-t em{font-style:normal;font-size:9.5px;color:var(--ink-2);margin-top:auto}
 .eq-h{margin:4px 0 0;font-size:10.5px;color:var(--ink-3)}
 .gd-eq{margin:9px 0;border-radius:12px;border:1px solid rgba(180,140,255,.4);background:rgba(180,140,255,.06);overflow:hidden}
-.gd-eq .eq-t{padding:7px 10px 0;font-size:11.5px;font-weight:700;color:#d9c8ff}
+.gd-eq .eq-ttl{padding:7px 10px 0;font-size:11.5px;font-weight:700;color:#d9c8ff}
 .gd-eq .eq-f{margin:6px 10px;padding:8px;border-radius:9px;background:#0a1020;text-align:center;font-size:17px;font-weight:700;letter-spacing:.3px;color:#fff;font-family:"Cambria Math","STIX Two Math",Georgia,serif}
 .gd-eq .eq-v{width:calc(100% - 20px);margin:0 10px;border-collapse:collapse;font-size:11px}
 .gd-eq .eq-v th{text-align:left;font-weight:600;color:var(--ink-3);font-size:10px;padding:3px 4px;border-bottom:1px solid var(--line)}
@@ -9468,7 +9468,7 @@ function gnDocHtml(key){
     if(k==='res')return '<p class="gd-res"><b>✅ '+esc(v)+'</b>'+esc(w)+'</p>';
     if(k==='two')return '<div class="gn-f2t">'+v.map(c=>'<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div>';
     if(k==='ladder')return '<div class="gd-lad">'+v.map((r,i)=>(i?'<i>↓ Mất 1 H⁺</i>':'')+'<div'+(i===v.length-1?' class="last"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+esc(r[2])+'</em></div>').join('')+'</div>';
-    if(k==='eq')return '<div class="gd-eq"><div class="eq-t">🧮 '+esc(v.t)+'</div><div class="eq-f">'+esc(v.f)+'</div><table class="eq-v"><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Đơn vị</th></tr>'+v.v.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>'+(v.x?'<div class="eq-x"><span>Ví dụ giải</span><ol>'+v.x.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ol></div>':'')+(v.r?'<div class="eq-r">✅ '+esc(v.r)+'</div>':'')+'</div>';
+    if(k==='eq')return '<div class="gd-eq"><div class="eq-ttl">🧮 '+esc(v.t)+'</div><div class="eq-f">'+esc(v.f)+'</div><table class="eq-v"><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Đơn vị</th></tr>'+v.v.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>'+(v.x?'<div class="eq-x"><span>Ví dụ giải</span><ol>'+v.x.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ol></div>':'')+(v.r?'<div class="eq-r">✅ '+esc(v.r)+'</div>':'')+'</div>';
     if(k==='card')return '<div class="gd-card"><b>'+esc(v)+'</b><span>'+esc(w)+'</span></div>';
     if(k==='tree')return '<div class="gd-tree"><div class="gd-top"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div><div class="gd-cols">'
       +w.map((c,n)=>'<button type="button" data-act="gn-doc" data-v="'+(n+1)+'"><div class="gd-pr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div><i>↓</i><div class="gd-ro"><b>'+esc(c[2])+'</b><span>'+esc(c[3])+'</span></div></button>').join('')+'</div></div>';
@@ -13937,7 +13937,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v625";
+const APP_BUILD="nhipsong-v626";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();

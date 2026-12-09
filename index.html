@@ -4561,6 +4561,12 @@ details.cover summary::-webkit-details-marker{display:none}
 .agb-serd{margin:8px 0;border-radius:12px;background:rgba(255,255,255,.03);padding:0 10px}
 .agb-serd summary{cursor:pointer;padding:9px 0;font-size:12.5px;font-weight:700;color:#d9c8ff}
 .agb-serd .gd-ser{margin:0 0 10px}
+.gd-ser .sr-q{margin:6px 0 2px!important;padding:7px 9px;border-radius:9px;background:rgba(240,192,64,.08);border-left:3px solid #f0c040;font-size:11.5px;line-height:1.5;color:#f3dfa6}
+.gd-ser .sr-act{margin-top:8px}
+.gd-ser .sr-ah{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:4px 2px;border-bottom:1px dashed var(--line)}
+.gd-ser .sr-ah em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#1a1033;background:#b48cff;border-radius:5px;padding:1px 5px}
+.gd-ser .sr-ah b{font-size:12px;color:#e9f2ff}.gd-ser .sr-ah span{font-size:10.5px;color:var(--ink-3);font-style:italic}
+.gd-ser li.sr-ar{display:block;opacity:.5;padding:0 0 0 34px;font-size:9.5px;color:var(--ink-3);outline:0;background:none}
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}body{background:var(--bg)}</style>
@@ -9481,20 +9487,25 @@ const GN_DOC=(()=>{
   ]};
   return {phos,c0};
 })();
-const GN_SERIES={t:'Hành trình của thông tin di truyền',s:'Theo chân một nguyên tử phosphor: từ lò lửa của sao đến bộ gen của bạn',eps:[
- ['0','⚛️','Nền tảng vật chất','Hạt, lực, nguyên tử — vật liệu xây nên sự sống'],
- ['1','🧩','Nucleotide','Phosphate + đường + base: viên gạch của DNA'],
- ['2','🧬','DNA xoắn kép','Hai mạch, bốn chữ cái, một bản thiết kế'],
- ['3','🧶','Đóng gói DNA','2 mét DNA nhét vừa nhân 6 µm thế nào'],
- ['4','🎛️','Gen & điều hoà','Công tắc bật/tắt gen, dấu biểu sinh'],
- ['5','📜','Phiên mã: DNA → RNA','Chép một gen ra bản sao tạm thời'],
- ['6','✂️','Xử lý mRNA','Gắn mũ, gắn đuôi, cắt nối thành bản tin'],
- ['7','🏭','Dịch mã: mRNA → protein','Ribosome đọc mã bộ ba, nối amino acid'],
- ['8','⚙️','Protein làm việc','Gấp cuộn, enzyme, cơ thể vận hành'],
- ['9','🔁','Sao chép & sửa chữa DNA','Mỗi lần phân bào, 6 tỷ chữ được chép lại'],
- ['10','⏳','Đột biến, lão hoá & tuổi thọ','Khi thông tin bị nhiễu — và cách giữ nó'],
- ['11','🔄','Lão hoá có đảo ngược được không?','Tập cuối: theo chân David Sinclair — sách tóm tắt']]};
-function gnSeriesHtml(cur){const E=GN_SERIES.eps;return '<div class="gd-ser"><div class="sr-h"><b>📚 '+esc(GN_SERIES.t)+'</b><span>'+esc(GN_SERIES.s)+'</span></div><ol>'+E.map(e=>'<li class="'+(e[0]===cur?'cur':(+e[0]<+cur?'done':''))+'"><em>'+e[0]+'</em><i>'+e[1]+'</i><div><b>Tập '+e[0]+' · '+esc(e[2])+'</b><span>'+esc(e[3])+'</span></div>'+(e[0]===cur?'<u>Đang đọc</u>':'')+'</li>').join('')+'</ol></div>'}
+const GN_SERIES={t:'Hành trình của thông tin di truyền',s:'Theo chân một nguyên tử phosphor (P): từ lò lửa của sao đến bộ gen của bạn',
+ q:'Câu hỏi lớn của cả bộ: vì sao một đống nguyên tử vô tri lại lưu giữ được thông tin của sự sống — và vì sao thông tin ấy phai dần theo tuổi?',
+ acts:[['I','🧱','Vật liệu','Thông tin được viết bằng gì?',0,3],['II','⚙️','Vận hành','Thông tin được đọc ra thế nào?',4,8],['III','⏳','Giữ gìn','Thông tin bị hao mòn — giữ và sửa được không?',9,11]],
+ eps:[
+ ['0','⚛️','Nền tảng vật chất','Hạt, lực, nguyên tử — vật liệu xây nên sự sống','P và mọi thứ được làm từ gì, cái gì giữ chúng lại?'],
+ ['1','🧩','Nucleotide','Phosphate + đường + base: viên gạch của DNA','Một nguyên tử P đơn độc thành viên gạch chứa thông tin thế nào?'],
+ ['2','🧬','DNA xoắn kép','Hai mạch, bốn chữ cái, một bản thiết kế','Nhiều viên gạch xếp thành câu chữ ra sao, vì sao lại xoắn đôi?'],
+ ['3','🧶','Đóng gói DNA','2 mét DNA nhét vừa nhân 6 µm thế nào','Bản thiết kế dài 2 m cất vào nhân nhỏ xíu mà vẫn tra cứu được?'],
+ ['4','🎛️','Gen & điều hoà','Công tắc bật/tắt gen, dấu biểu sinh','Cùng một bản thiết kế, vì sao tế bào gan khác tế bào cơ?'],
+ ['5','📜','Phiên mã: DNA → RNA','Chép một gen ra bản sao tạm thời','Gen đã bật — làm sao mang thông tin ra khỏi nhân?'],
+ ['6','✂️','Xử lý mRNA','Gắn mũ, gắn đuôi, cắt nối thành bản tin','Bản nháp RNA được biên tập thành bản tin hoàn chỉnh thế nào?'],
+ ['7','🏭','Dịch mã: mRNA → protein','Ribosome đọc mã bộ ba, nối amino acid','Chữ của gen biến thành “máy móc” protein bằng cách nào?'],
+ ['8','⚙️','Protein làm việc','Gấp cuộn, enzyme, cơ thể vận hành','Chuỗi amino acid gấp thành cỗ máy và làm việc ra sao?'],
+ ['9','🔁','Sao chép & sửa chữa DNA','Mỗi lần phân bào, 6 tỷ chữ được chép lại','Chép 6 tỷ chữ mỗi lần phân bào — sai thì sửa thế nào?'],
+ ['10','⏳','Đột biến, lão hoá & tuổi thọ','Khi thông tin bị nhiễu — và cách giữ nó','Lỗi và nhiễu tích tụ dần — đó có phải là lão hoá?'],
+ ['11','🔄','Lão hoá có đảo ngược được không?','Tập cuối: theo chân David Sinclair — sách tóm tắt','Nếu bản gốc còn nguyên, có đọc lại được như thời trẻ?']]};
+function gnSeriesHtml(cur){const E=GN_SERIES.eps,li=e=>'<li class="'+(e[0]===cur?'cur':(+e[0]<+cur?'done':''))+'"><em>'+e[0]+'</em><i>'+e[1]+'</i><div><b>Tập '+e[0]+' · '+esc(e[2])+'</b><span>❓ '+esc(e[4])+'</span></div>'+(e[0]===cur?'<u>Đang đọc</u>':'')+'</li>';
+  return '<div class="gd-ser"><div class="sr-h"><b>📚 '+esc(GN_SERIES.t)+'</b><span>'+esc(GN_SERIES.s)+'</span><p class="sr-q">'+esc(GN_SERIES.q)+'</p></div>'
+   +GN_SERIES.acts.map(a=>'<div class="sr-act"><div class="sr-ah"><em>Phần '+a[0]+'</em><b>'+a[1]+' '+esc(a[2])+'</b><span>'+esc(a[3])+'</span></div><ol>'+E.slice(a[4],a[5]+1).map(li).join('<li class="sr-ar" aria-hidden="true">↓</li>')+'</ol></div>').join('')+'</div>'}
 let gnDocTab=0;
 function gnDocHtml(key){
   const D=GN_DOC[key];if(!D)return '';
@@ -13979,7 +13990,7 @@ function enPump(){document.querySelectorAll('i.en:not(.en-ok),small.en:not(.en-o
   const p=document.createElement('span');p.className='en-p';p.innerHTML='<span class="abp">'+esc(ipa)+'</span>'+(window.speechSynthesis?' <button type="button" class="abp-say" data-act="en-say" data-v="'+esc(t)+'" aria-label="Nghe cách đọc" title="Nghe cách đọc (Anh Mỹ)">🔊</button>':'');w.appendChild(p)})}
 try{new MutationObserver(()=>{clearTimeout(enPump.t);enPump.t=setTimeout(enPump,60)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("toggle",()=>setTimeout(enPump,30),true)}catch(e){}
 // ===== Tự cập nhật khi có bản mới (Safari giữ tab cũ trong bộ nhớ) =====
-const APP_BUILD="nhipsong-v628";
+const APP_BUILD="nhipsong-v629";
 async function nsCheckUpdate(){try{const r=await fetch("sw.js?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/nhipsong-v\d+/);if(!m||m[0]===APP_BUILD)return;
   let tried="";try{tried=sessionStorage.getItem("ns_upd")||""}catch(e){}
   const busy=(ui.gymDraft&&ui.gymDraft.length)||ui.gq||document.querySelector("#overlay .sheet");if(busy)liveSave();
